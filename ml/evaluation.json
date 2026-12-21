@@ -1,0 +1,19 @@
+{
+  "source": "Synthetic certificate excerpts, at least one holdout per category",
+  "sklearn": "1.8.0",
+  "train": 301,
+  "test": 73,
+  "top1": 72,
+  "top3": 73,
+  "macroF1": 0.98095,
+  "errors": [
+    {
+      "expected": "2.2",
+      "top3": [
+        "2.4",
+        "2.2",
+        "2.1"
+      ]
+    }
+  ]
+}

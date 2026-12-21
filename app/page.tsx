@@ -1,0 +1,26 @@
+import { redirect } from "next/navigation";
+import {PointUpDB} from "@/lib/pointup-db";
+import { admin,currentUser } from "@/lib/appwrite-server";
+import { configured, site } from "@/lib/config";
+import Tracker from "@/components/Tracker";
+import { Setup } from "@/components/UI";
+
+export const dynamic = "force-dynamic";
+
+export default async function Page() {
+  if (!configured || !process.env.APPWRITE_API_KEY) {
+    const missing = [
+      !site && "NEXT_PUBLIC_SITE_URL",
+      !process.env.APPWRITE_API_KEY &&
+        "APPWRITE_API_KEY",
+      !process.env.GROQ_API_KEY && "GROQ_API_KEY (optional, enables Groq AI)",
+    ].filter(Boolean) as string[];
+    return <Setup missing={missing} />;
+  }
+
+  const user=await currentUser();
+  if(!user?.emailVerification)redirect("/login");
+  const role=await new PointUpDB(admin().tables,user.$id).role();
+  if(role==="faculty"||role==="applicant"||role==="faculty_admin")redirect("/faculty");
+  return <Tracker name={user.name || ""} email={user.email ?? ""} />;
+}

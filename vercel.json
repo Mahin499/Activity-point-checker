@@ -1,0 +1,10 @@
+{
+  "buildCommand": "npm run build",
+  "framework": "nextjs",
+  "crons": [
+    {
+      "path": "/api/nptel/sync",
+      "schedule": "0 2 * * *"
+    }
+  ]
+}

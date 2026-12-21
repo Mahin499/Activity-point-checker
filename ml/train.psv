@@ -1,0 +1,64 @@
+rule|example1|example2|example3|example4
+1.1|Participated in university arts festival|Represented college at zonal sports games|Participation in intercollegiate football tournament|Contestant in KTU classical dance competition
+1.2|Won individual sports first prize|Solo dance winner university arts festival|Secured second place in singles badminton|Third prize in individual painting competition
+1.3|Football team won first prize|Group dance winners university arts|Second place team sports relay|Third prize in group music competition
+1.4|Poem published in annual college magazine|Article printed in campus magazine|Editorial committee certifies creative writing publication|Essay featured in official college magazine
+1.5|Driving licence issued for light motor vehicle|Four wheeler driving license|Licensed to drive a motor car|Transport department LMV driving licence
+1.6|Two days of flood relief service|48 hours over two days at relief camp|Disaster volunteer for 2 days|Two day pandemic aid collection
+1.7|One week of flood relief service|Seven days of pandemic volunteering|Disaster relief camp for five days|Six day community relief collection
+1.8|Donated blood at district hospital|Voluntary blood donation camp|Medical college blood bank donor|NSS recommended blood donation
+1.9|THRIVE project for five days|Tribal higher education mentoring under THRIVE|Interactive venture for excellence volunteer|One semester THRIVE outreach
+1.10|Planted a tree with geotag certificate|University NSS cell tree planting|Geo tagged sapling plantation|Tree geo tagging verified
+1.11|NSS volunteer completed two years|National Service Scheme volunteership|University NSS cell two year service certificate|Completed NSS manual volunteer term
+1.12|University NSS leadership camp 100 hours|Completed hundred hour leadership camp|University level leadership training camp|NSS cell certifies 100 hour camp
+1.13|First prize state NSS festival|Second place at state NSS meet|Won state NSS competition|State cell NSS fest winner
+1.14|NCC special service appreciation|State government commends exceptional NSS activities|Special service certificate from NSS cell|NCC directorate appreciation for outstanding service
+1.15|Recipient of national NSS award|State NCC award recipient|NSS state level award|National award for NCC cadet
+1.16|Attended approved national integration camp|NSS NIC participant|National youth festival NYF camp|Pre RDC camp attendance
+1.17|Volunteer in official state project ten days 50 hours|State NSS special project 50 hours|Ten day state government volunteer service|NCC official programme fifty hours in ten days
+1.18|Participated in Republic Day Camp|Independence Day camp IDC attendance|NCC RDC participant|International exchange sanctioned by state NSS cell
+1.19|NCC B certificate|NCC C examination certificate|One year NCC minimum parade attendance|Directorate awards cadet certificate C
+1.20|Half day first aid training|Emergency response CPR course|College fire safety training by fire and rescue|Certified basic life support BLS
+1.21|Basic swimming test passed|Sports council swimming proficiency|Registered swimming academy certification|Physical education swim test
+1.22|Elected college union executive member|University union office bearer|Member of university student union|Student union general secretary
+1.23|Member of magazine editorial board|College magazine editorial committee service|Served on editorial board for one year|Assistant member campus magazine board
+1.24|Convenor of union hobby club|Photography club executive member|Debate club convenor|College union coding club executive
+2.1|Participated in national level techno cultural fest|Participation in hackathon held as part of technical festival|Tech fest coding competition participant|Attended robotics contest during KTU approved techfest
+2.2|Won first prize at national level techno cultural fest|Winner of hackathon at technical festival|Tech fest second prize in coding|Third place in robotics at KTU approved techfest
+2.3|IEEE student chapter technical event participation|Attended SAE engineering design competition|Participated in ASME technical challenge|IET professional society hackathon participant
+2.4|IEEE technical challenge first prize|Second place at SAE engineering design competition|ASME technical contest winner|Won third prize in IET hackathon
+2.5|Attended full time workshop at IIT|Completed STTP at NIT|Full time conference seminar at central university|Webinar attendance at NIRF top hundred institute
+2.6|Presented poster at IIT conference|National poster presentation|KTU approved research poster session|Participated in technical poster exhibition at NIT
+2.7|Paper presentation at IIT conference|Presented research paper at NIT|Participated in KTU organized paper presentation|Presented paper at central university
+2.8|Paper presentation first prize at IIT|Won second place for paper at NIT|Best paper prize at KTU approved conference|Third prize paper presentation at central university
+2.9|Paper presentation in KTU affiliated college|Presented paper at affiliated institution|Affiliated engineering college paper presenter|Participated in paper session at affiliated campus
+2.10|Paper presentation winner at affiliated college|First prize for paper at KTU affiliated institution|Affiliated engineering college best paper award|Third prize paper presentation affiliated campus
+2.11|IEEE professional society membership for two years|Chapter chair of ACM student branch for two academic years|IET society chapter lead two years|ASCE member and event coordinator two years
+2.12|Department student association executive|Office bearer of departmental association|Department association event coordinator|Student association committee department of engineering
+2.13|Elected class representative|SFA certifies class representative|Served as class rep for academic year|Student class representative appointment
+2.14|Coordinator of six day industrial visit|Industrial visit student coordinator|IV coordinator six days|Coordinated class industrial tour for six days
+2.15|Placement cell coordinator for one year|Career guidance CGPU executive|Placement cell convenor|Campus recruitment placement committee member
+2.16|IEDC executive committee member|Innovation and entrepreneurship development cell event coordinator|One year IEDC office bearer|IEDC student event coordinator
+2.17|YIP student coordinator for one academic year|Young innovators programme campus coordinator|K DISC YIP coordination service|Coordinated Young Innovators Programme
+2.18|STRIDE membership for one academic year|Certified STRIDE volunteer|STRIDE leadership core member|STRIDE high impact project team L2
+2.19|ICFOSS club member two activities|FOSS club student lead|ICFOSS approved bootcamp or hackathon participation|Validated open source contribution under ICFOSS
+2.20|Completed short term internship for two weeks|Clinical exposure training ten working days|Completed fourteen day software internship|Host confirms 14 days internship completion
+2.21|IELTS academic English score|TOEFL iBT test report|PTE academic English proficiency|Cambridge BEC Vantage certification
+2.22|GRE aptitude score report|CAT percentile test score|GATE qualified all India rank|Official GMAT aptitude examination
+3.1|Industrial visit report four industries|Certified industrial training report in semester six|S5 industry visit observations and photographs|Individual report on industrial visit learning outcomes
+3.2|Best mini project in class|Selected as best seminar|Department best project award|Best class project evaluation committee
+3.3|Long term internship completed four months|Internship for three and a half months|KTU long term industrial internship|Six month internship completion letter
+3.4|IIT Madras LEAP bootcamp completed|LEAP LPB01 and LPB02 incubation cell|LEAP prototype assigned by mentor|IITMIC LEAP course completion
+3.5|YIP idea accepted in portal|Young innovators programme district finalist|K DISC YIP state winner|YIP shortlisted for district round
+3.6|STRIDE idea accepted phase one|STRIDE top 100 teams phase two|State level STRIDE winner|STRIDE top thirty finalist phase three
+3.7|GDC AI Workforce grading test|GDC fellow internship six months|AI workforce fellowship track coursework|GDC learning track completion
+3.8|ICFOSS certified working FOSS solution|Working open source innovation validated by ICFOSS|ICFOSS certificate of functional FOSS product|Working software solution certified by ICFOSS
+3.9|Startup registered under DPIIT|Company incorporation ROC|Kerala startup mission registration|MSME registered start up enterprise
+3.10|Patent application filed with IPO|Published in patent journal|Granted patent by WIPO|Patent licensed to industry
+3.11|Validated functional prototype|Working model developed and tested|Industry technology adoption letter|Innovation cell prototype testing
+3.12|Angel investment received|Venture capital funding agreement|Investor sanction letter for funding|Angel investor product funding
+3.13|Societal innovation with measurable impact|Social innovation deployed by local body|IEDC community solution impact validation|Implemented community project with measurable social benefit
+3.14|Scopus indexed journal publication|SCI journal paper acceptance letter|SCIE quartile Q1 article|Q3 journal publication accepted by editor
+3.15|Won second prize at Smart India Hackathon grand finale|First place national hackathon organized by ministry of education|KAVACH national cybersecurity hackathon third prize|AICTE national hackathon winner
+3.16|Participated in NASA international space apps challenge|International hackathon second prize|Google solution challenge global participation|Microsoft Imagine Cup global hackathon winner
+3.17|Completed KTU approved skilling course|University listed NPTEL skill development course hours|SWAYAM course in approved skilling list|Spoken tutorial IIT Bombay approved course certificate

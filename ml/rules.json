@@ -1,0 +1,3508 @@
+[
+  {
+    "code": "1.1",
+    "group": 1,
+    "page": 3,
+    "pdf": 6,
+    "name": "Sports, games or arts participation",
+    "options": {
+      "College": 1,
+      "Zonal": 5,
+      "State": 10,
+      "National": 20,
+      "International": 40
+    },
+    "scope": "1.1–1.3",
+    "cap": null,
+    "evidence": "KTU organized or approved. Certificate from host college, University, Dean (Student Affairs), Union Advisor, staff in charge or recognized professional body.",
+    "kind": "level",
+    "repeat": "Per distinct activity",
+    "review": "No explicit sports segment cap. A published limit is needed.",
+    "version": "ktu-2024.2",
+    "keywords": [
+      "sports",
+      "games",
+      "arts",
+      "participation",
+      "participated",
+      "university",
+      "festival",
+      "represented",
+      "college",
+      "zonal",
+      "intercollegiate",
+      "football",
+      "tournament",
+      "contestant",
+      "ktu",
+      "classical",
+      "dance",
+      "competition"
+    ],
+    "synonyms": [
+      "Participated in university arts festival",
+      "Represented college at zonal sports games",
+      "Participation in intercollegiate football tournament",
+      "Contestant in KTU classical dance competition"
+    ],
+    "description": "Sports, games or arts participation. KTU organized or approved. Certificate from host college, University, Dean (Student Affairs), Union Advisor, staff in charge or recognized professional body.",
+    "eventLevels": [
+      "College",
+      "Zonal",
+      "State",
+      "National",
+      "International"
+    ],
+    "status": [
+      "participated"
+    ],
+    "prizeRequirement": null,
+    "durationRequirement": null,
+    "eligibility": [
+      "KTU organized or approved. Certificate from host college, University, Dean (Student Affairs), Union Advisor, staff in charge or recognized professional body.",
+      "Per distinct activity",
+      "During programme only. Count highest achievement once."
+    ],
+    "documentaryEvidence": "KTU organized or approved. Certificate from host college, University, Dean (Student Affairs), Union Advisor, staff in charge or recognized professional body."
+  },
+  {
+    "code": "1.2",
+    "group": 1,
+    "page": 3,
+    "pdf": 6,
+    "name": "Individual sports or arts win",
+    "options": {
+      "College": 5,
+      "Zonal": 10,
+      "State": 20,
+      "National": 40,
+      "International": 40
+    },
+    "scope": "1.1–1.3",
+    "cap": null,
+    "evidence": "Top three. KTU organized or approved. Certificate from host college, University, Dean (Student Affairs), Union Advisor, staff in charge or recognized professional body.",
+    "kind": "level",
+    "repeat": "Per distinct activity",
+    "review": "No explicit sports segment cap. A published limit is needed.",
+    "version": "ktu-2024.2",
+    "keywords": [
+      "individual",
+      "sports",
+      "arts",
+      "win",
+      "won",
+      "first",
+      "prize",
+      "solo",
+      "dance",
+      "winner",
+      "university",
+      "festival",
+      "secured",
+      "second",
+      "place",
+      "singles",
+      "badminton",
+      "third",
+      "painting",
+      "competition"
+    ],
+    "synonyms": [
+      "Won individual sports first prize",
+      "Solo dance winner university arts festival",
+      "Secured second place in singles badminton",
+      "Third prize in individual painting competition"
+    ],
+    "description": "Individual sports or arts win. Top three. KTU organized or approved. Certificate from host college, University, Dean (Student Affairs), Union Advisor, staff in charge or recognized professional body.",
+    "eventLevels": [
+      "College",
+      "Zonal",
+      "State",
+      "National",
+      "International"
+    ],
+    "status": [
+      "won"
+    ],
+    "prizeRequirement": "Top three individual",
+    "durationRequirement": null,
+    "eligibility": [
+      "Top three. KTU organized or approved. Certificate from host college, University, Dean (Student Affairs), Union Advisor, staff in charge or recognized professional body.",
+      "Per distinct activity",
+      "During programme only. Count highest achievement once."
+    ],
+    "documentaryEvidence": "Top three. KTU organized or approved. Certificate from host college, University, Dean (Student Affairs), Union Advisor, staff in charge or recognized professional body."
+  },
+  {
+    "code": "1.3",
+    "group": 1,
+    "page": 3,
+    "pdf": 6,
+    "name": "Team sports or arts win",
+    "options": {
+      "College": 3,
+      "Zonal": 5,
+      "State": 15,
+      "National": 30,
+      "International": 40
+    },
+    "scope": "1.1–1.3",
+    "cap": null,
+    "evidence": "Top three. KTU organized or approved. Certificate from host college, University, Dean (Student Affairs), Union Advisor, staff in charge or recognized professional body.",
+    "kind": "level",
+    "repeat": "Per distinct activity",
+    "review": "No explicit sports segment cap. A published limit is needed.",
+    "version": "ktu-2024.2",
+    "keywords": [
+      "team",
+      "sports",
+      "arts",
+      "win",
+      "football",
+      "won",
+      "first",
+      "prize",
+      "group",
+      "dance",
+      "winners",
+      "university",
+      "second",
+      "place",
+      "relay",
+      "third",
+      "music",
+      "competition"
+    ],
+    "synonyms": [
+      "Football team won first prize",
+      "Group dance winners university arts",
+      "Second place team sports relay",
+      "Third prize in group music competition"
+    ],
+    "description": "Team sports or arts win. Top three. KTU organized or approved. Certificate from host college, University, Dean (Student Affairs), Union Advisor, staff in charge or recognized professional body.",
+    "eventLevels": [
+      "College",
+      "Zonal",
+      "State",
+      "National",
+      "International"
+    ],
+    "status": [
+      "won"
+    ],
+    "prizeRequirement": "Top three team",
+    "durationRequirement": null,
+    "eligibility": [
+      "Top three. KTU organized or approved. Certificate from host college, University, Dean (Student Affairs), Union Advisor, staff in charge or recognized professional body.",
+      "Per distinct activity",
+      "During programme only. Count highest achievement once."
+    ],
+    "documentaryEvidence": "Top three. KTU organized or approved. Certificate from host college, University, Dean (Student Affairs), Union Advisor, staff in charge or recognized professional body."
+  },
+  {
+    "code": "1.4",
+    "group": 1,
+    "page": 3,
+    "pdf": 6,
+    "name": "College magazine publication",
+    "options": {
+      "Completed": 5
+    },
+    "scope": "1.4",
+    "cap": 20,
+    "evidence": "Official release approved by editorial board or staff advisor. Published copy or editorial certificate.",
+    "kind": "fixed",
+    "repeat": "Per magazine per academic year",
+    "review": "KTU 2024 handbook",
+    "version": "ktu-2024.2",
+    "keywords": [
+      "college",
+      "magazine",
+      "publication",
+      "poem",
+      "published",
+      "annual",
+      "article",
+      "printed",
+      "campus",
+      "editorial",
+      "committee",
+      "certifies",
+      "creative",
+      "writing",
+      "essay",
+      "featured",
+      "official"
+    ],
+    "synonyms": [
+      "Poem published in annual college magazine",
+      "Article printed in campus magazine",
+      "Editorial committee certifies creative writing publication",
+      "Essay featured in official college magazine"
+    ],
+    "description": "College magazine publication. Official release approved by editorial board or staff advisor. Published copy or editorial certificate.",
+    "eventLevels": [],
+    "status": [
+      "documented achievement"
+    ],
+    "prizeRequirement": null,
+    "durationRequirement": null,
+    "eligibility": [
+      "Official release approved by editorial board or staff advisor. Published copy or editorial certificate.",
+      "Per magazine per academic year",
+      "During programme only. Count highest achievement once."
+    ],
+    "documentaryEvidence": "Official release approved by editorial board or staff advisor. Published copy or editorial certificate."
+  },
+  {
+    "code": "1.5",
+    "group": 1,
+    "page": 3,
+    "pdf": 6,
+    "name": "Four-wheeler driving licence",
+    "options": {
+      "Completed": 5
+    },
+    "scope": "1.5",
+    "cap": 5,
+    "evidence": "Copy of licence showing issue date within programme.",
+    "kind": "fixed",
+    "repeat": "Per distinct activity",
+    "review": "KTU 2024 handbook",
+    "version": "ktu-2024.2",
+    "keywords": [
+      "four",
+      "wheeler",
+      "driving",
+      "licence",
+      "light",
+      "motor",
+      "vehicle",
+      "license",
+      "licensed",
+      "drive",
+      "car",
+      "transport",
+      "department",
+      "lmv"
+    ],
+    "synonyms": [
+      "Driving licence issued for light motor vehicle",
+      "Four wheeler driving license",
+      "Licensed to drive a motor car",
+      "Transport department LMV driving licence"
+    ],
+    "description": "Four-wheeler driving licence. Copy of licence showing issue date within programme.",
+    "eventLevels": [],
+    "status": [
+      "documented achievement"
+    ],
+    "prizeRequirement": null,
+    "durationRequirement": null,
+    "eligibility": [
+      "Copy of licence showing issue date within programme.",
+      "Per distinct activity",
+      "During programme only. Count highest achievement once."
+    ],
+    "documentaryEvidence": "Copy of licence showing issue date within programme."
+  },
+  {
+    "code": "1.6",
+    "group": 1,
+    "page": 4,
+    "pdf": 7,
+    "name": "Two-day relief service",
+    "options": {
+      "Completed": 5
+    },
+    "scope": "1.6–1.7",
+    "cap": 10,
+    "evidence": "Pandemic or disaster relief including collections. Certificate from NSS officer, faculty coordinator, government, local body or NGO involved.",
+    "kind": "fixed",
+    "repeat": "Per distinct activity",
+    "review": "Shared category cap.",
+    "version": "ktu-2024.2",
+    "keywords": [
+      "two",
+      "day",
+      "relief",
+      "service",
+      "days",
+      "flood",
+      "hours",
+      "over",
+      "camp",
+      "disaster",
+      "volunteer",
+      "pandemic",
+      "aid",
+      "collection"
+    ],
+    "synonyms": [
+      "Two days of flood relief service",
+      "48 hours over two days at relief camp",
+      "Disaster volunteer for 2 days",
+      "Two day pandemic aid collection"
+    ],
+    "description": "Two-day relief service. Pandemic or disaster relief including collections. Certificate from NSS officer, faculty coordinator, government, local body or NGO involved.",
+    "eventLevels": [],
+    "status": [
+      "documented achievement"
+    ],
+    "prizeRequirement": null,
+    "durationRequirement": "Two days",
+    "eligibility": [
+      "Pandemic or disaster relief including collections. Certificate from NSS officer, faculty coordinator, government, local body or NGO involved.",
+      "Per distinct activity",
+      "During programme only. Count highest achievement once."
+    ],
+    "documentaryEvidence": "Pandemic or disaster relief including collections. Certificate from NSS officer, faculty coordinator, government, local body or NGO involved."
+  },
+  {
+    "code": "1.7",
+    "group": 1,
+    "page": 4,
+    "pdf": 7,
+    "name": "Relief service up to a week",
+    "options": {
+      "Completed": 10
+    },
+    "scope": "1.6–1.7",
+    "cap": 10,
+    "evidence": "Pandemic or disaster relief including collections. Certificate from NSS officer, faculty coordinator, government, local body or NGO involved. Confirm applicable duration tier.",
+    "kind": "fixed",
+    "repeat": "Per distinct activity",
+    "review": "Shared category cap.",
+    "version": "ktu-2024.2",
+    "keywords": [
+      "relief",
+      "service",
+      "week",
+      "flood",
+      "seven",
+      "days",
+      "pandemic",
+      "volunteering",
+      "disaster",
+      "camp",
+      "five",
+      "six",
+      "day",
+      "community",
+      "collection"
+    ],
+    "synonyms": [
+      "One week of flood relief service",
+      "Seven days of pandemic volunteering",
+      "Disaster relief camp for five days",
+      "Six day community relief collection"
+    ],
+    "description": "Relief service up to a week. Pandemic or disaster relief including collections. Certificate from NSS officer, faculty coordinator, government, local body or NGO involved. Confirm applicable duration tier.",
+    "eventLevels": [],
+    "status": [
+      "documented achievement"
+    ],
+    "prizeRequirement": null,
+    "durationRequirement": "Up to one week, distinct from the two-day tier",
+    "eligibility": [
+      "Pandemic or disaster relief including collections. Certificate from NSS officer, faculty coordinator, government, local body or NGO involved. Confirm applicable duration tier.",
+      "Per distinct activity",
+      "During programme only. Count highest achievement once."
+    ],
+    "documentaryEvidence": "Pandemic or disaster relief including collections. Certificate from NSS officer, faculty coordinator, government, local body or NGO involved. Confirm applicable duration tier."
+  },
+  {
+    "code": "1.8",
+    "group": 1,
+    "page": 4,
+    "pdf": 7,
+    "name": "Blood donation",
+    "options": {
+      "Completed": 5
+    },
+    "scope": "1.8",
+    "cap": 10,
+    "evidence": "Government, medical college, district hospital blood bank or state-licensed hospital certificate and NSS officer or University NSS Cell recommendation.",
+    "kind": "fixed",
+    "repeat": "Per distinct activity",
+    "review": "KTU 2024 handbook",
+    "version": "ktu-2024.2",
+    "keywords": [
+      "blood",
+      "donation",
+      "donated",
+      "district",
+      "hospital",
+      "voluntary",
+      "camp",
+      "medical",
+      "college",
+      "bank",
+      "donor",
+      "nss",
+      "recommended"
+    ],
+    "synonyms": [
+      "Donated blood at district hospital",
+      "Voluntary blood donation camp",
+      "Medical college blood bank donor",
+      "NSS recommended blood donation"
+    ],
+    "description": "Blood donation. Government, medical college, district hospital blood bank or state-licensed hospital certificate and NSS officer or University NSS Cell recommendation.",
+    "eventLevels": [],
+    "status": [
+      "documented achievement"
+    ],
+    "prizeRequirement": null,
+    "durationRequirement": null,
+    "eligibility": [
+      "Government, medical college, district hospital blood bank or state-licensed hospital certificate and NSS officer or University NSS Cell recommendation.",
+      "Per distinct activity",
+      "During programme only. Count highest achievement once."
+    ],
+    "documentaryEvidence": "Government, medical college, district hospital blood bank or state-licensed hospital certificate and NSS officer or University NSS Cell recommendation."
+  },
+  {
+    "code": "1.9",
+    "group": 1,
+    "page": 4,
+    "pdf": 7,
+    "name": "THRIVE project",
+    "options": {
+      "Completed": 10
+    },
+    "scope": "1.9",
+    "cap": 20,
+    "evidence": "Government THRIVE project, five days minimum in a semester. Authorized service certificate.",
+    "kind": "fixed",
+    "repeat": "Per semester",
+    "review": "KTU 2024 handbook",
+    "version": "ktu-2024.2",
+    "keywords": [
+      "thrive",
+      "project",
+      "five",
+      "days",
+      "tribal",
+      "higher",
+      "education",
+      "mentoring",
+      "interactive",
+      "venture",
+      "excellence",
+      "volunteer",
+      "semester",
+      "outreach"
+    ],
+    "synonyms": [
+      "THRIVE project for five days",
+      "Tribal higher education mentoring under THRIVE",
+      "Interactive venture for excellence volunteer",
+      "One semester THRIVE outreach"
+    ],
+    "description": "THRIVE project. Government THRIVE project, five days minimum in a semester. Authorized service certificate.",
+    "eventLevels": [],
+    "status": [
+      "documented achievement"
+    ],
+    "prizeRequirement": null,
+    "durationRequirement": "At least five days per semester",
+    "eligibility": [
+      "Government THRIVE project, five days minimum in a semester. Authorized service certificate.",
+      "Per semester",
+      "During programme only. Count highest achievement once."
+    ],
+    "documentaryEvidence": "Government THRIVE project, five days minimum in a semester. Authorized service certificate."
+  },
+  {
+    "code": "1.10",
+    "group": 1,
+    "page": 4,
+    "pdf": 7,
+    "name": "Tree planting",
+    "options": {
+      "Completed": 5
+    },
+    "scope": "1.10",
+    "cap": 5,
+    "evidence": "University NSS Cell geotagging certificate.",
+    "kind": "fixed",
+    "repeat": "Per distinct activity",
+    "review": "KTU 2024 handbook",
+    "version": "ktu-2024.2",
+    "keywords": [
+      "tree",
+      "planting",
+      "planted",
+      "geotag",
+      "university",
+      "nss",
+      "cell",
+      "geo",
+      "tagged",
+      "sapling",
+      "plantation",
+      "tagging",
+      "verified"
+    ],
+    "synonyms": [
+      "Planted a tree with geotag certificate",
+      "University NSS cell tree planting",
+      "Geo tagged sapling plantation",
+      "Tree geo tagging verified"
+    ],
+    "description": "Tree planting. University NSS Cell geotagging certificate.",
+    "eventLevels": [],
+    "status": [
+      "documented achievement"
+    ],
+    "prizeRequirement": null,
+    "durationRequirement": null,
+    "eligibility": [
+      "University NSS Cell geotagging certificate.",
+      "Per distinct activity",
+      "During programme only. Count highest achievement once."
+    ],
+    "documentaryEvidence": "University NSS Cell geotagging certificate."
+  },
+  {
+    "code": "1.11",
+    "group": 1,
+    "page": 4,
+    "pdf": 7,
+    "name": "NSS volunteership",
+    "options": {
+      "Completed": 30
+    },
+    "scope": "1.11–1.19",
+    "cap": 40,
+    "evidence": "Two completed years as per manual. University NSS Cell certificate.",
+    "kind": "fixed",
+    "repeat": "Per distinct activity",
+    "review": "Printed as 1.1.11. Check NSS continuation.",
+    "version": "ktu-2024.2",
+    "keywords": [
+      "nss",
+      "volunteership",
+      "volunteer",
+      "completed",
+      "two",
+      "years",
+      "national",
+      "service",
+      "scheme",
+      "university",
+      "cell",
+      "year",
+      "manual",
+      "term"
+    ],
+    "synonyms": [
+      "NSS volunteer completed two years",
+      "National Service Scheme volunteership",
+      "University NSS cell two year service certificate",
+      "Completed NSS manual volunteer term"
+    ],
+    "description": "NSS volunteership. Two completed years as per manual. University NSS Cell certificate.",
+    "eventLevels": [],
+    "status": [
+      "documented achievement"
+    ],
+    "prizeRequirement": null,
+    "durationRequirement": "Two completed years",
+    "eligibility": [
+      "Two completed years as per manual. University NSS Cell certificate.",
+      "Per distinct activity",
+      "During programme only. Count highest achievement once."
+    ],
+    "documentaryEvidence": "Two completed years as per manual. University NSS Cell certificate."
+  },
+  {
+    "code": "1.12",
+    "group": 1,
+    "page": 5,
+    "pdf": 8,
+    "name": "University leadership camp",
+    "options": {
+      "Completed": 20
+    },
+    "scope": "1.11–1.19",
+    "cap": 40,
+    "evidence": "100-hour camp. University NSS Cell certificate.",
+    "kind": "fixed",
+    "repeat": "Per distinct activity",
+    "review": "Shared category cap.",
+    "version": "ktu-2024.2",
+    "keywords": [
+      "university",
+      "leadership",
+      "camp",
+      "nss",
+      "100",
+      "hours",
+      "completed",
+      "hundred",
+      "hour",
+      "level",
+      "training",
+      "cell",
+      "certifies"
+    ],
+    "synonyms": [
+      "University NSS leadership camp 100 hours",
+      "Completed hundred hour leadership camp",
+      "University level leadership training camp",
+      "NSS cell certifies 100 hour camp"
+    ],
+    "description": "University leadership camp. 100-hour camp. University NSS Cell certificate.",
+    "eventLevels": [],
+    "status": [
+      "documented achievement"
+    ],
+    "prizeRequirement": null,
+    "durationRequirement": "100 hours",
+    "eligibility": [
+      "100-hour camp. University NSS Cell certificate.",
+      "Per distinct activity",
+      "During programme only. Count highest achievement once."
+    ],
+    "documentaryEvidence": "100-hour camp. University NSS Cell certificate."
+  },
+  {
+    "code": "1.13",
+    "group": 1,
+    "page": 5,
+    "pdf": 8,
+    "name": "State NSS competition win",
+    "options": {
+      "Completed": 15
+    },
+    "scope": "1.11–1.19",
+    "cap": 40,
+    "evidence": "First or second at state festival, meet or state government or NSS Cell contest. University or State NSS Cell or NCC Directorate certificate.",
+    "kind": "fixed",
+    "repeat": "Per distinct activity",
+    "review": "Shared category cap.",
+    "version": "ktu-2024.2",
+    "keywords": [
+      "state",
+      "nss",
+      "competition",
+      "win",
+      "first",
+      "prize",
+      "festival",
+      "second",
+      "place",
+      "meet",
+      "won",
+      "cell",
+      "fest",
+      "winner"
+    ],
+    "synonyms": [
+      "First prize state NSS festival",
+      "Second place at state NSS meet",
+      "Won state NSS competition",
+      "State cell NSS fest winner"
+    ],
+    "description": "State NSS competition win. First or second at state festival, meet or state government or NSS Cell contest. University or State NSS Cell or NCC Directorate certificate.",
+    "eventLevels": [
+      "State"
+    ],
+    "status": [
+      "won"
+    ],
+    "prizeRequirement": "First or second",
+    "durationRequirement": null,
+    "eligibility": [
+      "First or second at state festival, meet or state government or NSS Cell contest. University or State NSS Cell or NCC Directorate certificate.",
+      "Per distinct activity",
+      "During programme only. Count highest achievement once."
+    ],
+    "documentaryEvidence": "First or second at state festival, meet or state government or NSS Cell contest. University or State NSS Cell or NCC Directorate certificate."
+  },
+  {
+    "code": "1.14",
+    "group": 1,
+    "page": 5,
+    "pdf": 8,
+    "name": "Exceptional NSS or NCC service",
+    "options": {
+      "Completed": 15
+    },
+    "scope": "1.11–1.19",
+    "cap": 40,
+    "evidence": "State government, State NSS Cell or NCC Directorate special service or appreciation certificate.",
+    "kind": "fixed",
+    "repeat": "Per distinct activity",
+    "review": "Shared category cap.",
+    "version": "ktu-2024.2",
+    "keywords": [
+      "exceptional",
+      "nss",
+      "ncc",
+      "service",
+      "special",
+      "appreciation",
+      "state",
+      "government",
+      "commends",
+      "activities",
+      "cell",
+      "directorate",
+      "outstanding"
+    ],
+    "synonyms": [
+      "NCC special service appreciation",
+      "State government commends exceptional NSS activities",
+      "Special service certificate from NSS cell",
+      "NCC directorate appreciation for outstanding service"
+    ],
+    "description": "Exceptional NSS or NCC service. State government, State NSS Cell or NCC Directorate special service or appreciation certificate.",
+    "eventLevels": [],
+    "status": [
+      "documented achievement"
+    ],
+    "prizeRequirement": null,
+    "durationRequirement": null,
+    "eligibility": [
+      "State government, State NSS Cell or NCC Directorate special service or appreciation certificate.",
+      "Per distinct activity",
+      "During programme only. Count highest achievement once."
+    ],
+    "documentaryEvidence": "State government, State NSS Cell or NCC Directorate special service or appreciation certificate."
+  },
+  {
+    "code": "1.15",
+    "group": 1,
+    "page": 5,
+    "pdf": 8,
+    "name": "NSS or NCC award",
+    "options": {
+      "State": 15,
+      "National": 25
+    },
+    "scope": "1.11–1.19",
+    "cap": 40,
+    "evidence": "University or State NSS Cell or NCC Directorate certificate.",
+    "kind": "choice",
+    "repeat": "Per distinct activity",
+    "review": "Shared category cap.",
+    "version": "ktu-2024.2",
+    "keywords": [
+      "nss",
+      "ncc",
+      "award",
+      "recipient",
+      "national",
+      "state",
+      "level",
+      "cadet"
+    ],
+    "synonyms": [
+      "Recipient of national NSS award",
+      "State NCC award recipient",
+      "NSS state level award",
+      "National award for NCC cadet"
+    ],
+    "description": "NSS or NCC award. University or State NSS Cell or NCC Directorate certificate.",
+    "eventLevels": [
+      "State",
+      "National"
+    ],
+    "status": [
+      "documented achievement"
+    ],
+    "prizeRequirement": null,
+    "durationRequirement": null,
+    "eligibility": [
+      "University or State NSS Cell or NCC Directorate certificate.",
+      "Per distinct activity",
+      "During programme only. Count highest achievement once."
+    ],
+    "documentaryEvidence": "University or State NSS Cell or NCC Directorate certificate."
+  },
+  {
+    "code": "1.16",
+    "group": 1,
+    "page": 5,
+    "pdf": 8,
+    "name": "Approved national camp",
+    "options": {
+      "Completed": 15
+    },
+    "scope": "1.11–1.19",
+    "cap": 40,
+    "evidence": "Approved national camp, NIC, NYF or Pre-RDC. University or State NSS Cell or NCC Directorate certificate.",
+    "kind": "fixed",
+    "repeat": "Per distinct activity",
+    "review": "Shared category cap.",
+    "version": "ktu-2024.2",
+    "keywords": [
+      "approved",
+      "national",
+      "camp",
+      "attended",
+      "integration",
+      "nss",
+      "nic",
+      "participant",
+      "youth",
+      "festival",
+      "nyf",
+      "pre",
+      "rdc",
+      "attendance"
+    ],
+    "synonyms": [
+      "Attended approved national integration camp",
+      "NSS NIC participant",
+      "National youth festival NYF camp",
+      "Pre RDC camp attendance"
+    ],
+    "description": "Approved national camp. Approved national camp, NIC, NYF or Pre-RDC. University or State NSS Cell or NCC Directorate certificate.",
+    "eventLevels": [
+      "National"
+    ],
+    "status": [
+      "documented achievement"
+    ],
+    "prizeRequirement": null,
+    "durationRequirement": null,
+    "eligibility": [
+      "Approved national camp, NIC, NYF or Pre-RDC. University or State NSS Cell or NCC Directorate certificate.",
+      "Per distinct activity",
+      "During programme only. Count highest achievement once."
+    ],
+    "documentaryEvidence": "Approved national camp, NIC, NYF or Pre-RDC. University or State NSS Cell or NCC Directorate certificate."
+  },
+  {
+    "code": "1.17",
+    "group": 1,
+    "page": 5,
+    "pdf": 8,
+    "name": "State volunteer project",
+    "options": {
+      "Completed": 15
+    },
+    "scope": "1.11–1.19",
+    "cap": 40,
+    "evidence": "Official state, NSS or NCC project for 10 days and 50 hours. University or State NSS Cell or NCC Directorate certificate.",
+    "kind": "fixed",
+    "repeat": "Per distinct activity",
+    "review": "Shared category cap.",
+    "version": "ktu-2024.2",
+    "keywords": [
+      "state",
+      "volunteer",
+      "project",
+      "official",
+      "ten",
+      "days",
+      "hours",
+      "nss",
+      "special",
+      "day",
+      "government",
+      "service",
+      "ncc",
+      "programme",
+      "fifty"
+    ],
+    "synonyms": [
+      "Volunteer in official state project ten days 50 hours",
+      "State NSS special project 50 hours",
+      "Ten day state government volunteer service",
+      "NCC official programme fifty hours in ten days"
+    ],
+    "description": "State volunteer project. Official state, NSS or NCC project for 10 days and 50 hours. University or State NSS Cell or NCC Directorate certificate.",
+    "eventLevels": [],
+    "status": [
+      "documented achievement"
+    ],
+    "prizeRequirement": null,
+    "durationRequirement": "At least ten days and 50 hours",
+    "eligibility": [
+      "Official state, NSS or NCC project for 10 days and 50 hours. University or State NSS Cell or NCC Directorate certificate.",
+      "Per distinct activity",
+      "During programme only. Count highest achievement once."
+    ],
+    "documentaryEvidence": "Official state, NSS or NCC project for 10 days and 50 hours. University or State NSS Cell or NCC Directorate certificate."
+  },
+  {
+    "code": "1.18",
+    "group": 1,
+    "page": 5,
+    "pdf": 8,
+    "name": "RDC, IDC or international event",
+    "options": {
+      "Completed": 25
+    },
+    "scope": "1.11–1.19",
+    "cap": 40,
+    "evidence": "RDC, IDC or international participation approved by state cell or directorate. University or State NSS Cell or NCC Directorate certificate.",
+    "kind": "fixed",
+    "repeat": "Per distinct activity",
+    "review": "Shared category cap.",
+    "version": "ktu-2024.2",
+    "keywords": [
+      "rdc",
+      "idc",
+      "international",
+      "event",
+      "participated",
+      "republic",
+      "day",
+      "camp",
+      "independence",
+      "attendance",
+      "ncc",
+      "participant",
+      "exchange",
+      "sanctioned",
+      "state",
+      "nss",
+      "cell"
+    ],
+    "synonyms": [
+      "Participated in Republic Day Camp",
+      "Independence Day camp IDC attendance",
+      "NCC RDC participant",
+      "International exchange sanctioned by state NSS cell"
+    ],
+    "description": "RDC, IDC or international event. RDC, IDC or international participation approved by state cell or directorate. University or State NSS Cell or NCC Directorate certificate.",
+    "eventLevels": [
+      "National",
+      "International"
+    ],
+    "status": [
+      "documented achievement"
+    ],
+    "prizeRequirement": null,
+    "durationRequirement": null,
+    "eligibility": [
+      "RDC, IDC or international participation approved by state cell or directorate. University or State NSS Cell or NCC Directorate certificate.",
+      "Per distinct activity",
+      "During programme only. Count highest achievement once."
+    ],
+    "documentaryEvidence": "RDC, IDC or international participation approved by state cell or directorate. University or State NSS Cell or NCC Directorate certificate."
+  },
+  {
+    "code": "1.19",
+    "group": 1,
+    "page": 5,
+    "pdf": 8,
+    "name": "NCC certificate",
+    "options": {
+      "B certificate": 20,
+      "C certificate": 30,
+      "One year with parade attendance": 10
+    },
+    "scope": "1.11–1.19",
+    "cap": 40,
+    "evidence": "University or NCC Directorate proof including minimum attendance for one-year option.",
+    "kind": "choice",
+    "repeat": "Per distinct activity",
+    "review": "Shared category cap.",
+    "version": "ktu-2024.2",
+    "keywords": [
+      "ncc",
+      "examination",
+      "year",
+      "minimum",
+      "parade",
+      "attendance",
+      "directorate",
+      "awards",
+      "cadet"
+    ],
+    "synonyms": [
+      "NCC B certificate",
+      "NCC C examination certificate",
+      "One year NCC minimum parade attendance",
+      "Directorate awards cadet certificate C"
+    ],
+    "description": "NCC certificate. University or NCC Directorate proof including minimum attendance for one-year option.",
+    "eventLevels": [],
+    "status": [
+      "documented achievement"
+    ],
+    "prizeRequirement": null,
+    "durationRequirement": "One year and minimum parade attendance for the attendance route",
+    "eligibility": [
+      "University or NCC Directorate proof including minimum attendance for one-year option.",
+      "Per distinct activity",
+      "During programme only. Count highest achievement once."
+    ],
+    "documentaryEvidence": "University or NCC Directorate proof including minimum attendance for one-year option."
+  },
+  {
+    "code": "1.20",
+    "group": 1,
+    "page": 6,
+    "pdf": 9,
+    "name": "First aid or safety training",
+    "options": {
+      "Completed": 5
+    },
+    "scope": "1.20–1.21",
+    "cap": 10,
+    "evidence": "College level, at least half a day of emergency response, first aid, CPR, BLS or fire safety. Government, approved agency, Fire & Rescue or registered hospital certificate. Faculty or NSS officer signature if unavailable.",
+    "kind": "fixed",
+    "repeat": "Per distinct activity",
+    "review": "Shared category cap.",
+    "version": "ktu-2024.2",
+    "keywords": [
+      "first",
+      "aid",
+      "safety",
+      "training",
+      "half",
+      "day",
+      "emergency",
+      "response",
+      "cpr",
+      "course",
+      "college",
+      "fire",
+      "rescue",
+      "certified",
+      "basic",
+      "life",
+      "support",
+      "bls"
+    ],
+    "synonyms": [
+      "Half day first aid training",
+      "Emergency response CPR course",
+      "College fire safety training by fire and rescue",
+      "Certified basic life support BLS"
+    ],
+    "description": "First aid or safety training. College level, at least half a day of emergency response, first aid, CPR, BLS or fire safety. Government, approved agency, Fire & Rescue or registered hospital certificate. Faculty or NSS officer signature if unavailable.",
+    "eventLevels": [
+      "College"
+    ],
+    "status": [
+      "documented achievement"
+    ],
+    "prizeRequirement": null,
+    "durationRequirement": "At least half a day",
+    "eligibility": [
+      "College level, at least half a day of emergency response, first aid, CPR, BLS or fire safety. Government, approved agency, Fire & Rescue or registered hospital certificate. Faculty or NSS officer signature if unavailable.",
+      "Per distinct activity",
+      "During programme only. Count highest achievement once."
+    ],
+    "documentaryEvidence": "College level, at least half a day of emergency response, first aid, CPR, BLS or fire safety. Government, approved agency, Fire & Rescue or registered hospital certificate. Faculty or NSS officer signature if unavailable."
+  },
+  {
+    "code": "1.21",
+    "group": 1,
+    "page": 6,
+    "pdf": 9,
+    "name": "Swimming proficiency",
+    "options": {
+      "Completed": 5
+    },
+    "scope": "1.20–1.21",
+    "cap": 10,
+    "evidence": "Local government instructor, Kerala Sports Council coach, registered academy or formal college PE test certificate.",
+    "kind": "fixed",
+    "repeat": "Per distinct activity",
+    "review": "Shared category cap.",
+    "version": "ktu-2024.2",
+    "keywords": [
+      "swimming",
+      "proficiency",
+      "basic",
+      "test",
+      "passed",
+      "sports",
+      "council",
+      "registered",
+      "academy",
+      "certification",
+      "physical",
+      "education",
+      "swim"
+    ],
+    "synonyms": [
+      "Basic swimming test passed",
+      "Sports council swimming proficiency",
+      "Registered swimming academy certification",
+      "Physical education swim test"
+    ],
+    "description": "Swimming proficiency. Local government instructor, Kerala Sports Council coach, registered academy or formal college PE test certificate.",
+    "eventLevels": [],
+    "status": [
+      "documented achievement"
+    ],
+    "prizeRequirement": null,
+    "durationRequirement": null,
+    "eligibility": [
+      "Local government instructor, Kerala Sports Council coach, registered academy or formal college PE test certificate.",
+      "Per distinct activity",
+      "During programme only. Count highest achievement once."
+    ],
+    "documentaryEvidence": "Local government instructor, Kerala Sports Council coach, registered academy or formal college PE test certificate."
+  },
+  {
+    "code": "1.22",
+    "group": 1,
+    "page": 7,
+    "pdf": 10,
+    "name": "Student union",
+    "options": {
+      "College officer": 20,
+      "College executive": 15,
+      "University officer": 30,
+      "University member": 25
+    },
+    "scope": "1.22",
+    "cap": 30,
+    "evidence": "Non-officer members exclude officers. Union Advisor or Dean Academics certificate.",
+    "kind": "choice",
+    "repeat": "Per distinct activity",
+    "review": "KTU 2024 handbook",
+    "version": "ktu-2024.2",
+    "keywords": [
+      "student",
+      "union",
+      "elected",
+      "college",
+      "executive",
+      "member",
+      "university",
+      "office",
+      "bearer",
+      "general",
+      "secretary"
+    ],
+    "synonyms": [
+      "Elected college union executive member",
+      "University union office bearer",
+      "Member of university student union",
+      "Student union general secretary"
+    ],
+    "description": "Student union. Non-officer members exclude officers. Union Advisor or Dean Academics certificate.",
+    "eventLevels": [],
+    "status": [
+      "documented achievement"
+    ],
+    "prizeRequirement": null,
+    "durationRequirement": null,
+    "eligibility": [
+      "Non-officer members exclude officers. Union Advisor or Dean Academics certificate.",
+      "Per distinct activity",
+      "During programme only. Count highest achievement once."
+    ],
+    "documentaryEvidence": "Non-officer members exclude officers. Union Advisor or Dean Academics certificate."
+  },
+  {
+    "code": "1.23",
+    "group": 1,
+    "page": 7,
+    "pdf": 10,
+    "name": "Magazine editorial board",
+    "options": {
+      "Completed": 5
+    },
+    "scope": "1.23–1.24",
+    "cap": 10,
+    "evidence": "Excludes editor. Up to eight per academic year. Editorial staff or Union Advisor certificate.",
+    "kind": "fixed",
+    "repeat": "Per academic year",
+    "review": "Shared category cap.",
+    "version": "ktu-2024.2",
+    "keywords": [
+      "magazine",
+      "editorial",
+      "board",
+      "member",
+      "college",
+      "committee",
+      "service",
+      "served",
+      "year",
+      "assistant",
+      "campus"
+    ],
+    "synonyms": [
+      "Member of magazine editorial board",
+      "College magazine editorial committee service",
+      "Served on editorial board for one year",
+      "Assistant member campus magazine board"
+    ],
+    "description": "Magazine editorial board. Excludes editor. Up to eight per academic year. Editorial staff or Union Advisor certificate.",
+    "eventLevels": [],
+    "status": [
+      "documented achievement"
+    ],
+    "prizeRequirement": null,
+    "durationRequirement": null,
+    "eligibility": [
+      "Excludes editor. Up to eight per academic year. Editorial staff or Union Advisor certificate.",
+      "Per academic year",
+      "During programme only. Count highest achievement once."
+    ],
+    "documentaryEvidence": "Excludes editor. Up to eight per academic year. Editorial staff or Union Advisor certificate."
+  },
+  {
+    "code": "1.24",
+    "group": 1,
+    "page": 7,
+    "pdf": 10,
+    "name": "Hobby club leadership",
+    "options": {
+      "Completed": 5
+    },
+    "scope": "1.23–1.24",
+    "cap": 10,
+    "evidence": "College Union club executive or convenor. Club staff and Union Advisor certification.",
+    "kind": "fixed",
+    "repeat": "Per academic year",
+    "review": "Shared category cap.",
+    "version": "ktu-2024.2",
+    "keywords": [
+      "hobby",
+      "club",
+      "leadership",
+      "convenor",
+      "union",
+      "photography",
+      "executive",
+      "member",
+      "debate",
+      "college",
+      "coding"
+    ],
+    "synonyms": [
+      "Convenor of union hobby club",
+      "Photography club executive member",
+      "Debate club convenor",
+      "College union coding club executive"
+    ],
+    "description": "Hobby club leadership. College Union club executive or convenor. Club staff and Union Advisor certification.",
+    "eventLevels": [],
+    "status": [
+      "documented achievement"
+    ],
+    "prizeRequirement": null,
+    "durationRequirement": null,
+    "eligibility": [
+      "College Union club executive or convenor. Club staff and Union Advisor certification.",
+      "Per academic year",
+      "During programme only. Count highest achievement once."
+    ],
+    "documentaryEvidence": "College Union club executive or convenor. Club staff and Union Advisor certification."
+  },
+  {
+    "code": "2.1",
+    "group": 2,
+    "page": 8,
+    "pdf": 11,
+    "name": "Tech fest participation",
+    "options": {
+      "College": 2,
+      "Zonal": 5,
+      "State": 10,
+      "National": 20,
+      "International": 30
+    },
+    "scope": "2.1–2.4",
+    "cap": 40,
+    "evidence": "KTU organized or approved. Host, society staff, Dean (Student Affairs) or Union Advisor certificate with SFA verification.",
+    "kind": "level",
+    "repeat": "Per distinct activity",
+    "review": "Shared category cap.",
+    "version": "ktu-2024.2",
+    "keywords": [
+      "tech",
+      "fest",
+      "participation",
+      "participated",
+      "national",
+      "level",
+      "techno",
+      "cultural",
+      "hackathon",
+      "held",
+      "part",
+      "technical",
+      "festival",
+      "coding",
+      "competition",
+      "participant",
+      "attended",
+      "robotics",
+      "contest",
+      "during",
+      "ktu",
+      "approved",
+      "techfest"
+    ],
+    "synonyms": [
+      "Participated in national level techno cultural fest",
+      "Participation in hackathon held as part of technical festival",
+      "Tech fest coding competition participant",
+      "Attended robotics contest during KTU approved techfest"
+    ],
+    "description": "Tech fest participation. KTU organized or approved. Host, society staff, Dean (Student Affairs) or Union Advisor certificate with SFA verification.",
+    "eventLevels": [
+      "College",
+      "Zonal",
+      "State",
+      "National",
+      "International"
+    ],
+    "status": [
+      "participated"
+    ],
+    "prizeRequirement": null,
+    "durationRequirement": null,
+    "eligibility": [
+      "KTU organized or approved. Host, society staff, Dean (Student Affairs) or Union Advisor certificate with SFA verification.",
+      "Per distinct activity",
+      "During programme only. Count highest achievement once."
+    ],
+    "documentaryEvidence": "KTU organized or approved. Host, society staff, Dean (Student Affairs) or Union Advisor certificate with SFA verification."
+  },
+  {
+    "code": "2.2",
+    "group": 2,
+    "page": 8,
+    "pdf": 11,
+    "name": "Tech fest winner",
+    "options": {
+      "College": 5,
+      "Zonal": 10,
+      "State": 20,
+      "National": 40,
+      "International": 40
+    },
+    "scope": "2.1–2.4",
+    "cap": 40,
+    "evidence": "KTU organized or approved. Host, society staff, Dean (Student Affairs) or Union Advisor certificate with SFA verification.",
+    "kind": "level",
+    "repeat": "Per distinct activity",
+    "review": "Shared category cap.",
+    "version": "ktu-2024.2",
+    "keywords": [
+      "tech",
+      "fest",
+      "winner",
+      "won",
+      "first",
+      "prize",
+      "national",
+      "level",
+      "techno",
+      "cultural",
+      "hackathon",
+      "technical",
+      "festival",
+      "second",
+      "coding",
+      "third",
+      "place",
+      "robotics",
+      "ktu",
+      "approved",
+      "techfest"
+    ],
+    "synonyms": [
+      "Won first prize at national level techno cultural fest",
+      "Winner of hackathon at technical festival",
+      "Tech fest second prize in coding",
+      "Third place in robotics at KTU approved techfest"
+    ],
+    "description": "Tech fest winner. KTU organized or approved. Host, society staff, Dean (Student Affairs) or Union Advisor certificate with SFA verification.",
+    "eventLevels": [
+      "College",
+      "Zonal",
+      "State",
+      "National",
+      "International"
+    ],
+    "status": [
+      "won"
+    ],
+    "prizeRequirement": "Winner proof",
+    "durationRequirement": null,
+    "eligibility": [
+      "KTU organized or approved. Host, society staff, Dean (Student Affairs) or Union Advisor certificate with SFA verification.",
+      "Per distinct activity",
+      "During programme only. Count highest achievement once."
+    ],
+    "documentaryEvidence": "KTU organized or approved. Host, society staff, Dean (Student Affairs) or Union Advisor certificate with SFA verification."
+  },
+  {
+    "code": "2.3",
+    "group": 2,
+    "page": 8,
+    "pdf": 11,
+    "name": "Professional society event",
+    "options": {
+      "College": 2,
+      "Zonal": 5,
+      "State": 10,
+      "National": 15,
+      "International": 20
+    },
+    "scope": "2.1–2.4",
+    "cap": 40,
+    "evidence": "Technical event by IEEE, IET, ASME, SAE or similar society. Host, society staff, Dean (Student Affairs) or Union Advisor certificate with SFA verification.",
+    "kind": "level",
+    "repeat": "Per distinct activity",
+    "review": "Shared category cap.",
+    "version": "ktu-2024.2",
+    "keywords": [
+      "professional",
+      "society",
+      "event",
+      "ieee",
+      "student",
+      "chapter",
+      "technical",
+      "participation",
+      "attended",
+      "sae",
+      "engineering",
+      "design",
+      "competition",
+      "participated",
+      "asme",
+      "challenge",
+      "iet",
+      "hackathon",
+      "participant"
+    ],
+    "synonyms": [
+      "IEEE student chapter technical event participation",
+      "Attended SAE engineering design competition",
+      "Participated in ASME technical challenge",
+      "IET professional society hackathon participant"
+    ],
+    "description": "Professional society event. Technical event by IEEE, IET, ASME, SAE or similar society. Host, society staff, Dean (Student Affairs) or Union Advisor certificate with SFA verification.",
+    "eventLevels": [
+      "College",
+      "Zonal",
+      "State",
+      "National",
+      "International"
+    ],
+    "status": [
+      "participated"
+    ],
+    "prizeRequirement": null,
+    "durationRequirement": null,
+    "eligibility": [
+      "Technical event by IEEE, IET, ASME, SAE or similar society. Host, society staff, Dean (Student Affairs) or Union Advisor certificate with SFA verification.",
+      "Per distinct activity",
+      "During programme only. Count highest achievement once."
+    ],
+    "documentaryEvidence": "Technical event by IEEE, IET, ASME, SAE or similar society. Host, society staff, Dean (Student Affairs) or Union Advisor certificate with SFA verification."
+  },
+  {
+    "code": "2.4",
+    "group": 2,
+    "page": 8,
+    "pdf": 11,
+    "name": "Professional society win",
+    "options": {
+      "College": 3,
+      "Zonal": 7,
+      "State": 15,
+      "National": 25,
+      "International": 35
+    },
+    "scope": "2.1–2.4",
+    "cap": 40,
+    "evidence": "Top three in a society technical competition. Host, society staff, Dean (Student Affairs) or Union Advisor certificate with SFA verification.",
+    "kind": "level",
+    "repeat": "Per distinct activity",
+    "review": "Shared category cap.",
+    "version": "ktu-2024.2",
+    "keywords": [
+      "professional",
+      "society",
+      "win",
+      "ieee",
+      "technical",
+      "challenge",
+      "first",
+      "prize",
+      "second",
+      "place",
+      "sae",
+      "engineering",
+      "design",
+      "competition",
+      "asme",
+      "contest",
+      "winner",
+      "won",
+      "third",
+      "iet",
+      "hackathon"
+    ],
+    "synonyms": [
+      "IEEE technical challenge first prize",
+      "Second place at SAE engineering design competition",
+      "ASME technical contest winner",
+      "Won third prize in IET hackathon"
+    ],
+    "description": "Professional society win. Top three in a society technical competition. Host, society staff, Dean (Student Affairs) or Union Advisor certificate with SFA verification.",
+    "eventLevels": [
+      "College",
+      "Zonal",
+      "State",
+      "National",
+      "International"
+    ],
+    "status": [
+      "won"
+    ],
+    "prizeRequirement": "First, second or third",
+    "durationRequirement": null,
+    "eligibility": [
+      "Top three in a society technical competition. Host, society staff, Dean (Student Affairs) or Union Advisor certificate with SFA verification.",
+      "Per distinct activity",
+      "During programme only. Count highest achievement once."
+    ],
+    "documentaryEvidence": "Top three in a society technical competition. Host, society staff, Dean (Student Affairs) or Union Advisor certificate with SFA verification."
+  },
+  {
+    "code": "2.5",
+    "group": 2,
+    "page": 8,
+    "pdf": 11,
+    "name": "Workshop, seminar or conference",
+    "options": {
+      "Completed": 5
+    },
+    "scope": "2.5",
+    "cap": 15,
+    "evidence": "Full-time conference, seminar, webinar, workshop or STTP at IIT, IIIT, NIT, central university, institution of national importance or NIRF top 100. Excludes college fest workshops. Host, society staff, Dean (Student Affairs) or Union Advisor certificate with SFA verification.",
+    "kind": "fixed",
+    "repeat": "Per distinct activity",
+    "review": "KTU 2024 handbook",
+    "version": "ktu-2024.2",
+    "keywords": [
+      "workshop",
+      "seminar",
+      "conference",
+      "attended",
+      "full",
+      "time",
+      "iit",
+      "completed",
+      "sttp",
+      "nit",
+      "central",
+      "university",
+      "webinar",
+      "attendance",
+      "nirf",
+      "top",
+      "hundred",
+      "institute"
+    ],
+    "synonyms": [
+      "Attended full time workshop at IIT",
+      "Completed STTP at NIT",
+      "Full time conference seminar at central university",
+      "Webinar attendance at NIRF top hundred institute"
+    ],
+    "description": "Workshop, seminar or conference. Full-time conference, seminar, webinar, workshop or STTP at IIT, IIIT, NIT, central university, institution of national importance or NIRF top 100. Excludes college fest workshops. Host, society staff, Dean (Student Affairs) or Union Advisor certificate with SFA verification.",
+    "eventLevels": [],
+    "status": [
+      "documented achievement"
+    ],
+    "prizeRequirement": null,
+    "durationRequirement": "Full time, outside college festivals",
+    "eligibility": [
+      "Full-time conference, seminar, webinar, workshop or STTP at IIT, IIIT, NIT, central university, institution of national importance or NIRF top 100. Excludes college fest workshops. Host, society staff, Dean (Student Affairs) or Union Advisor certificate with SFA verification.",
+      "Per distinct activity",
+      "During programme only. Count highest achievement once."
+    ],
+    "documentaryEvidence": "Full-time conference, seminar, webinar, workshop or STTP at IIT, IIIT, NIT, central university, institution of national importance or NIRF top 100. Excludes college fest workshops. Host, society staff, Dean (Student Affairs) or Union Advisor certificate with SFA verification."
+  },
+  {
+    "code": "2.6",
+    "group": 2,
+    "page": 8,
+    "pdf": 11,
+    "name": "Poster presentation",
+    "options": {
+      "Completed": 5
+    },
+    "scope": "2.6–2.10",
+    "cap": 40,
+    "evidence": "KTU organized or approved, or IIT, IIIT, NIT, central university, institution of national importance or NIRF top 100. Host, society staff, Dean (Student Affairs) or Union Advisor certificate with SFA verification.",
+    "kind": "fixed",
+    "repeat": "Per distinct activity",
+    "review": "Shared category cap.",
+    "version": "ktu-2024.2",
+    "keywords": [
+      "poster",
+      "presentation",
+      "presented",
+      "iit",
+      "conference",
+      "national",
+      "ktu",
+      "approved",
+      "research",
+      "session",
+      "participated",
+      "technical",
+      "exhibition",
+      "nit"
+    ],
+    "synonyms": [
+      "Presented poster at IIT conference",
+      "National poster presentation",
+      "KTU approved research poster session",
+      "Participated in technical poster exhibition at NIT"
+    ],
+    "description": "Poster presentation. KTU organized or approved, or IIT, IIIT, NIT, central university, institution of national importance or NIRF top 100. Host, society staff, Dean (Student Affairs) or Union Advisor certificate with SFA verification.",
+    "eventLevels": [],
+    "status": [
+      "participated"
+    ],
+    "prizeRequirement": null,
+    "durationRequirement": null,
+    "eligibility": [
+      "KTU organized or approved, or IIT, IIIT, NIT, central university, institution of national importance or NIRF top 100. Host, society staff, Dean (Student Affairs) or Union Advisor certificate with SFA verification.",
+      "Per distinct activity",
+      "During programme only. Count highest achievement once."
+    ],
+    "documentaryEvidence": "KTU organized or approved, or IIT, IIIT, NIT, central university, institution of national importance or NIRF top 100. Host, society staff, Dean (Student Affairs) or Union Advisor certificate with SFA verification."
+  },
+  {
+    "code": "2.7",
+    "group": 2,
+    "page": 9,
+    "pdf": 12,
+    "name": "Paper presentation",
+    "options": {
+      "Completed": 10
+    },
+    "scope": "2.6–2.10",
+    "cap": 40,
+    "evidence": "Organized by KTU or IIT, IIIT, NIT, central university, institution of national importance or NIRF top 100. Host, society staff, Dean (Student Affairs) or Union Advisor certificate with SFA verification.",
+    "kind": "fixed",
+    "repeat": "Per distinct activity",
+    "review": "Shared category cap.",
+    "version": "ktu-2024.2",
+    "keywords": [
+      "paper",
+      "presentation",
+      "iit",
+      "conference",
+      "presented",
+      "research",
+      "nit",
+      "participated",
+      "ktu",
+      "organized",
+      "central",
+      "university"
+    ],
+    "synonyms": [
+      "Paper presentation at IIT conference",
+      "Presented research paper at NIT",
+      "Participated in KTU organized paper presentation",
+      "Presented paper at central university"
+    ],
+    "description": "Paper presentation. Organized by KTU or IIT, IIIT, NIT, central university, institution of national importance or NIRF top 100. Host, society staff, Dean (Student Affairs) or Union Advisor certificate with SFA verification.",
+    "eventLevels": [],
+    "status": [
+      "participated"
+    ],
+    "prizeRequirement": null,
+    "durationRequirement": null,
+    "eligibility": [
+      "Organized by KTU or IIT, IIIT, NIT, central university, institution of national importance or NIRF top 100. Host, society staff, Dean (Student Affairs) or Union Advisor certificate with SFA verification.",
+      "Per distinct activity",
+      "During programme only. Count highest achievement once."
+    ],
+    "documentaryEvidence": "Organized by KTU or IIT, IIIT, NIT, central university, institution of national importance or NIRF top 100. Host, society staff, Dean (Student Affairs) or Union Advisor certificate with SFA verification."
+  },
+  {
+    "code": "2.8",
+    "group": 2,
+    "page": 9,
+    "pdf": 12,
+    "name": "Paper presentation prize",
+    "options": {
+      "First": 20,
+      "Second": 15,
+      "Third": 15
+    },
+    "scope": "2.6–2.10",
+    "cap": 40,
+    "evidence": "KTU organized or approved, or IIT, IIIT, NIT, central university, institution of national importance or NIRF top 100. Host, society staff, Dean (Student Affairs) or Union Advisor certificate with SFA verification.",
+    "kind": "choice",
+    "repeat": "Per distinct activity",
+    "review": "Shared category cap.",
+    "version": "ktu-2024.2",
+    "keywords": [
+      "paper",
+      "presentation",
+      "prize",
+      "first",
+      "iit",
+      "won",
+      "second",
+      "place",
+      "nit",
+      "best",
+      "ktu",
+      "approved",
+      "conference",
+      "third",
+      "central",
+      "university"
+    ],
+    "synonyms": [
+      "Paper presentation first prize at IIT",
+      "Won second place for paper at NIT",
+      "Best paper prize at KTU approved conference",
+      "Third prize paper presentation at central university"
+    ],
+    "description": "Paper presentation prize. KTU organized or approved, or IIT, IIIT, NIT, central university, institution of national importance or NIRF top 100. Host, society staff, Dean (Student Affairs) or Union Advisor certificate with SFA verification.",
+    "eventLevels": [],
+    "status": [
+      "won"
+    ],
+    "prizeRequirement": "First, second or third",
+    "durationRequirement": null,
+    "eligibility": [
+      "KTU organized or approved, or IIT, IIIT, NIT, central university, institution of national importance or NIRF top 100. Host, society staff, Dean (Student Affairs) or Union Advisor certificate with SFA verification.",
+      "Per distinct activity",
+      "During programme only. Count highest achievement once."
+    ],
+    "documentaryEvidence": "KTU organized or approved, or IIT, IIIT, NIT, central university, institution of national importance or NIRF top 100. Host, society staff, Dean (Student Affairs) or Union Advisor certificate with SFA verification."
+  },
+  {
+    "code": "2.9",
+    "group": 2,
+    "page": 9,
+    "pdf": 12,
+    "name": "Affiliated college paper presentation",
+    "options": {
+      "Completed": 5
+    },
+    "scope": "2.6–2.10",
+    "cap": 40,
+    "evidence": "KTU-affiliated host. Host, society staff, Dean (Student Affairs) or Union Advisor certificate with SFA verification.",
+    "kind": "fixed",
+    "repeat": "Per distinct activity",
+    "review": "Shared category cap.",
+    "version": "ktu-2024.2",
+    "keywords": [
+      "affiliated",
+      "college",
+      "paper",
+      "presentation",
+      "ktu",
+      "presented",
+      "institution",
+      "engineering",
+      "presenter",
+      "participated",
+      "session",
+      "campus"
+    ],
+    "synonyms": [
+      "Paper presentation in KTU affiliated college",
+      "Presented paper at affiliated institution",
+      "Affiliated engineering college paper presenter",
+      "Participated in paper session at affiliated campus"
+    ],
+    "description": "Affiliated college paper presentation. KTU-affiliated host. Host, society staff, Dean (Student Affairs) or Union Advisor certificate with SFA verification.",
+    "eventLevels": [],
+    "status": [
+      "participated"
+    ],
+    "prizeRequirement": null,
+    "durationRequirement": null,
+    "eligibility": [
+      "KTU-affiliated host. Host, society staff, Dean (Student Affairs) or Union Advisor certificate with SFA verification.",
+      "Per distinct activity",
+      "During programme only. Count highest achievement once."
+    ],
+    "documentaryEvidence": "KTU-affiliated host. Host, society staff, Dean (Student Affairs) or Union Advisor certificate with SFA verification."
+  },
+  {
+    "code": "2.10",
+    "group": 2,
+    "page": 9,
+    "pdf": 12,
+    "name": "Affiliated college paper prize",
+    "options": {
+      "First": 10,
+      "Second": 7,
+      "Third": 7
+    },
+    "scope": "2.6–2.10",
+    "cap": 40,
+    "evidence": "KTU-affiliated host. Host, society staff, Dean (Student Affairs) or Union Advisor certificate with SFA verification.",
+    "kind": "choice",
+    "repeat": "Per distinct activity",
+    "review": "Shared category cap.",
+    "version": "ktu-2024.2",
+    "keywords": [
+      "affiliated",
+      "college",
+      "paper",
+      "prize",
+      "presentation",
+      "winner",
+      "first",
+      "ktu",
+      "institution",
+      "engineering",
+      "best",
+      "award",
+      "third",
+      "campus"
+    ],
+    "synonyms": [
+      "Paper presentation winner at affiliated college",
+      "First prize for paper at KTU affiliated institution",
+      "Affiliated engineering college best paper award",
+      "Third prize paper presentation affiliated campus"
+    ],
+    "description": "Affiliated college paper prize. KTU-affiliated host. Host, society staff, Dean (Student Affairs) or Union Advisor certificate with SFA verification.",
+    "eventLevels": [],
+    "status": [
+      "won"
+    ],
+    "prizeRequirement": "First, second or third",
+    "durationRequirement": null,
+    "eligibility": [
+      "KTU-affiliated host. Host, society staff, Dean (Student Affairs) or Union Advisor certificate with SFA verification.",
+      "Per distinct activity",
+      "During programme only. Count highest achievement once."
+    ],
+    "documentaryEvidence": "KTU-affiliated host. Host, society staff, Dean (Student Affairs) or Union Advisor certificate with SFA verification."
+  },
+  {
+    "code": "2.11",
+    "group": 2,
+    "page": 9,
+    "pdf": 12,
+    "name": "Professional society membership",
+    "options": {
+      "Member": 5,
+      "Executive": 10,
+      "Secretary, lead or chair": 15,
+      "Event coordinator": 5
+    },
+    "scope": "2.11",
+    "cap": 15,
+    "evidence": "Student professional society for two academic years minimum. Host, society staff, Dean (Student Affairs) or Union Advisor certificate with SFA verification.",
+    "kind": "choice",
+    "repeat": "Membership or per coordinated event",
+    "review": "KTU 2024 handbook",
+    "version": "ktu-2024.2",
+    "keywords": [
+      "professional",
+      "society",
+      "membership",
+      "ieee",
+      "two",
+      "years",
+      "chapter",
+      "chair",
+      "acm",
+      "student",
+      "branch",
+      "academic",
+      "iet",
+      "lead",
+      "asce",
+      "member",
+      "event",
+      "coordinator"
+    ],
+    "synonyms": [
+      "IEEE professional society membership for two years",
+      "Chapter chair of ACM student branch for two academic years",
+      "IET society chapter lead two years",
+      "ASCE member and event coordinator two years"
+    ],
+    "description": "Professional society membership. Student professional society for two academic years minimum. Host, society staff, Dean (Student Affairs) or Union Advisor certificate with SFA verification.",
+    "eventLevels": [],
+    "status": [
+      "documented achievement"
+    ],
+    "prizeRequirement": null,
+    "durationRequirement": "At least two academic years",
+    "eligibility": [
+      "Student professional society for two academic years minimum. Host, society staff, Dean (Student Affairs) or Union Advisor certificate with SFA verification.",
+      "Membership or per coordinated event",
+      "During programme only. Count highest achievement once."
+    ],
+    "documentaryEvidence": "Student professional society for two academic years minimum. Host, society staff, Dean (Student Affairs) or Union Advisor certificate with SFA verification."
+  },
+  {
+    "code": "2.12",
+    "group": 2,
+    "page": 9,
+    "pdf": 12,
+    "name": "Department association",
+    "options": {
+      "Executive or officer": 5,
+      "Event coordinator": 5
+    },
+    "scope": "2.12",
+    "cap": 10,
+    "evidence": "HoD certificate.",
+    "kind": "choice",
+    "repeat": "Per academic year or coordinated event",
+    "review": "KTU 2024 handbook",
+    "version": "ktu-2024.2",
+    "keywords": [
+      "department",
+      "association",
+      "student",
+      "executive",
+      "office",
+      "bearer",
+      "departmental",
+      "event",
+      "coordinator",
+      "committee",
+      "engineering"
+    ],
+    "synonyms": [
+      "Department student association executive",
+      "Office bearer of departmental association",
+      "Department association event coordinator",
+      "Student association committee department of engineering"
+    ],
+    "description": "Department association. HoD certificate.",
+    "eventLevels": [],
+    "status": [
+      "documented achievement"
+    ],
+    "prizeRequirement": null,
+    "durationRequirement": null,
+    "eligibility": [
+      "HoD certificate.",
+      "Per academic year or coordinated event",
+      "During programme only. Count highest achievement once."
+    ],
+    "documentaryEvidence": "HoD certificate."
+  },
+  {
+    "code": "2.13",
+    "group": 2,
+    "page": 9,
+    "pdf": 12,
+    "name": "Class representative",
+    "options": {
+      "Completed": 5
+    },
+    "scope": "2.13",
+    "cap": 10,
+    "evidence": "One per class. SFA certificate.",
+    "kind": "fixed",
+    "repeat": "Per academic year",
+    "review": "KTU 2024 handbook",
+    "version": "ktu-2024.2",
+    "keywords": [
+      "class",
+      "representative",
+      "elected",
+      "sfa",
+      "certifies",
+      "served",
+      "rep",
+      "academic",
+      "year",
+      "student",
+      "appointment"
+    ],
+    "synonyms": [
+      "Elected class representative",
+      "SFA certifies class representative",
+      "Served as class rep for academic year",
+      "Student class representative appointment"
+    ],
+    "description": "Class representative. One per class. SFA certificate.",
+    "eventLevels": [],
+    "status": [
+      "documented achievement"
+    ],
+    "prizeRequirement": null,
+    "durationRequirement": null,
+    "eligibility": [
+      "One per class. SFA certificate.",
+      "Per academic year",
+      "During programme only. Count highest achievement once."
+    ],
+    "documentaryEvidence": "One per class. SFA certificate."
+  },
+  {
+    "code": "2.14",
+    "group": 2,
+    "page": 9,
+    "pdf": 12,
+    "name": "Industrial visit coordinator",
+    "options": {
+      "Completed": 5
+    },
+    "scope": "2.14",
+    "cap": 5,
+    "evidence": "Six days minimum, maximum two coordinators per class. SFA proof.",
+    "kind": "fixed",
+    "repeat": "Per distinct activity",
+    "review": "KTU 2024 handbook",
+    "version": "ktu-2024.2",
+    "keywords": [
+      "industrial",
+      "visit",
+      "coordinator",
+      "six",
+      "day",
+      "student",
+      "days",
+      "coordinated",
+      "class",
+      "tour"
+    ],
+    "synonyms": [
+      "Coordinator of six day industrial visit",
+      "Industrial visit student coordinator",
+      "IV coordinator six days",
+      "Coordinated class industrial tour for six days"
+    ],
+    "description": "Industrial visit coordinator. Six days minimum, maximum two coordinators per class. SFA proof.",
+    "eventLevels": [],
+    "status": [
+      "documented achievement"
+    ],
+    "prizeRequirement": null,
+    "durationRequirement": "At least six days",
+    "eligibility": [
+      "Six days minimum, maximum two coordinators per class. SFA proof.",
+      "Per distinct activity",
+      "During programme only. Count highest achievement once."
+    ],
+    "documentaryEvidence": "Six days minimum, maximum two coordinators per class. SFA proof."
+  },
+  {
+    "code": "2.15",
+    "group": 2,
+    "page": 10,
+    "pdf": 13,
+    "name": "Placement cell",
+    "options": {
+      "Executive": 5,
+      "Coordinator or convenor": 10
+    },
+    "scope": "2.15",
+    "cap": 10,
+    "evidence": "One academic year. One executive per class or up to two coordinators including at least one female student. CGPU staff certificate.",
+    "kind": "choice",
+    "repeat": "Per distinct activity",
+    "review": "KTU 2024 handbook",
+    "version": "ktu-2024.2",
+    "keywords": [
+      "placement",
+      "cell",
+      "coordinator",
+      "year",
+      "career",
+      "guidance",
+      "cgpu",
+      "executive",
+      "convenor",
+      "campus",
+      "recruitment",
+      "committee",
+      "member"
+    ],
+    "synonyms": [
+      "Placement cell coordinator for one year",
+      "Career guidance CGPU executive",
+      "Placement cell convenor",
+      "Campus recruitment placement committee member"
+    ],
+    "description": "Placement cell. One academic year. One executive per class or up to two coordinators including at least one female student. CGPU staff certificate.",
+    "eventLevels": [],
+    "status": [
+      "documented achievement"
+    ],
+    "prizeRequirement": null,
+    "durationRequirement": "One academic year minimum",
+    "eligibility": [
+      "One academic year. One executive per class or up to two coordinators including at least one female student. CGPU staff certificate.",
+      "Per distinct activity",
+      "During programme only. Count highest achievement once."
+    ],
+    "documentaryEvidence": "One academic year. One executive per class or up to two coordinators including at least one female student. CGPU staff certificate."
+  },
+  {
+    "code": "2.16",
+    "group": 2,
+    "page": 10,
+    "pdf": 13,
+    "name": "IEDC leadership",
+    "options": {
+      "Executive or officer": 5,
+      "Event coordinator": 5
+    },
+    "scope": "2.16",
+    "cap": 10,
+    "evidence": "One academic year. IEDC staff certificate.",
+    "kind": "choice",
+    "repeat": "Per academic year or coordinated event",
+    "review": "KTU 2024 handbook",
+    "version": "ktu-2024.2",
+    "keywords": [
+      "iedc",
+      "leadership",
+      "executive",
+      "committee",
+      "member",
+      "innovation",
+      "entrepreneurship",
+      "development",
+      "cell",
+      "event",
+      "coordinator",
+      "year",
+      "office",
+      "bearer",
+      "student"
+    ],
+    "synonyms": [
+      "IEDC executive committee member",
+      "Innovation and entrepreneurship development cell event coordinator",
+      "One year IEDC office bearer",
+      "IEDC student event coordinator"
+    ],
+    "description": "IEDC leadership. One academic year. IEDC staff certificate.",
+    "eventLevels": [],
+    "status": [
+      "documented achievement"
+    ],
+    "prizeRequirement": null,
+    "durationRequirement": "One academic year minimum",
+    "eligibility": [
+      "One academic year. IEDC staff certificate.",
+      "Per academic year or coordinated event",
+      "During programme only. Count highest achievement once."
+    ],
+    "documentaryEvidence": "One academic year. IEDC staff certificate."
+  },
+  {
+    "code": "2.17",
+    "group": 2,
+    "page": 10,
+    "pdf": 13,
+    "name": "YIP coordinator",
+    "options": {
+      "Completed": 5
+    },
+    "scope": "2.17",
+    "cap": 10,
+    "evidence": "One academic year. K-DISC or authorized programme certificate.",
+    "kind": "fixed",
+    "repeat": "Per distinct activity",
+    "review": "KTU 2024 handbook",
+    "version": "ktu-2024.2",
+    "keywords": [
+      "yip",
+      "coordinator",
+      "student",
+      "academic",
+      "year",
+      "young",
+      "innovators",
+      "programme",
+      "campus",
+      "disc",
+      "coordination",
+      "service",
+      "coordinated"
+    ],
+    "synonyms": [
+      "YIP student coordinator for one academic year",
+      "Young innovators programme campus coordinator",
+      "K DISC YIP coordination service",
+      "Coordinated Young Innovators Programme"
+    ],
+    "description": "YIP coordinator. One academic year. K-DISC or authorized programme certificate.",
+    "eventLevels": [],
+    "status": [
+      "documented achievement"
+    ],
+    "prizeRequirement": null,
+    "durationRequirement": "One academic year minimum",
+    "eligibility": [
+      "One academic year. K-DISC or authorized programme certificate.",
+      "Per distinct activity",
+      "During programme only. Count highest achievement once."
+    ],
+    "documentaryEvidence": "One academic year. K-DISC or authorized programme certificate."
+  },
+  {
+    "code": "2.18",
+    "group": 2,
+    "page": 10,
+    "pdf": 13,
+    "name": "STRIDE membership or leadership",
+    "options": {
+      "Volunteer": 5,
+      "Member": 5,
+      "Leadership": 10,
+      "Project L1": 10,
+      "Project L2": 15,
+      "Project L5": 20
+    },
+    "scope": "2.18",
+    "cap": 20,
+    "evidence": "One academic year. Projects require verified high impact leadership. K-DISC or authorized programme certificate.",
+    "kind": "choice",
+    "repeat": "Per distinct activity",
+    "review": "KTU 2024 handbook",
+    "version": "ktu-2024.2",
+    "keywords": [
+      "stride",
+      "membership",
+      "leadership",
+      "academic",
+      "year",
+      "certified",
+      "volunteer",
+      "core",
+      "member",
+      "high",
+      "impact",
+      "project",
+      "team"
+    ],
+    "synonyms": [
+      "STRIDE membership for one academic year",
+      "Certified STRIDE volunteer",
+      "STRIDE leadership core member",
+      "STRIDE high impact project team L2"
+    ],
+    "description": "STRIDE membership or leadership. One academic year. Projects require verified high impact leadership. K-DISC or authorized programme certificate.",
+    "eventLevels": [],
+    "status": [
+      "documented achievement"
+    ],
+    "prizeRequirement": null,
+    "durationRequirement": "One academic year minimum",
+    "eligibility": [
+      "One academic year. Projects require verified high impact leadership. K-DISC or authorized programme certificate.",
+      "Per distinct activity",
+      "During programme only. Count highest achievement once."
+    ],
+    "documentaryEvidence": "One academic year. Projects require verified high impact leadership. K-DISC or authorized programme certificate."
+  },
+  {
+    "code": "2.19",
+    "group": 2,
+    "page": 11,
+    "pdf": 14,
+    "name": "ICFOSS and open source",
+    "options": {
+      "Member": 5,
+      "Lead or ambassador": 10,
+      "Workshop or bootcamp": 5,
+      "Hackathon or FOSS event": 5,
+      "Validated contributions": 10,
+      "Project or internship": 10
+    },
+    "scope": "2.19",
+    "cap": 20,
+    "evidence": "One academic year. Member needs two activities, approved workshop two days, project or internship 15 days. Substantial contributions validated by ICFOSS. ICFOSS, approved host or FOSS faculty proof.",
+    "kind": "choice",
+    "repeat": "Per distinct activity",
+    "review": "KTU 2024 handbook",
+    "version": "ktu-2024.2",
+    "keywords": [
+      "icfoss",
+      "open",
+      "source",
+      "club",
+      "member",
+      "two",
+      "activities",
+      "foss",
+      "student",
+      "lead",
+      "approved",
+      "bootcamp",
+      "hackathon",
+      "participation",
+      "validated",
+      "contribution"
+    ],
+    "synonyms": [
+      "ICFOSS club member two activities",
+      "FOSS club student lead",
+      "ICFOSS approved bootcamp or hackathon participation",
+      "Validated open source contribution under ICFOSS"
+    ],
+    "description": "ICFOSS and open source. One academic year. Member needs two activities, approved workshop two days, project or internship 15 days. Substantial contributions validated by ICFOSS. ICFOSS, approved host or FOSS faculty proof.",
+    "eventLevels": [],
+    "status": [
+      "documented achievement"
+    ],
+    "prizeRequirement": null,
+    "durationRequirement": "One academic year, two days per workshop or 15 days per project or internship",
+    "eligibility": [
+      "One academic year. Member needs two activities, approved workshop two days, project or internship 15 days. Substantial contributions validated by ICFOSS. ICFOSS, approved host or FOSS faculty proof.",
+      "Per distinct activity",
+      "During programme only. Count highest achievement once."
+    ],
+    "documentaryEvidence": "One academic year. Member needs two activities, approved workshop two days, project or internship 15 days. Substantial contributions validated by ICFOSS. ICFOSS, approved host or FOSS faculty proof."
+  },
+  {
+    "code": "2.20",
+    "group": 2,
+    "page": 11,
+    "pdf": 14,
+    "name": "Short-term internship",
+    "options": {
+      "Completed": 10
+    },
+    "scope": "2.20",
+    "cap": 10,
+    "evidence": "Internship or clinical exposure of two weeks or ten working days. Host certificate.",
+    "kind": "fixed",
+    "repeat": "Per distinct activity",
+    "review": "KTU 2024 handbook",
+    "version": "ktu-2024.2",
+    "keywords": [
+      "short",
+      "term",
+      "internship",
+      "completed",
+      "two",
+      "weeks",
+      "clinical",
+      "exposure",
+      "training",
+      "ten",
+      "working",
+      "days",
+      "fourteen",
+      "day",
+      "software",
+      "host",
+      "confirms",
+      "completion"
+    ],
+    "synonyms": [
+      "Completed short term internship for two weeks",
+      "Clinical exposure training ten working days",
+      "Completed fourteen day software internship",
+      "Host confirms 14 days internship completion"
+    ],
+    "description": "Short-term internship. Internship or clinical exposure of two weeks or ten working days. Host certificate.",
+    "eventLevels": [],
+    "status": [
+      "documented achievement"
+    ],
+    "prizeRequirement": null,
+    "durationRequirement": "At least two weeks or ten working days",
+    "eligibility": [
+      "Internship or clinical exposure of two weeks or ten working days. Host certificate.",
+      "Per distinct activity",
+      "During programme only. Count highest achievement once."
+    ],
+    "documentaryEvidence": "Internship or clinical exposure of two weeks or ten working days. Host certificate."
+  },
+  {
+    "code": "2.21",
+    "group": 2,
+    "page": 11,
+    "pdf": 14,
+    "name": "English proficiency",
+    "options": {
+      "TOEFL iBT": 30,
+      "IELTS Academic": 30,
+      "PTE Academic": 30,
+      "BEC C1": 25,
+      "BEC B2": 20,
+      "BEC B1": 15
+    },
+    "scope": "2.21",
+    "cap": 30,
+    "evidence": "Official original or downloadable scorecard with candidate, score and test date during programme.",
+    "kind": "test",
+    "repeat": "Per distinct activity",
+    "review": "KTU 2024 handbook",
+    "version": "ktu-2024.2",
+    "keywords": [
+      "english",
+      "proficiency",
+      "ielts",
+      "academic",
+      "score",
+      "toefl",
+      "ibt",
+      "test",
+      "report",
+      "pte",
+      "cambridge",
+      "bec",
+      "vantage",
+      "certification"
+    ],
+    "synonyms": [
+      "IELTS academic English score",
+      "TOEFL iBT test report",
+      "PTE academic English proficiency",
+      "Cambridge BEC Vantage certification"
+    ],
+    "description": "English proficiency. Official original or downloadable scorecard with candidate, score and test date during programme.",
+    "eventLevels": [],
+    "status": [
+      "documented achievement"
+    ],
+    "prizeRequirement": null,
+    "durationRequirement": null,
+    "eligibility": [
+      "Official original or downloadable scorecard with candidate, score and test date during programme.",
+      "Per distinct activity",
+      "During programme only. Count highest achievement once."
+    ],
+    "documentaryEvidence": "Official original or downloadable scorecard with candidate, score and test date during programme.",
+    "bands": {
+      "TOEFL iBT": [
+        105,
+        95,
+        80,
+        120
+      ],
+      "IELTS Academic": [
+        7.5,
+        7,
+        6.5,
+        9
+      ],
+      "PTE Academic": [
+        76,
+        65,
+        58,
+        90
+      ]
+    },
+    "thresholdPoints": [
+      30,
+      25,
+      20
+    ]
+  },
+  {
+    "code": "2.22",
+    "group": 2,
+    "page": 12,
+    "pdf": 15,
+    "name": "Aptitude proficiency",
+    "options": {
+      "GRE": 30,
+      "GATE AIR": 30,
+      "GATE qualified": 20,
+      "CAT": 30,
+      "GMAT": 30
+    },
+    "scope": "2.22",
+    "cap": 30,
+    "evidence": "Official original or downloadable scorecard with candidate, score and test date during programme. GATE requires qualification and a valid score.",
+    "kind": "test",
+    "repeat": "Per distinct activity",
+    "review": "KTU 2024 handbook",
+    "version": "ktu-2024.2",
+    "keywords": [
+      "aptitude",
+      "proficiency",
+      "gre",
+      "score",
+      "report",
+      "cat",
+      "percentile",
+      "test",
+      "gate",
+      "qualified",
+      "all",
+      "india",
+      "rank",
+      "official",
+      "gmat",
+      "examination"
+    ],
+    "synonyms": [
+      "GRE aptitude score report",
+      "CAT percentile test score",
+      "GATE qualified all India rank",
+      "Official GMAT aptitude examination"
+    ],
+    "description": "Aptitude proficiency. Official original or downloadable scorecard with candidate, score and test date during programme. GATE requires qualification and a valid score.",
+    "eventLevels": [],
+    "status": [
+      "documented achievement"
+    ],
+    "prizeRequirement": null,
+    "durationRequirement": null,
+    "eligibility": [
+      "Official original or downloadable scorecard with candidate, score and test date during programme. GATE requires qualification and a valid score.",
+      "Per distinct activity",
+      "During programme only. Count highest achievement once."
+    ],
+    "documentaryEvidence": "Official original or downloadable scorecard with candidate, score and test date during programme. GATE requires qualification and a valid score.",
+    "bands": {
+      "GRE": [
+        320,
+        310,
+        300,
+        340
+      ],
+      "CAT": [
+        95,
+        90,
+        85,
+        100
+      ],
+      "GMAT": [
+        700,
+        650,
+        600,
+        805
+      ]
+    },
+    "thresholdPoints": [
+      30,
+      25,
+      20
+    ],
+    "gateAir": [
+      5000,
+      15000
+    ]
+  },
+  {
+    "code": "3.1",
+    "group": 3,
+    "page": 13,
+    "pdf": 16,
+    "name": "Industrial visit or training report",
+    "options": {
+      "Visit": 5,
+      "Training": 5
+    },
+    "scope": "3.1–3.3",
+    "cap": 20,
+    "evidence": "S5/S6 individual report for at least four relevant industries with observations, processes, outcomes and photos, certified by accompanying faculty and SFA. ASIET (IV p.1) allows up to 6 calendar and 4 working days. Nonparticipants need same-period training proof and report.",
+    "kind": "choice",
+    "repeat": "Per distinct activity",
+    "review": "ASIET IV p.1 prints Group III like handbook PDF p.16, but its text layer says Group II. The personal tracker uses the printed Group III once. University credit remains separate.",
+    "version": "ktu-2024.2",
+    "keywords": [
+      "industrial",
+      "visit",
+      "training",
+      "report",
+      "four",
+      "industries",
+      "certified",
+      "semester",
+      "six",
+      "industry",
+      "observations",
+      "photographs",
+      "individual",
+      "learning",
+      "outcomes"
+    ],
+    "synonyms": [
+      "Industrial visit report four industries",
+      "Certified industrial training report in semester six",
+      "S5 industry visit observations and photographs",
+      "Individual report on industrial visit learning outcomes"
+    ],
+    "description": "Industrial visit or training report. S5/S6 individual report for at least four relevant industries with observations, processes, outcomes and photos, certified by accompanying faculty and SFA. ASIET (IV p.1) allows up to 6 calendar and 4 working days. Nonparticipants need same-period training proof and report.",
+    "eventLevels": [],
+    "status": [
+      "documented achievement"
+    ],
+    "prizeRequirement": null,
+    "durationRequirement": "S5 or S6. ASIET maximum six calendar days including up to four working days",
+    "eligibility": [
+      "S5/S6 individual report for at least four relevant industries with observations, processes, outcomes and photos, certified by accompanying faculty and SFA. ASIET (IV p.1) allows up to 6 calendar and 4 working days. Nonparticipants need same-period training proof and report.",
+      "Per distinct activity",
+      "During programme only. Count highest achievement once."
+    ],
+    "documentaryEvidence": "S5/S6 individual report for at least four relevant industries with observations, processes, outcomes and photos, certified by accompanying faculty and SFA. ASIET (IV p.1) allows up to 6 calendar and 4 working days. Nonparticipants need same-period training proof and report.",
+    "additionalSource": "ASIET IV guidelines pp. 1–2, printed group III"
+  },
+  {
+    "code": "3.2",
+    "group": 3,
+    "page": 13,
+    "pdf": 16,
+    "name": "Best class project or seminar",
+    "options": {
+      "Completed": 5
+    },
+    "scope": "3.1–3.3",
+    "cap": 20,
+    "evidence": "Best mini project, project or seminar in a class of at least 30. Evaluation coordinator and SFA certificate approved by HoD.",
+    "kind": "fixed",
+    "repeat": "Per distinct activity",
+    "review": "Shared category cap.",
+    "version": "ktu-2024.2",
+    "keywords": [
+      "best",
+      "class",
+      "project",
+      "seminar",
+      "mini",
+      "selected",
+      "department",
+      "award",
+      "evaluation",
+      "committee"
+    ],
+    "synonyms": [
+      "Best mini project in class",
+      "Selected as best seminar",
+      "Department best project award",
+      "Best class project evaluation committee"
+    ],
+    "description": "Best class project or seminar. Best mini project, project or seminar in a class of at least 30. Evaluation coordinator and SFA certificate approved by HoD.",
+    "eventLevels": [],
+    "status": [
+      "won"
+    ],
+    "prizeRequirement": "Best in class",
+    "durationRequirement": null,
+    "eligibility": [
+      "Best mini project, project or seminar in a class of at least 30. Evaluation coordinator and SFA certificate approved by HoD.",
+      "Per distinct activity",
+      "During programme only. Count highest achievement once."
+    ],
+    "documentaryEvidence": "Best mini project, project or seminar in a class of at least 30. Evaluation coordinator and SFA certificate approved by HoD."
+  },
+  {
+    "code": "3.3",
+    "group": 3,
+    "page": 14,
+    "pdf": 17,
+    "name": "Long-term internship",
+    "options": {
+      "Completed": 15
+    },
+    "scope": "3.1–3.3",
+    "cap": 20,
+    "evidence": "At least 3.5 months under KTU guidelines. Completion certificate with start and end dates.",
+    "kind": "fixed",
+    "repeat": "Per distinct activity",
+    "review": "Shared category cap.",
+    "version": "ktu-2024.2",
+    "keywords": [
+      "long",
+      "term",
+      "internship",
+      "completed",
+      "four",
+      "months",
+      "three",
+      "half",
+      "ktu",
+      "industrial",
+      "six",
+      "month",
+      "completion",
+      "letter"
+    ],
+    "synonyms": [
+      "Long term internship completed four months",
+      "Internship for three and a half months",
+      "KTU long term industrial internship",
+      "Six month internship completion letter"
+    ],
+    "description": "Long-term internship. At least 3.5 months under KTU guidelines. Completion certificate with start and end dates.",
+    "eventLevels": [],
+    "status": [
+      "documented achievement"
+    ],
+    "prizeRequirement": null,
+    "durationRequirement": "At least 3.5 months with start and end dates",
+    "eligibility": [
+      "At least 3.5 months under KTU guidelines. Completion certificate with start and end dates.",
+      "Per distinct activity",
+      "During programme only. Count highest achievement once."
+    ],
+    "documentaryEvidence": "At least 3.5 months under KTU guidelines. Completion certificate with start and end dates."
+  },
+  {
+    "code": "3.4",
+    "group": 3,
+    "page": 14,
+    "pdf": 17,
+    "name": "IIT Madras LEAP",
+    "options": {
+      "LPB01 & LPB02": 10,
+      "LP1XX, LP2XX or LP3XX": 15,
+      "Mentor project": 20
+    },
+    "scope": "3.4",
+    "cap": 30,
+    "evidence": "IITMIC or partner completion certificate, or LEAP mentor project or prototype letter.",
+    "kind": "choice",
+    "repeat": "Per distinct activity",
+    "review": "KTU 2024 handbook",
+    "version": "ktu-2024.2",
+    "keywords": [
+      "iit",
+      "madras",
+      "leap",
+      "bootcamp",
+      "completed",
+      "lpb01",
+      "lpb02",
+      "incubation",
+      "cell",
+      "prototype",
+      "assigned",
+      "mentor",
+      "iitmic",
+      "course",
+      "completion"
+    ],
+    "synonyms": [
+      "IIT Madras LEAP bootcamp completed",
+      "LEAP LPB01 and LPB02 incubation cell",
+      "LEAP prototype assigned by mentor",
+      "IITMIC LEAP course completion"
+    ],
+    "description": "IIT Madras LEAP. IITMIC or partner completion certificate, or LEAP mentor project or prototype letter.",
+    "eventLevels": [],
+    "status": [
+      "documented achievement"
+    ],
+    "prizeRequirement": null,
+    "durationRequirement": null,
+    "eligibility": [
+      "IITMIC or partner completion certificate, or LEAP mentor project or prototype letter.",
+      "Per distinct activity",
+      "During programme only. Count highest achievement once."
+    ],
+    "documentaryEvidence": "IITMIC or partner completion certificate, or LEAP mentor project or prototype letter."
+  },
+  {
+    "code": "3.5",
+    "group": 3,
+    "page": 14,
+    "pdf": 17,
+    "name": "YIP innovation challenge",
+    "options": {
+      "Accepted idea": 5,
+      "District shortlist": 10,
+      "District winner or finalist": 20,
+      "State winner": 35
+    },
+    "scope": "3.5",
+    "cap": 35,
+    "evidence": "K-DISC or authorized programme certificate.",
+    "kind": "choice",
+    "repeat": "Per distinct activity",
+    "review": "KTU 2024 handbook",
+    "version": "ktu-2024.2",
+    "keywords": [
+      "yip",
+      "innovation",
+      "challenge",
+      "idea",
+      "accepted",
+      "portal",
+      "young",
+      "innovators",
+      "programme",
+      "district",
+      "finalist",
+      "disc",
+      "state",
+      "winner",
+      "shortlisted",
+      "round"
+    ],
+    "synonyms": [
+      "YIP idea accepted in portal",
+      "Young innovators programme district finalist",
+      "K DISC YIP state winner",
+      "YIP shortlisted for district round"
+    ],
+    "description": "YIP innovation challenge. K-DISC or authorized programme certificate.",
+    "eventLevels": [],
+    "status": [
+      "documented achievement"
+    ],
+    "prizeRequirement": null,
+    "durationRequirement": null,
+    "eligibility": [
+      "K-DISC or authorized programme certificate.",
+      "Per distinct activity",
+      "During programme only. Count highest achievement once."
+    ],
+    "documentaryEvidence": "K-DISC or authorized programme certificate."
+  },
+  {
+    "code": "3.6",
+    "group": 3,
+    "page": 14,
+    "pdf": 17,
+    "name": "STRIDE challenge",
+    "options": {
+      "Phase 1 accepted": 5,
+      "Phase 2 top 100+": 10,
+      "Phase 3 top 30+": 20,
+      "State winner": 35
+    },
+    "scope": "3.6",
+    "cap": 35,
+    "evidence": "K-DISC or authorized programme certificate.",
+    "kind": "choice",
+    "repeat": "Per distinct activity",
+    "review": "KTU 2024 handbook",
+    "version": "ktu-2024.2",
+    "keywords": [
+      "stride",
+      "challenge",
+      "idea",
+      "accepted",
+      "phase",
+      "top",
+      "100",
+      "teams",
+      "two",
+      "state",
+      "level",
+      "winner",
+      "thirty",
+      "finalist",
+      "three"
+    ],
+    "synonyms": [
+      "STRIDE idea accepted phase one",
+      "STRIDE top 100 teams phase two",
+      "State level STRIDE winner",
+      "STRIDE top thirty finalist phase three"
+    ],
+    "description": "STRIDE challenge. K-DISC or authorized programme certificate.",
+    "eventLevels": [],
+    "status": [
+      "documented achievement"
+    ],
+    "prizeRequirement": null,
+    "durationRequirement": null,
+    "eligibility": [
+      "K-DISC or authorized programme certificate.",
+      "Per distinct activity",
+      "During programme only. Count highest achievement once."
+    ],
+    "documentaryEvidence": "K-DISC or authorized programme certificate."
+  },
+  {
+    "code": "3.7",
+    "group": 3,
+    "page": 14,
+    "pdf": 17,
+    "name": "GDC AI Workforce internship",
+    "options": {
+      "Grading test": 5,
+      "Learning track": 15,
+      "Fellowship coursework": 25,
+      "Six-month internship": 35
+    },
+    "scope": "3.7",
+    "cap": 35,
+    "evidence": "AICTE, official executor or NHM completion certificate.",
+    "kind": "choice",
+    "repeat": "Per distinct activity",
+    "review": "KTU 2024 handbook",
+    "version": "ktu-2024.2",
+    "keywords": [
+      "gdc",
+      "workforce",
+      "internship",
+      "grading",
+      "test",
+      "fellow",
+      "six",
+      "months",
+      "fellowship",
+      "track",
+      "coursework",
+      "learning",
+      "completion"
+    ],
+    "synonyms": [
+      "GDC AI Workforce grading test",
+      "GDC fellow internship six months",
+      "AI workforce fellowship track coursework",
+      "GDC learning track completion"
+    ],
+    "description": "GDC AI Workforce internship. AICTE, official executor or NHM completion certificate.",
+    "eventLevels": [],
+    "status": [
+      "documented achievement"
+    ],
+    "prizeRequirement": null,
+    "durationRequirement": "Six months for the internship option",
+    "eligibility": [
+      "AICTE, official executor or NHM completion certificate.",
+      "Per distinct activity",
+      "During programme only. Count highest achievement once."
+    ],
+    "documentaryEvidence": "AICTE, official executor or NHM completion certificate."
+  },
+  {
+    "code": "3.8",
+    "group": 3,
+    "page": 14,
+    "pdf": 17,
+    "name": "Working FOSS innovation",
+    "options": {
+      "Completed": 25
+    },
+    "scope": "3.8",
+    "cap": 25,
+    "evidence": "Working solution certified by ICFOSS.",
+    "kind": "fixed",
+    "repeat": "Per distinct activity",
+    "review": "KTU 2024 handbook",
+    "version": "ktu-2024.2",
+    "keywords": [
+      "working",
+      "foss",
+      "innovation",
+      "icfoss",
+      "certified",
+      "solution",
+      "open",
+      "source",
+      "validated",
+      "functional",
+      "product",
+      "software"
+    ],
+    "synonyms": [
+      "ICFOSS certified working FOSS solution",
+      "Working open source innovation validated by ICFOSS",
+      "ICFOSS certificate of functional FOSS product",
+      "Working software solution certified by ICFOSS"
+    ],
+    "description": "Working FOSS innovation. Working solution certified by ICFOSS.",
+    "eventLevels": [],
+    "status": [
+      "documented achievement"
+    ],
+    "prizeRequirement": null,
+    "durationRequirement": null,
+    "eligibility": [
+      "Working solution certified by ICFOSS.",
+      "Per distinct activity",
+      "During programme only. Count highest achievement once."
+    ],
+    "documentaryEvidence": "Working solution certified by ICFOSS."
+  },
+  {
+    "code": "3.9",
+    "group": 3,
+    "page": 15,
+    "pdf": 18,
+    "name": "Registered startup",
+    "options": {
+      "Completed": 30
+    },
+    "scope": "3.9–3.13",
+    "cap": 40,
+    "evidence": "Legal registration by MSME, DPIIT, ROC, Kerala Startup Mission or recognized government authority.",
+    "kind": "fixed",
+    "repeat": "Per distinct activity",
+    "review": "Shared category cap.",
+    "version": "ktu-2024.2",
+    "keywords": [
+      "registered",
+      "startup",
+      "dpiit",
+      "company",
+      "incorporation",
+      "roc",
+      "kerala",
+      "mission",
+      "registration",
+      "msme",
+      "start",
+      "enterprise"
+    ],
+    "synonyms": [
+      "Startup registered under DPIIT",
+      "Company incorporation ROC",
+      "Kerala startup mission registration",
+      "MSME registered start up enterprise"
+    ],
+    "description": "Registered startup. Legal registration by MSME, DPIIT, ROC, Kerala Startup Mission or recognized government authority.",
+    "eventLevels": [],
+    "status": [
+      "documented achievement"
+    ],
+    "prizeRequirement": null,
+    "durationRequirement": null,
+    "eligibility": [
+      "Legal registration by MSME, DPIIT, ROC, Kerala Startup Mission or recognized government authority.",
+      "Per distinct activity",
+      "During programme only. Count highest achievement once."
+    ],
+    "documentaryEvidence": "Legal registration by MSME, DPIIT, ROC, Kerala Startup Mission or recognized government authority."
+  },
+  {
+    "code": "3.10",
+    "group": 3,
+    "page": 15,
+    "pdf": 18,
+    "name": "Patent",
+    "options": {
+      "Filed": 20,
+      "Published": 30,
+      "Granted": 40,
+      "Licensed": 40
+    },
+    "scope": "3.9–3.13",
+    "cap": 40,
+    "evidence": "Official IPO or WIPO filing, Patent Journal publication, legal grant or licensing documentation.",
+    "kind": "choice",
+    "repeat": "Per distinct activity",
+    "review": "Shared category cap.",
+    "version": "ktu-2024.2",
+    "keywords": [
+      "patent",
+      "application",
+      "filed",
+      "ipo",
+      "published",
+      "journal",
+      "granted",
+      "wipo",
+      "licensed",
+      "industry"
+    ],
+    "synonyms": [
+      "Patent application filed with IPO",
+      "Published in patent journal",
+      "Granted patent by WIPO",
+      "Patent licensed to industry"
+    ],
+    "description": "Patent. Official IPO or WIPO filing, Patent Journal publication, legal grant or licensing documentation.",
+    "eventLevels": [],
+    "status": [
+      "documented achievement"
+    ],
+    "prizeRequirement": null,
+    "durationRequirement": null,
+    "eligibility": [
+      "Official IPO or WIPO filing, Patent Journal publication, legal grant or licensing documentation.",
+      "Per distinct activity",
+      "During programme only. Count highest achievement once."
+    ],
+    "documentaryEvidence": "Official IPO or WIPO filing, Patent Journal publication, legal grant or licensing documentation."
+  },
+  {
+    "code": "3.11",
+    "group": 3,
+    "page": 15,
+    "pdf": 18,
+    "name": "Prototype or technology adoption",
+    "options": {
+      "Tested prototype": 40,
+      "Industry adoption": 40
+    },
+    "scope": "3.9–3.13",
+    "cap": 40,
+    "evidence": "Working tested innovative model validated by government-approved innovation agency or formal adoption by reputed industry with letter, certification, agreement or implementation report.",
+    "kind": "choice",
+    "repeat": "Per distinct activity",
+    "review": "Shared category cap.",
+    "version": "ktu-2024.2",
+    "keywords": [
+      "prototype",
+      "technology",
+      "adoption",
+      "validated",
+      "functional",
+      "working",
+      "model",
+      "developed",
+      "tested",
+      "industry",
+      "letter",
+      "innovation",
+      "cell",
+      "testing"
+    ],
+    "synonyms": [
+      "Validated functional prototype",
+      "Working model developed and tested",
+      "Industry technology adoption letter",
+      "Innovation cell prototype testing"
+    ],
+    "description": "Prototype or technology adoption. Working tested innovative model validated by government-approved innovation agency or formal adoption by reputed industry with letter, certification, agreement or implementation report.",
+    "eventLevels": [],
+    "status": [
+      "documented achievement"
+    ],
+    "prizeRequirement": null,
+    "durationRequirement": null,
+    "eligibility": [
+      "Working tested innovative model validated by government-approved innovation agency or formal adoption by reputed industry with letter, certification, agreement or implementation report.",
+      "Per distinct activity",
+      "During programme only. Count highest achievement once."
+    ],
+    "documentaryEvidence": "Working tested innovative model validated by government-approved innovation agency or formal adoption by reputed industry with letter, certification, agreement or implementation report."
+  },
+  {
+    "code": "3.12",
+    "group": 3,
+    "page": 16,
+    "pdf": 19,
+    "name": "Venture or angel funding",
+    "options": {
+      "Completed": 40
+    },
+    "scope": "3.9–3.13",
+    "cap": 40,
+    "evidence": "Official investor agreement, sanction or funding letter for student innovation.",
+    "kind": "fixed",
+    "repeat": "Per distinct activity",
+    "review": "Shared category cap.",
+    "version": "ktu-2024.2",
+    "keywords": [
+      "venture",
+      "angel",
+      "funding",
+      "investment",
+      "received",
+      "capital",
+      "agreement",
+      "investor",
+      "sanction",
+      "letter",
+      "product"
+    ],
+    "synonyms": [
+      "Angel investment received",
+      "Venture capital funding agreement",
+      "Investor sanction letter for funding",
+      "Angel investor product funding"
+    ],
+    "description": "Venture or angel funding. Official investor agreement, sanction or funding letter for student innovation.",
+    "eventLevels": [],
+    "status": [
+      "documented achievement"
+    ],
+    "prizeRequirement": null,
+    "durationRequirement": null,
+    "eligibility": [
+      "Official investor agreement, sanction or funding letter for student innovation.",
+      "Per distinct activity",
+      "During programme only. Count highest achievement once."
+    ],
+    "documentaryEvidence": "Official investor agreement, sanction or funding letter for student innovation."
+  },
+  {
+    "code": "3.13",
+    "group": 3,
+    "page": 16,
+    "pdf": 19,
+    "name": "Societal innovation",
+    "options": {
+      "Completed": 40
+    },
+    "scope": "3.9–3.13",
+    "cap": 40,
+    "evidence": "Implemented through IEDC, local bodies or approved agencies. Authorized validation letter confirming implementation and measurable impact.",
+    "kind": "fixed",
+    "repeat": "Per distinct activity",
+    "review": "Shared category cap.",
+    "version": "ktu-2024.2",
+    "keywords": [
+      "societal",
+      "innovation",
+      "measurable",
+      "impact",
+      "social",
+      "deployed",
+      "local",
+      "body",
+      "iedc",
+      "community",
+      "solution",
+      "validation",
+      "implemented",
+      "project",
+      "benefit"
+    ],
+    "synonyms": [
+      "Societal innovation with measurable impact",
+      "Social innovation deployed by local body",
+      "IEDC community solution impact validation",
+      "Implemented community project with measurable social benefit"
+    ],
+    "description": "Societal innovation. Implemented through IEDC, local bodies or approved agencies. Authorized validation letter confirming implementation and measurable impact.",
+    "eventLevels": [],
+    "status": [
+      "documented achievement"
+    ],
+    "prizeRequirement": null,
+    "durationRequirement": null,
+    "eligibility": [
+      "Implemented through IEDC, local bodies or approved agencies. Authorized validation letter confirming implementation and measurable impact.",
+      "Per distinct activity",
+      "During programme only. Count highest achievement once."
+    ],
+    "documentaryEvidence": "Implemented through IEDC, local bodies or approved agencies. Authorized validation letter confirming implementation and measurable impact."
+  },
+  {
+    "code": "3.14",
+    "group": 3,
+    "page": 16,
+    "pdf": 19,
+    "name": "Indexed journal publication",
+    "options": {
+      "Q1 or Q2": 40,
+      "Q3 or Q4": 25
+    },
+    "scope": "3.14",
+    "cap": 40,
+    "evidence": "SCI, SCIE or Scopus journal with verified quartile. Paper or editor acceptance.",
+    "kind": "choice",
+    "repeat": "Per distinct activity",
+    "review": "KTU 2024 handbook",
+    "version": "ktu-2024.2",
+    "keywords": [
+      "indexed",
+      "journal",
+      "publication",
+      "scopus",
+      "sci",
+      "paper",
+      "acceptance",
+      "letter",
+      "scie",
+      "quartile",
+      "article",
+      "accepted",
+      "editor"
+    ],
+    "synonyms": [
+      "Scopus indexed journal publication",
+      "SCI journal paper acceptance letter",
+      "SCIE quartile Q1 article",
+      "Q3 journal publication accepted by editor"
+    ],
+    "description": "Indexed journal publication. SCI, SCIE or Scopus journal with verified quartile. Paper or editor acceptance.",
+    "eventLevels": [],
+    "status": [
+      "documented achievement"
+    ],
+    "prizeRequirement": null,
+    "durationRequirement": null,
+    "eligibility": [
+      "SCI, SCIE or Scopus journal with verified quartile. Paper or editor acceptance.",
+      "Per distinct activity",
+      "During programme only. Count highest achievement once."
+    ],
+    "documentaryEvidence": "SCI, SCIE or Scopus journal with verified quartile. Paper or editor acceptance."
+  },
+  {
+    "code": "3.15",
+    "group": 3,
+    "page": 17,
+    "pdf": 20,
+    "name": "National hackathon",
+    "options": {
+      "First": 40,
+      "Second": 35,
+      "Third": 30
+    },
+    "scope": "3.15",
+    "cap": 40,
+    "evidence": "Official organizer proof of eligible national scope and prize, such as SIH or KAVACH. Participation alone has no numeric score here.",
+    "kind": "choice",
+    "repeat": "Per distinct activity",
+    "review": "KTU 2024 handbook",
+    "version": "ktu-2024.2",
+    "keywords": [
+      "national",
+      "hackathon",
+      "won",
+      "second",
+      "prize",
+      "smart",
+      "india",
+      "grand",
+      "finale",
+      "first",
+      "place",
+      "organized",
+      "ministry",
+      "education",
+      "kavach",
+      "cybersecurity",
+      "third",
+      "aicte",
+      "winner"
+    ],
+    "synonyms": [
+      "Won second prize at Smart India Hackathon grand finale",
+      "First place national hackathon organized by ministry of education",
+      "KAVACH national cybersecurity hackathon third prize",
+      "AICTE national hackathon winner"
+    ],
+    "description": "National hackathon. Official organizer proof of eligible national scope and prize, such as SIH or KAVACH. Participation alone has no numeric score here.",
+    "eventLevels": [
+      "National"
+    ],
+    "status": [
+      "won"
+    ],
+    "prizeRequirement": "First, second or third",
+    "durationRequirement": null,
+    "eligibility": [
+      "Official organizer proof of eligible national scope and prize, such as SIH or KAVACH. Participation alone has no numeric score here.",
+      "Per distinct activity",
+      "During programme only. Count highest achievement once."
+    ],
+    "documentaryEvidence": "Official organizer proof of eligible national scope and prize, such as SIH or KAVACH. Participation alone has no numeric score here."
+  },
+  {
+    "code": "3.16",
+    "group": 3,
+    "page": 17,
+    "pdf": 20,
+    "name": "International hackathon",
+    "options": {
+      "First": 40,
+      "Second": 35,
+      "Third": 35,
+      "Participation": 30
+    },
+    "scope": "3.16",
+    "cap": 40,
+    "evidence": "Official proof of recognized international scope and organizer such as NASA Space Apps or Microsoft Imagine Cup.",
+    "kind": "choice",
+    "repeat": "Per distinct activity",
+    "review": "KTU 2024 handbook",
+    "version": "ktu-2024.2",
+    "keywords": [
+      "international",
+      "hackathon",
+      "participated",
+      "nasa",
+      "space",
+      "apps",
+      "challenge",
+      "second",
+      "prize",
+      "google",
+      "solution",
+      "global",
+      "participation",
+      "microsoft",
+      "imagine",
+      "cup",
+      "winner"
+    ],
+    "synonyms": [
+      "Participated in NASA international space apps challenge",
+      "International hackathon second prize",
+      "Google solution challenge global participation",
+      "Microsoft Imagine Cup global hackathon winner"
+    ],
+    "description": "International hackathon. Official proof of recognized international scope and organizer such as NASA Space Apps or Microsoft Imagine Cup.",
+    "eventLevels": [
+      "International"
+    ],
+    "status": [
+      "participated",
+      "won"
+    ],
+    "prizeRequirement": "First, second or third for prize tiers. Participation also eligible.",
+    "durationRequirement": null,
+    "eligibility": [
+      "Official proof of recognized international scope and organizer such as NASA Space Apps or Microsoft Imagine Cup.",
+      "Per distinct activity",
+      "During programme only. Count highest achievement once."
+    ],
+    "documentaryEvidence": "Official proof of recognized international scope and organizer such as NASA Space Apps or Microsoft Imagine Cup."
+  },
+  {
+    "code": "3.17",
+    "group": 3,
+    "page": 17,
+    "pdf": 20,
+    "name": "Approved skilling course",
+    "options": {
+      "Completed": 1
+    },
+    "scope": "3.17",
+    "cap": 40,
+    "evidence": "Issuer certificate with completed hours and published KTU list version checked by SFA. NPTEL, SWAYAM and Spoken Tutorial require specific approval.",
+    "kind": "hours",
+    "repeat": "One point per approved hour",
+    "review": "KTU 2024 handbook",
+    "version": "ktu-2024.2",
+    "keywords": [
+      "approved",
+      "skilling",
+      "course",
+      "completed",
+      "ktu",
+      "university",
+      "listed",
+      "nptel",
+      "skill",
+      "development",
+      "hours",
+      "swayam",
+      "list",
+      "spoken",
+      "tutorial",
+      "iit",
+      "bombay"
+    ],
+    "synonyms": [
+      "Completed KTU approved skilling course",
+      "University listed NPTEL skill development course hours",
+      "SWAYAM course in approved skilling list",
+      "Spoken tutorial IIT Bombay approved course certificate"
+    ],
+    "description": "Approved skilling course. Issuer certificate with completed hours and published KTU list version checked by SFA. NPTEL, SWAYAM and Spoken Tutorial require specific approval.",
+    "eventLevels": [],
+    "status": [
+      "documented achievement"
+    ],
+    "prizeRequirement": null,
+    "durationRequirement": "Completed hours on the approved list",
+    "eligibility": [
+      "Issuer certificate with completed hours and published KTU list version checked by SFA. NPTEL, SWAYAM and Spoken Tutorial require specific approval.",
+      "One point per approved hour",
+      "During programme only. Count highest achievement once."
+    ],
+    "documentaryEvidence": "Issuer certificate with completed hours and published KTU list version checked by SFA. NPTEL, SWAYAM and Spoken Tutorial require specific approval."
+  }
+]
