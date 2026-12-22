@@ -113,13 +113,12 @@ test("Appwrite Auth exceptions map accurately across OTP, sign-up, password rese
   assert.equal(badOtp.status, 400);
   assert.match(badOtp.error || "", /Invalid or expired code/i);
 
-  assert.equal(
-    mapAuthError(
-      { action: "sign-in", email: "a@example.edu", password: "wrong" },
-      { code: 401, type: "user_invalid_credentials" },
-    ).status,
-    401,
+  const wrongCreds = mapAuthError(
+    { action: "sign-in", email: "a@example.edu", password: "wrong" },
+    { code: 401, type: "user_invalid_credentials" },
   );
+  assert.equal(wrongCreds.status, 401);
+  assert.equal(wrongCreds.error, "Incorrect email or password. Please try again.");
   assert.equal(
     mapAuthError(
       { action: "send-otp", email: "a@example.edu" },

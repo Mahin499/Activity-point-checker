@@ -24,6 +24,45 @@ for (const channel of channels) {
     await desktopPage.getByText("Welcome back").first().waitFor();
     await desktopPage.getByText("See how PointUp KTU works").waitFor();
 
+    // Default login method must be Email + Password with exact autofill attributes and show/hide button
+    const formCheck = await desktopPage.evaluate(() => {
+      const form = document.querySelector("form.pane.login");
+      const email = form?.querySelector('input[type="email"]');
+      const pw = form?.querySelector('input[name="password"]');
+      const submit = form?.querySelector('button[type="submit"]');
+      return {
+        method: form?.getAttribute("method") || "",
+        emailName: email?.getAttribute("name") || "",
+        emailAutoComplete: email?.getAttribute("autocomplete") || "",
+        pwType: pw?.getAttribute("type") || "",
+        pwAutoComplete: pw?.getAttribute("autocomplete") || "",
+        submitText: submit?.textContent?.trim() || "",
+      };
+    });
+    assert.equal(formCheck.method.toLowerCase(), "post");
+    assert.equal(formCheck.emailName, "username");
+    assert.equal(formCheck.emailAutoComplete, "username");
+    assert.equal(formCheck.pwType, "password");
+    assert.equal(formCheck.pwAutoComplete, "current-password");
+    assert.equal(formCheck.submitText, "Sign In");
+
+    // Verify show/hide password toggle
+    await desktopPage.getByRole("button", { name: "Show password" }).click();
+    assert.equal(
+      await desktopPage.evaluate(() => document.querySelector('input[name="password"]')?.getAttribute("type")),
+      "text",
+    );
+    await desktopPage.getByRole("button", { name: "Hide password" }).click();
+    assert.equal(
+      await desktopPage.evaluate(() => document.querySelector('input[name="password"]')?.getAttribute("type")),
+      "password",
+    );
+
+    // Verify links below Sign In (Register, Sign in with OTP, Forgot password?)
+    await desktopPage.getByRole("button", { name: "Register", exact: true }).waitFor();
+    await desktopPage.getByRole("button", { name: "Sign in with OTP", exact: true }).waitFor();
+    await desktopPage.getByRole("button", { name: "Forgot password?", exact: true }).waitFor();
+
     // Wait for real non-zero playback time progression (> 1.1s) and hydrated duration label
     await desktopPage.waitForFunction(() => {
       const v = document.querySelector("video.explainer-video");
@@ -40,7 +79,6 @@ for (const channel of channels) {
         videoLeft: videoCard?.left ?? 0,
         formLeft: formCard?.left ?? 0,
         currentSrc: video?.currentSrc || "",
-        readyState: video?.readyState ?? 0,
         currentTime: video?.currentTime ?? 0,
         duration: video?.duration ?? 0,
         videoWidth: video?.videoWidth ?? 0,
@@ -59,22 +97,21 @@ for (const channel of channels) {
     assert.match(layout.currentSrc, /pointup-explainer\.mp4$/);
     assert.equal(layout.videoWidth, 1920);
     assert.equal(layout.videoHeight, 1080);
-    assert.ok(layout.currentTime > 0.5, `[${channel}] Video time must advance past 0.5s`);
-    assert.ok(layout.duration >= 39, `[${channel}] Duration should be ~40s`);
-    assert.equal(layout.muted, true, `[${channel}] Video must start muted`);
-    assert.equal(layout.loop, true, `[${channel}] Video must loop`);
-    assert.equal(layout.playsInline, true, `[${channel}] Video must play inline`);
+    assert.ok(layout.currentTime > 1.0);
+    assert.ok(layout.duration >= 39);
+    assert.equal(layout.muted, true);
+    assert.equal(layout.loop, true);
+    assert.equal(layout.playsInline, true);
     assert.equal(layout.poster, "/media/pointup-poster.webp");
-    assert.equal(layout.hasTrack, true, `[${channel}] Captions track required`);
-    assert.doesNotMatch(layout.timeLabel, /^0:00 \/ 0:00$/, `[${channel}] Playback timer must not be stuck at 0:00`);
+    assert.equal(layout.hasTrack, true);
+    assert.doesNotMatch(layout.timeLabel, /^0:00 \/ 0:00$/);
 
-    // Pause and resume controls
+    // Pause, Play, Seek, Mute/Unmute, Captions, Replay
     await desktopPage.getByRole("button", { name: "Pause video", exact: true }).click();
     assert.equal(await desktopPage.evaluate(() => document.querySelector("video")?.paused), true);
     await desktopPage.getByRole("button", { name: "Play video", exact: true }).click();
     assert.equal(await desktopPage.evaluate(() => document.querySelector("video")?.paused), false);
 
-    // Seek bar
     await desktopPage.evaluate(() => {
       const range = document.querySelector('.explainer-scrubber input[type="range"]');
       if (range) {
@@ -85,9 +122,8 @@ for (const channel of channels) {
       }
     });
     const afterSeek = await desktopPage.evaluate(() => document.querySelector("video")?.currentTime ?? 0);
-    assert.ok(afterSeek >= 14, `[${channel}] Expected seek to advance currentTime near 15s, got ${afterSeek}`);
+    assert.ok(afterSeek >= 14);
 
-    // Sound toggle, captions, replay
     await desktopPage.getByRole("button", { name: "Unmute sound" }).click();
     assert.equal(await desktopPage.evaluate(() => document.querySelector("video")?.muted), false);
     await desktopPage.getByRole("button", { name: "Mute sound" }).click();
@@ -95,22 +131,36 @@ for (const channel of channels) {
 
     await desktopPage.getByRole("button", { name: "Hide subtitles" }).click();
     await desktopPage.getByRole("button", { name: "Show subtitles" }).click();
-
     await desktopPage.getByRole("button", { name: "Replay video", exact: true }).click();
-    const afterReplay = await desktopPage.evaluate(() => document.querySelector("video")?.currentTime ?? 99);
-    assert.ok(afterReplay < 3, `[${channel}] Expected replay to reset near 0s, got ${afterReplay}`);
+    assert.ok((await desktopPage.evaluate(() => document.querySelector("video")?.currentTime ?? 99)) < 3);
 
-    // Verify timeout redirect alert banner
+    // Register, OTP, and Recovery mode autofill attributes
+    await desktopPage.getByRole("button", { name: "Register", exact: true }).click();
+    await desktopPage.locator('input#register-password').waitFor();
+    assert.equal(
+      await desktopPage.evaluate(() => document.querySelector('input#register-password')?.getAttribute("autocomplete")),
+      "new-password",
+    );
+    await desktopPage.getByRole("button", { name: "Back to sign in", exact: true }).click();
+    await desktopPage.getByRole("button", { name: "Sign in with OTP", exact: true }).click();
+    await desktopPage.getByRole("button", { name: "Send OTP", exact: true }).waitFor();
+    await desktopPage.getByRole("button", { name: "Use password", exact: true }).click();
+    await desktopPage.getByRole("button", { name: "Forgot password?", exact: true }).click();
+    await desktopPage.getByText(/Reset your password/).waitFor();
+
+    // Timeout alert banner
     await desktopPage.goto(`${site}/login?reason=timeout`, { waitUntil: "load" });
     await desktopPage
       .getByText("You have been signed out due to 10 minutes of inactivity. Please sign in again to continue.")
       .waitFor();
 
-    // Verify Faculty login tab remains intact
+    // Faculty login defaults to password login as well
     await desktopPage.getByRole("link", { name: "Faculty (SFA)" }).click();
     await desktopPage.getByText("Faculty Login").waitFor();
+    await desktopPage.getByRole("button", { name: "Sign In", exact: true }).waitFor();
+    await desktopPage.getByRole("button", { name: "Sign in with OTP", exact: true }).waitFor();
 
-    // Mobile layout, playback & reduced-motion test
+    // Mobile login-first stacked layout & reduced-motion test
     const mobileCtx = await browser.newContext({
       viewport: { width: 390, height: 844 },
       reducedMotion: "reduce",
@@ -135,12 +185,12 @@ for (const channel of channels) {
     });
 
     assert.equal(mobileLayout.overflow, false, `[${channel}] Mobile horizontal overflow`);
-    assert.ok(mobileLayout.videoTop < mobileLayout.formTop, `[${channel}] Video must stack above form on mobile`);
-    assert.equal(mobileLayout.pausedUnderReducedMotion, true, `[${channel}] Must respect prefers-reduced-motion`);
-    assert.equal(mobileLayout.hasPlayOverlay, true, `[${channel}] Prominent Play Video button required when paused`);
+    assert.ok(mobileLayout.formTop < mobileLayout.videoTop, `[${channel}] Login form must render above video on mobile`);
+    assert.equal(mobileLayout.pausedUnderReducedMotion, true);
+    assert.equal(mobileLayout.hasPlayOverlay, true);
 
     assert.deepEqual(errors, [], `[${channel}] Unexpected page errors: ${errors.join(", ")}`);
-    console.log(`[${channel}] Real playback (H.264 MP4), controls, seek, layout, timeout alert, and reduced-motion passed!`);
+    console.log(`[${channel}] Mobile login-first layout, password default, autofill, controls, playback, and reduced-motion passed!`);
   } finally {
     await browser.close();
   }

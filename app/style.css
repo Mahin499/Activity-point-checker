@@ -1807,7 +1807,12 @@ dialog:has(.preview):not(:has(dialog)) {
 
 .login-layout{padding:28px clamp(16px,3vw,42px)}
 .login-shell{width:min(1160px,100%);display:grid;grid-template-columns:minmax(0,1.25fr) minmax(360px,430px);gap:clamp(20px,3vw,36px);align-items:center}
-.login-shell>.pane.login{width:100%;padding:32px}
+.login-shell>.explainer-card{grid-column:1;grid-row:1}
+.login-shell>.pane.login{grid-column:2;grid-row:1;width:100%;padding:32px}
+.password-wrap{position:relative;display:flex;align-items:center}
+.password-wrap input{width:100%;padding-right:46px}
+.password-toggle{position:absolute;right:8px;top:50%;transform:translateY(-50%);width:34px;height:34px;min-height:34px;display:grid;place-items:center;border-radius:10px;border:none;background:transparent;color:var(--muted)}
+.password-toggle:hover{color:var(--heading);background:color-mix(in srgb,var(--ink) 7%,transparent)}
 .explainer-card{padding:22px;display:flex;flex-direction:column;gap:14px;width:100%}
 .explainer-head{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;flex-wrap:wrap}
 .explainer-pill{display:inline-flex;align-items:center;padding:4px 10px;border-radius:999px;font-size:11.5px;font-weight:700;letter-spacing:0.03em;color:#0869e4;background:color-mix(in srgb,#0879f9 12%,transparent);border:1px solid color-mix(in srgb,#0879f9 25%,transparent)}
@@ -1838,6 +1843,7 @@ dialog:has(.preview):not(:has(dialog)) {
 .explainer-card:fullscreen .explainer-title,.explainer-card:fullscreen .explainer-meta,.explainer-card:fullscreen .explainer-note{color:#dbeafe}
 @media(max-width:920px){
  .login-shell{grid-template-columns:1fr;max-width:480px}
+ .login-shell>.explainer-card,.login-shell>.pane.login{grid-column:auto;grid-row:auto}
  .explainer-card{padding:14px;gap:10px}
  .explainer-title{font-size:16px;margin-top:4px}
  .explainer-stage{max-height:210px}

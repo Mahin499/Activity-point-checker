@@ -16,7 +16,7 @@ export const maxDuration = 60;
 
 export async function GET(req: Request) {
   try {
-    const { db, uid, role } = await session(req);
+    const { db, uid, role, hasPassword } = await session(req);
     if (new URL(req.url).searchParams.has("student"))
       throw new Problem("Private student records.", 403);
     const state = await loadState(db, uid);
@@ -27,6 +27,7 @@ export async function GET(req: Request) {
         role,
         ai: hasGroqKey(),
         ready: !!process.env.APPWRITE_API_KEY,
+        hasPassword,
       },
       { headers: { "Cache-Control": "private, no-store" } },
     );

@@ -58,6 +58,7 @@ try {
   await page.setViewportSize({ width: 320, height: 760 });
   await noOverflow();
   await page.reload();
+  await click("Sign in with OTP");
   await click("Use password");
   await field("Password").waitFor();
   await noOverflow();

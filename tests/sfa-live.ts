@@ -220,11 +220,10 @@ async function main() {
       viewport: { width: 390, height: 844 },
     });
     await studentPage.goto(base + "/login");
-    await studentPage.getByRole("button", { name: "Use password" }).click();
     await studentPage.locator("input[type=email]").fill(t.email);
     await studentPage.locator("input[type=password]").fill(t.password);
     await studentPage
-      .getByRole("button", { name: "Sign in", exact: true })
+      .getByRole("button", { name: "Sign In", exact: true })
       .click();
     await studentPage
       .getByRole("button", { name: "Profile", exact: true })
@@ -295,7 +294,7 @@ async function main() {
     await page.goto(base + "/login?faculty=1");
     await page.locator("input[type=email]").fill(f.email);
     await page.locator("input[type=password]").fill(f.password);
-    await page.getByRole("button", { name: "Sign in", exact: true }).click();
+    await page.getByRole("button", { name: "Sign In", exact: true }).click();
     await page.getByRole("button", { name: "Copy Code" }).waitFor();
     const fits = () =>
       page.evaluate(

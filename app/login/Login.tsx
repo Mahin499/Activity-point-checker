@@ -1,7 +1,7 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion, MotionConfig } from "framer-motion";
-import { CheckCircle2, Loader2, Mail, ArrowLeft } from "lucide-react";
+import { CheckCircle2, Eye, EyeOff, Loader2, Mail, ArrowLeft } from "lucide-react";
 import { configured } from "@/lib/config";
 import { Field, Logo, Setup } from "@/components/UI";
 import { ExplainerVideo } from "@/components/ExplainerVideo";
@@ -82,14 +82,15 @@ export default function Login({
   faculty?: boolean;
   timeout?: boolean;
 }) {
-  const [mode, setMode] = useState<Mode>(
-    faculty ? "password-login" : "otp-login",
-  );
+  const [mode, setMode] = useState<Mode>("password-login");
   const [purpose, setPurpose] = useState<Purpose>("otp-login");
   const [email, setEmail] = useState("");
   const [name, setName] = useState("");
   const [password, setPassword] = useState("");
   const [confirm, setConfirm] = useState("");
+  const [showPassword, setShowPassword] = useState(false);
+  const [showConfirm, setShowConfirm] = useState(false);
+  const [signedInRedirecting, setSignedInRedirecting] = useState(false);
   const [digits, setDigits] = useState<string[]>(Array(OTP_LENGTH).fill(""));
   const [countdown, setCountdown] = useState(0);
   const [attempts, setAttempts] = useState(0);
@@ -103,6 +104,7 @@ export default function Login({
   const [needsVerify, setNeedsVerify] = useState(false);
   const [otpInvalid, setOtpInvalid] = useState(false);
   const [dark, setDark] = useState(false);
+  const formRef = useRef<HTMLFormElement>(null);
   const boxRefs = useRef<(HTMLInputElement | null)[]>([]);
   const redirectTimer = useRef<number | null>(null);
 
@@ -163,6 +165,9 @@ export default function Login({
     setNeedsVerify(false);
     setPassword("");
     setConfirm("");
+    setShowPassword(false);
+    setShowConfirm(false);
+    setSignedInRedirecting(false);
     setOtpInvalid(false);
     setAttempts(0);
     if (next !== "verify") setDigits(Array(OTP_LENGTH).fill(""));
@@ -276,32 +281,40 @@ export default function Login({
             return;
           }
           if (purpose === "email-verify") {
-            await authCall({
+            const verifyRes = await authCall<{ ok: true; redirect?: string }>({
               action: "verify-email",
               ...(!faculty && password ? { password } : {}),
               email: cleanEmail,
               otp: otpValue,
             });
+            setPassword("");
+            setDigits(Array(OTP_LENGTH).fill(""));
+            setAttempts(0);
+            setMode("success");
+            redirectTimer.current = window.setTimeout(() => {
+              location.replace(verifyRes.redirect || (faculty ? "/faculty" : "/"));
+            }, 900);
+            return;
           } else {
-            await authCall({
+            const otpRes = await authCall<{ ok: true; redirect?: string }>({
               action: "verify-otp",
               email: cleanEmail,
               otp: otpValue,
             });
+            setPassword("");
+            setDigits(Array(OTP_LENGTH).fill(""));
+            setAttempts(0);
+            setMode("success");
+            redirectTimer.current = window.setTimeout(() => {
+              location.replace(otpRes.redirect || (faculty ? "/faculty" : "/"));
+            }, 900);
+            return;
           }
         } catch (err) {
           setAttempts((a) => a + 1);
           setOtpInvalid(true);
           throw err;
         }
-        setPassword("");
-        setDigits(Array(OTP_LENGTH).fill(""));
-        setAttempts(0);
-        setMode("success");
-        redirectTimer.current = window.setTimeout(() => {
-          location.replace(faculty ? "/faculty" : "/");
-        }, 900);
-        return;
       }
 
       if (mode === "password-login") {
@@ -309,15 +322,34 @@ export default function Login({
           throw Error(
             "Use your account password. SFA codes only link students.",
           );
-        await authCall({
+        const signInRes = await authCall<{
+          ok: true;
+          role?: string;
+          redirect?: string;
+        }>({
           action: "sign-in",
           email: cleanEmail,
           password,
+          portal: faculty ? "faculty" : "student",
         });
-        setMode("success");
+        // Preserve form inputs in DOM during navigation and notify browser PasswordCredential API when available
+        try {
+          const PasswordCred = (
+            window as unknown as {
+              PasswordCredential?: new (form: HTMLFormElement) => Credential;
+            }
+          ).PasswordCredential;
+          if (PasswordCred && formRef.current && navigator.credentials?.store) {
+            void navigator.credentials.store(new PasswordCred(formRef.current)).catch(() => {});
+          }
+        } catch {
+          // Ignore unsupported browser PasswordCredential API
+        }
+        setSignedInRedirecting(true);
+        note("Signed in. Opening your workspace…");
         redirectTimer.current = window.setTimeout(() => {
-          location.replace(faculty ? "/faculty" : "/");
-        }, 650);
+          location.replace(signInRes.redirect || (faculty ? "/faculty" : "/"));
+        }, 350);
         return;
       }
 
@@ -436,6 +468,8 @@ export default function Login({
 
   function changeEmail() {
     setPassword("");
+    setShowPassword(false);
+    setShowConfirm(false);
     setDigits(Array(OTP_LENGTH).fill(""));
     setOtpInvalid(false);
     setAttempts(0);
@@ -453,8 +487,14 @@ export default function Login({
     <MotionConfig reducedMotion="user">
       <main className="center login-layout" data-dark={dark}>
         <div className="login-shell">
-          <ExplainerVideo />
-          <form className="glass pane stack login" onSubmit={handleSubmit}>
+          <form
+            ref={formRef}
+            className="glass pane stack login"
+            method="post"
+            action={faculty ? "/login?faculty=1" : "/login"}
+            autoComplete="on"
+            onSubmit={handleSubmit}
+          >
           <Logo />
           <AnimatePresence mode="wait" initial={false}>
             {mode === "success" ? (
@@ -546,6 +586,13 @@ export default function Login({
                   </>
                 )}
 
+                {mode === "forgot" && (
+                  <p className="hint">
+                    Enter your account email to receive a 6-digit code and set
+                    or reset your password.
+                  </p>
+                )}
+
                 {mode === "verify" ? (
                   <>
                     <p className="hint">
@@ -567,6 +614,8 @@ export default function Login({
                       {digits.map((d, i) => (
                         <input
                           key={i}
+                          id={i === 0 ? "otp-code" : `otp-digit-${i + 1}`}
+                          name={i === 0 ? "otp" : `otp-${i + 1}`}
                           ref={(el) => {
                             boxRefs.current[i] = el;
                           }}
@@ -615,6 +664,8 @@ export default function Login({
                   <>
                     {mode === "register" && !faculty && (
                       <Field
+                        id="register-name"
+                        name="name"
                         label="Full name"
                         required
                         autoComplete="name"
@@ -622,12 +673,29 @@ export default function Login({
                         onChange={setName}
                       />
                     )}
+                    {mode === "reset" && (
+                      <input
+                        type="email"
+                        name="username"
+                        autoComplete="username"
+                        value={email}
+                        readOnly
+                        hidden
+                        aria-hidden="true"
+                      />
+                    )}
                     {mode !== "reset" && (
                       <Field
+                        id={mode === "register" ? "register-email" : "login-email"}
+                        name="username"
                         type="email"
                         label="Email address"
                         required
-                        autoComplete="email"
+                        inputMode="email"
+                        autoCapitalize="none"
+                        autoCorrect="off"
+                        spellCheck={false}
+                        autoComplete="username"
                         value={email}
                         onChange={setEmail}
                       />
@@ -635,29 +703,72 @@ export default function Login({
                     {(mode === "password-login" ||
                       mode === "reset" ||
                       (mode === "register" && !faculty)) && (
-                      <Field
-                        label="Password"
-                        type="password"
-                        autoComplete={
-                          mode === "password-login"
-                            ? "current-password"
-                            : "new-password"
-                        }
-                        required
-                        minLength={mode === "password-login" ? 1 : 8}
-                        value={password}
-                        onChange={setPassword}
-                      />
+                      <label htmlFor={mode === "password-login" ? "login-password" : mode === "register" ? "register-password" : "new-password"}>
+                        Password
+                        <div className="password-wrap">
+                          <input
+                            id={
+                              mode === "password-login"
+                                ? "login-password"
+                                : mode === "register"
+                                  ? "register-password"
+                                  : "new-password"
+                            }
+                            name="password"
+                            type={showPassword ? "text" : "password"}
+                            autoComplete={
+                              mode === "password-login"
+                                ? "current-password"
+                                : "new-password"
+                            }
+                            autoCapitalize="none"
+                            autoCorrect="off"
+                            spellCheck={false}
+                            required
+                            minLength={mode === "password-login" ? 1 : 8}
+                            value={password}
+                            onChange={(e) => setPassword(e.target.value)}
+                          />
+                          <button
+                            type="button"
+                            className="password-toggle"
+                            aria-label={showPassword ? "Hide password" : "Show password"}
+                            aria-pressed={showPassword}
+                            onClick={() => setShowPassword((v) => !v)}
+                          >
+                            {showPassword ? <EyeOff size={18} /> : <Eye size={18} />}
+                          </button>
+                        </div>
+                      </label>
                     )}
                     {mode === "reset" && (
-                      <Field
-                        label="Confirm password"
-                        type="password"
-                        autoComplete="new-password"
-                        required
-                        value={confirm}
-                        onChange={setConfirm}
-                      />
+                      <label htmlFor="confirm-password">
+                        Confirm password
+                        <div className="password-wrap">
+                          <input
+                            id="confirm-password"
+                            name="confirm-password"
+                            type={showConfirm ? "text" : "password"}
+                            autoComplete="new-password"
+                            autoCapitalize="none"
+                            autoCorrect="off"
+                            spellCheck={false}
+                            required
+                            minLength={8}
+                            value={confirm}
+                            onChange={(e) => setConfirm(e.target.value)}
+                          />
+                          <button
+                            type="button"
+                            className="password-toggle"
+                            aria-label={showConfirm ? "Hide confirm password" : "Show confirm password"}
+                            aria-pressed={showConfirm}
+                            onClick={() => setShowConfirm((v) => !v)}
+                          >
+                            {showConfirm ? <EyeOff size={18} /> : <Eye size={18} />}
+                          </button>
+                        </div>
+                      </label>
                     )}
                   </>
                 )}
@@ -680,23 +791,29 @@ export default function Login({
                 )}
 
                 <button
+                  type="submit"
                   className="primary"
                   disabled={
                     busy ||
+                    signedInRedirecting ||
                     (mode === "verify" &&
                       (otpValue.length < OTP_LENGTH ||
                         attempts >= MAX_OTP_ATTEMPTS))
                   }
                 >
-                  {busy ? (
+                  {busy || signedInRedirecting ? (
                     <>
                       <Loader2 className="spin" size={18} />
-                      {mode === "verify" ? "Verifying…" : "Sending…"}
+                      {mode === "verify"
+                        ? "Verifying…"
+                        : mode === "password-login"
+                          ? "Signing in…"
+                          : "Sending…"}
                     </>
                   ) : mode === "verify" ? (
                     "Verify OTP"
                   ) : mode === "password-login" ? (
-                    "Sign in"
+                    "Sign In"
                   ) : mode === "reset" ? (
                     "Update password"
                   ) : (
@@ -712,7 +829,7 @@ export default function Login({
                     <button
                       type="button"
                       className="secondary"
-                      disabled={busy}
+                      disabled={busy || signedInRedirecting}
                       onClick={handleGoogle}
                     >
                       Continue with Google
@@ -720,33 +837,15 @@ export default function Login({
                   )}
 
                 <div className="flex flex-wrap justify-center gap-4">
-                  {mode === "otp-login" && (
+                  {mode === "password-login" && (
                     <>
                       <button
                         type="button"
                         className="link"
                         onClick={() => changeMode("register")}
                       >
-                        {faculty ? "Register as faculty" : "Register"}
+                        Register
                       </button>
-                      <button
-                        type="button"
-                        className="link"
-                        onClick={() => changeMode("password-login")}
-                      >
-                        Use password
-                      </button>
-                      <button
-                        type="button"
-                        className="link"
-                        onClick={() => changeMode("forgot")}
-                      >
-                        Forgot password?
-                      </button>
-                    </>
-                  )}
-                  {mode === "password-login" && (
-                    <>
                       <button
                         type="button"
                         className="link"
@@ -757,9 +856,27 @@ export default function Login({
                       <button
                         type="button"
                         className="link"
+                        onClick={() => changeMode("forgot")}
+                      >
+                        Forgot password?
+                      </button>
+                    </>
+                  )}
+                  {mode === "otp-login" && (
+                    <>
+                      <button
+                        type="button"
+                        className="link"
                         onClick={() => changeMode("register")}
                       >
-                        {faculty ? "Register as faculty" : "Register"}
+                        Register
+                      </button>
+                      <button
+                        type="button"
+                        className="link"
+                        onClick={() => changeMode("password-login")}
+                      >
+                        Use password
                       </button>
                       <button
                         type="button"
@@ -787,9 +904,7 @@ export default function Login({
                     <button
                       type="button"
                       className="link"
-                      onClick={() =>
-                        changeMode(faculty ? "password-login" : "otp-login")
-                      }
+                      onClick={() => changeMode("password-login")}
                     >
                       Back to sign in
                     </button>
@@ -799,6 +914,7 @@ export default function Login({
             )}
           </AnimatePresence>
         </form>
+        <ExplainerVideo />
         </div>
       </main>
     </MotionConfig>

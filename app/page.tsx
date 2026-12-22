@@ -36,6 +36,7 @@ export default async function Page() {
         role,
         ai: hasGroqKey(),
         ready: !!process.env.APPWRITE_API_KEY,
+        hasPassword: !!user.passwordUpdate,
       }}
     />
   );

@@ -109,7 +109,7 @@ async function run() {
     });
     await page.goto(base + "/login");
     await page.getByRole("link", { name: "Faculty (SFA)" }).click();
-    await page.getByRole("button", { name: "Register as faculty" }).click();
+    await page.getByRole("button", { name: "Register", exact: true }).click();
     await page.getByLabel("Email address").fill(advisor);
     await page.getByRole("button", { name: "Send OTP" }).click();
     await page.getByLabel("Digit 1").waitFor();
@@ -202,7 +202,7 @@ async function run() {
     await page.goto(base + "/login?faculty=1");
     await page.getByLabel("Email address").fill(advisor);
     await page.getByLabel("Password", { exact: true }).fill(password);
-    await page.getByRole("button", { name: "Sign in", exact: true }).click();
+    await page.getByRole("button", { name: "Sign In", exact: true }).click();
     await page.getByRole("button", { name: "Copy Code" }).waitFor();
     assert.ok((await page.locator(".sfa-code").innerText()).includes(f.code));
     console.log(

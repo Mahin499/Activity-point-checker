@@ -137,7 +137,9 @@ export function ProfileForm({
   );
 }
 export function Account({
-  revision,refresh,
+  revision,
+  refresh,
+  hasPassword = true,
   p,
   save,
   toggle,
@@ -146,7 +148,9 @@ export function Account({
   go,
 }: {
   p: Profile;
-  revision:number;refresh:()=>Promise<void>;
+  revision: number;
+  refresh: () => Promise<void>;
+  hasPassword?: boolean;
   save: Save;
   toggle: () => void;
   dark: boolean;
@@ -171,8 +175,15 @@ export function Account({
           </button>
         ))}
         <>
-          <a className="secondary" href="/login?reset=1">
-            Change password
+          {!hasPassword && (
+            <p className="notice">
+              This account signed in with Email OTP and does not have a password
+              yet. Verify your email below to set a password for browser
+              autofill and faster sign in.
+            </p>
+          )}
+          <a className={hasPassword ? "secondary" : "primary"} href="/login?reset=1">
+            {hasPassword ? "Set / change password" : "Set password"}
           </a>
           <SignOut />{" "}
         </>

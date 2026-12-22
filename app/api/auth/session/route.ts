@@ -167,7 +167,24 @@ export async function POST(request: NextRequest) {
           { verify: true },
         );
       }
-      return response;
+      const role = await new PointUpDB(tables, session.userId).role();
+      const isFacultyRole = ["faculty", "applicant", "faculty_admin"].includes(
+        role,
+      );
+      if (input.portal === "faculty" && !isFacultyRole) {
+        await revokeIdleSession(session.secret);
+        jar.delete(sessionCookie);
+        jar.delete(ACTIVITY_COOKIE);
+        return fail(
+          "This account is not authorized for Faculty (SFA) access. Use Student login.",
+          403,
+        );
+      }
+      return NextResponse.json({
+        ok: true,
+        role,
+        redirect: isFacultyRole ? "/faculty" : "/",
+      });
     }
 
     if (sending) {
@@ -245,7 +262,10 @@ export async function POST(request: NextRequest) {
         secret: input.otp,
         password: input.password,
       });
+      const existingSecret = jar.get(sessionCookie)?.value;
+      if (existingSecret) await revokeIdleSession(existingSecret);
       jar.delete(sessionCookie);
+      jar.delete(ACTIVITY_COOKIE);
     } else if (
       input.action === "verify-otp" ||
       input.action === "verify-email"
@@ -259,6 +279,12 @@ export async function POST(request: NextRequest) {
       ) {
         return fail("Email verification required.", 403, { verify: true });
       }
+      const role = await new PointUpDB(tables, session.userId).role();
+      const redirect = ["faculty", "applicant", "faculty_admin"].includes(role)
+        ? "/faculty"
+        : "/";
+      jar.delete(challengeCookie);
+      return NextResponse.json({ ok: true, role, redirect });
     } else {
       return fail("Invalid request.");
     }

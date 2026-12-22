@@ -49,6 +49,7 @@ test("ExplainerVideo component uses H.264 MP4 primary, WebM fallback, looping, i
   assert.match(src, /muted=\{muted\}/);
   assert.match(src, /useState\(true\)/);
   assert.match(src, /defaultMuted = true/);
+  assert.match(src, /preload="metadata"/);
   assert.match(src, /autoPlay=\{!reducedMotion\}/);
   assert.match(src, /loop/);
   assert.match(src, /playsInline/);
@@ -63,14 +64,26 @@ test("ExplainerVideo component uses H.264 MP4 primary, WebM fallback, looping, i
   assert.match(src, /not officially endorsed by KTU/i);
 });
 
-test("Login page renders two-column explainer layout without altering auth flows", () => {
+test("Login page puts login form first on mobile, defaults to password login, and configures autofill", () => {
   const login = readFileSync(path.join(root, "app", "login", "Login.tsx"), "utf8");
   assert.match(login, /<ExplainerVideo \/>/);
   assert.match(login, /className="login-shell"/);
+  assert.ok(
+    login.indexOf("<form") < login.indexOf("<ExplainerVideo />"),
+    "Login form must precede ExplainerVideo in DOM for mobile-first order",
+  );
+  assert.match(login, /useState<Mode>\("password-login"\)/);
+  assert.match(login, /name="username"/);
+  assert.match(login, /autoComplete="username"/);
+  assert.match(login, /"current-password"/);
+  assert.match(login, /"new-password"/);
+  assert.match(login, /autoComplete=\{i === 0 \? "one-time-code" : "off"\}/);
+  assert.match(login, /Show password/);
+  assert.match(login, /Hide password/);
+  assert.match(login, /"Sign In"/);
+  assert.match(login, /Sign in with OTP/);
+  assert.match(login, /Forgot password\?/);
   assert.match(login, /Faculty \(SFA\)/);
-  assert.match(login, /otp-login/);
-  assert.match(login, /password-login/);
-  assert.match(login, /register/);
   assert.match(
     login,
     /You have been signed out due to 10 minutes of inactivity\. Please sign in again to continue\./,
@@ -78,5 +91,7 @@ test("Login page renders two-column explainer layout without altering auth flows
 
   const css = readFileSync(path.join(root, "app", "style.css"), "utf8");
   assert.match(css, /\.login-shell\{[^}]*grid-template-columns/);
+  assert.match(css, /\.login-shell>\.explainer-card\{grid-column:1;grid-row:1\}/);
+  assert.match(css, /\.login-shell>\.pane\.login\{grid-column:2;grid-row:1/);
   assert.match(css, /@media\(max-width:920px\)/);
 });

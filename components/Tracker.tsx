@@ -66,6 +66,7 @@ type Data = {
 
   ai: boolean;
   ready: boolean;
+  hasPassword?: boolean;
 };
 export default function Tracker({
   name,
@@ -521,7 +522,7 @@ export default function Tracker({
               />
             )}
             {page === "Profile" && (
-              <Account revision={state.revision} refresh={refresh}
+              <Account revision={state.revision} refresh={refresh} hasPassword={data.hasPassword}
                 {...{
                   p,
                   save,

@@ -38,6 +38,7 @@ export const authBodySchema = z.discriminatedUnion("action", [
     action: z.literal("sign-in"),
     email: emailField,
     password: z.string().min(1).max(200),
+    portal: z.enum(["student", "faculty"]).optional(),
   }),
   z.object({ action: z.literal("send-reset"), email: emailField }),
   z.object({
@@ -126,7 +127,7 @@ export function mapAuthError(
     };
   }
   if (input.action === "sign-in") {
-    return { error: "Invalid email or password.", status: 401 };
+    return { error: "Incorrect email or password. Please try again.", status: 401 };
   }
   if ("otp" in input) {
     return {

@@ -314,7 +314,7 @@ export function ExplainerVideo() {
           className="explainer-video"
           src={activeSource.src}
           poster="/media/pointup-poster.webp"
-          preload="auto"
+          preload="metadata"
           autoPlay={!reducedMotion}
           loop
           playsInline

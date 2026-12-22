@@ -83,7 +83,7 @@ export async function session(
       }
     }
   }
-  return { db, uid: user.$id, email: user.email, role };
+  return { db, uid: user.$id, email: user.email, role, hasPassword: !!user.passwordUpdate };
 }
 
 export async function loadState(db: DB, uid: string) {
