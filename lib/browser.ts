@@ -28,8 +28,16 @@ export async function request<T>(path: string, body?: unknown): Promise<T> {
     cache: "no-store",
   });
   if (response.status === 401) {
-    location.replace(new URL("/login", location.origin).href);
-    throw Error("Sign in again.");
+    let timedOut = false;
+    try {
+      const data = (await response.json()) as { error?: string; timeout?: boolean };
+      timedOut = Boolean(data.timeout || /inactivity/i.test(data.error || ""));
+    } catch {
+      // Ignore parse error
+    }
+    const target = timedOut ? "/login?reason=timeout" : "/login";
+    location.replace(new URL(target, location.origin).href);
+    throw Error(timedOut ? "Signed out due to inactivity." : "Sign in again.");
   }
   const result = await response.json();
   if (!response.ok) throw Error(result.error || "Please retry.");

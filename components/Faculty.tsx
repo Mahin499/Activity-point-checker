@@ -27,6 +27,7 @@ import {
 } from "@/lib/review";
 import { Logo, Modal, Check } from "./UI";
 import { SignOut } from "./Profile";
+import { IdleTimeoutGuard } from "./IdleTimeoutGuard";
 import { Document } from "./Document";
 
 type Item = StudentSummary["requests"][number] & { student: StudentSummary };
@@ -205,6 +206,7 @@ export default function FacultyPortal() {
   }
   return (
     <main className="sfa-shell" data-dark={dark}>
+      <IdleTimeoutGuard />
       <div className="sfa-body stack">
         <div className="between">
           <Logo />

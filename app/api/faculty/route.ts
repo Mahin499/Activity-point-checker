@@ -15,7 +15,7 @@ export async function GET(req: Request) {
 }
 export async function POST(req: Request) {
   try {
-    const { db } = await session(req, "faculty");
+    const { db } = await session(req, "faculty", { activity: true });
     const result = decision
       .extend({ preview: z.boolean().optional() })
       .or(

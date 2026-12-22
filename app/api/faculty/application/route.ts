@@ -5,7 +5,7 @@ import { applyForFaculty, submission } from "@/lib/faculty-registration";
 import { staffKey } from "@/lib/sfa-store";
 export async function POST(req: Request) {
   try {
-    const { db, email, uid } = await session(req, "applicant");
+    const { db, email, uid } = await session(req, "applicant", { activity: true });
     const parsed = submission.safeParse(await req.json());
     if (!parsed.success) throw new Problem(parsed.error.issues[0].message);
     const { password, confirm, ...fields } = parsed.data;

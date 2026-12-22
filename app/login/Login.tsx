@@ -5,6 +5,7 @@ import { CheckCircle2, Loader2, Mail, ArrowLeft } from "lucide-react";
 import { configured } from "@/lib/config";
 import { Field, Logo, Setup } from "@/components/UI";
 import { ExplainerVideo } from "@/components/ExplainerVideo";
+import { clearAuthenticatedBrowserCaches } from "@/components/IdleTimeoutGuard";
 
 type Mode =
   | "otp-login"
@@ -74,7 +75,13 @@ async function authCall<T = { ok: true }>(
   return data as T;
 }
 
-export default function Login({ faculty = false }: { faculty?: boolean }) {
+export default function Login({
+  faculty = false,
+  timeout = false,
+}: {
+  faculty?: boolean;
+  timeout?: boolean;
+}) {
   const [mode, setMode] = useState<Mode>(
     faculty ? "password-login" : "otp-login",
   );
@@ -87,8 +94,12 @@ export default function Login({ faculty = false }: { faculty?: boolean }) {
   const [countdown, setCountdown] = useState(0);
   const [attempts, setAttempts] = useState(0);
   const [busy, setBusy] = useState(false);
-  const [message, setMessage] = useState("");
-  const [isError, setIsError] = useState(false);
+  const [message, setMessage] = useState(
+    timeout
+      ? "You have been signed out due to 10 minutes of inactivity. Please sign in again to continue."
+      : "",
+  );
+  const [isError, setIsError] = useState(timeout);
   const [needsVerify, setNeedsVerify] = useState(false);
   const [otpInvalid, setOtpInvalid] = useState(false);
   const [dark, setDark] = useState(false);
@@ -103,7 +114,19 @@ export default function Login({ faculty = false }: { faculty?: boolean }) {
     );
     const q = new URLSearchParams(location.search);
     if (q.has("reset")) setMode("forgot");
-    if (q.has("error")) {
+    if (timeout || q.get("reason") === "timeout") {
+      setIsError(true);
+      setMessage(
+        "You have been signed out due to 10 minutes of inactivity. Please sign in again to continue.",
+      );
+      void clearAuthenticatedBrowserCaches();
+      fetch("/api/auth/session", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ action: "sign-out" }),
+        cache: "no-store",
+      }).catch(() => {});
+    } else if (q.has("error")) {
       setIsError(true);
       setMessage(
         "Sign-in could not be completed. Please try again with Google or email OTP.",
@@ -112,7 +135,7 @@ export default function Login({ faculty = false }: { faculty?: boolean }) {
     return () => {
       if (redirectTimer.current) window.clearTimeout(redirectTimer.current);
     };
-  }, []);
+  }, [timeout]);
 
   useEffect(() => {
     if (mode !== "verify") return;

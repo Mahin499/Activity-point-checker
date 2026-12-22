@@ -7,6 +7,7 @@ import { request } from "@/lib/browser";
 import type { Application } from "@/lib/faculty-registration";
 import { Field, Logo, Check } from "./UI";
 import { SignOut } from "./Profile";
+import { IdleTimeoutGuard } from "./IdleTimeoutGuard";
 
 type Summary = Pick<Application, "profile" | "status" | "reason">;
 const labels = {
@@ -39,6 +40,7 @@ export default function Registration({
   }, []);
   return (
     <main className="center" data-dark={dark}>
+      <IdleTimeoutGuard />
       <motion.section
         className="glass pane stack registration"
         initial={{ opacity: 0, y: 8 }}

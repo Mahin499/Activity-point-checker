@@ -34,7 +34,7 @@ const trackAction = z.discriminatedUnion("action", [
 
 export async function POST(req: Request) {
   try {
-    const { db } = await session(req);
+    const { db } = await session(req, "student", { activity: true });
     const parsed = trackAction.safeParse(await req.json());
     if (!parsed.success) {
       throw new Problem("Invalid course tracking request.");

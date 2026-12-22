@@ -46,6 +46,9 @@ export const authBodySchema = z.discriminatedUnion("action", [
     otp: otpField,
     password: passwordField,
   }),
+  z.object({ action: z.literal("activity") }),
+  z.object({ action: z.literal("stay-signed-in") }),
+  z.object({ action: z.literal("timeout-sign-out") }),
   z.object({ action: z.literal("sign-out") }),
 ]);
 

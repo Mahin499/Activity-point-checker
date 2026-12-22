@@ -71,7 +71,7 @@ function applyCorrections(
 }
 export async function aiRoute(req: Request, mode: Mode) {
   try {
-    const {db,uid}=await session(req);
+    const {db,uid}=await session(req,"student",{activity:mode==="scan"||mode==="classify"});
     if (!hasGroqKey())
       throw new Problem(
         "Groq is not configured. Use local tools instead.",

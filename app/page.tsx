@@ -1,6 +1,7 @@
 import { redirect } from "next/navigation";
-import {PointUpDB} from "@/lib/pointup-db";
-import { admin,currentUser } from "@/lib/appwrite-server";
+import { cookies } from "next/headers";
+import { PointUpDB } from "@/lib/pointup-db";
+import { admin, currentUser, sessionCookie } from "@/lib/appwrite-server";
 import { configured, site } from "@/lib/config";
 import { hasGroqKey } from "@/lib/groq-manager";
 import Tracker from "@/components/Tracker";
@@ -19,8 +20,9 @@ export default async function Page() {
     return <Setup missing={missing} />;
   }
 
+  const hadCookie = !!(await cookies()).get(sessionCookie)?.value;
   const user=await currentUser();
-  if(!user?.emailVerification)redirect("/login");
+  if(!user?.emailVerification)redirect(hadCookie?"/login?reason=timeout":"/login");
   const db=new PointUpDB(admin().tables,user.$id);
   const [role,state]=await Promise.all([db.role(),db.load()]);
   if(role==="faculty"||role==="applicant"||role==="faculty_admin")redirect("/faculty");

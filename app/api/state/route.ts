@@ -37,7 +37,7 @@ export async function GET(req: Request) {
 
 export async function POST(req: Request) {
   try {
-    const {db,uid,email}=await session(req);
+    const {db,uid,email}=await session(req,"student",{activity:true});
     const parsed=z
       .object({ cmd: command, revision: z.int() })
       .safeParse(await req.json());

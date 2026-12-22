@@ -6,6 +6,10 @@ import { Check, Field, Select, semesters } from "./UI";
 import type { Save } from "./Tracker";
 import type { Go, Page } from "./Home";
 import { type LucideIcon, LogOut } from "lucide-react";
+import {
+  broadcastSignOut,
+  clearAuthenticatedBrowserCaches,
+} from "./IdleTimeoutGuard";
 export function ProfileForm({
   profile,
   save,
@@ -199,8 +203,11 @@ export function SignOut() {
               method: "POST",
               headers: { "Content-Type": "application/json" },
               body: JSON.stringify({ action: "sign-out" }),
+              cache: "no-store",
             });
             if (!res.ok) throw Error("Could not sign out. Try again.");
+            broadcastSignOut("manual");
+            await clearAuthenticatedBrowserCaches();
             location.replace("/login");
           } catch (err) {
             E(err instanceof Error ? err.message : "Could not sign out.");

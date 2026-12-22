@@ -38,21 +38,26 @@ test("rendered explainer MP4, WebM, and poster image exist on disk", () => {
   }
 });
 
-test("ExplainerVideo component enforces muted autoplay, reduced motion, visibility pause, and controls", () => {
+test("ExplainerVideo component uses H.264 MP4 primary, WebM fallback, looping, inline, reduced motion, and error handling", () => {
   const src = readFileSync(
     path.join(root, "components", "ExplainerVideo.tsx"),
-    "utf8"
+    "utf8",
   );
   assert.match(src, /prefers-reduced-motion: reduce/);
   assert.match(src, /IntersectionObserver/);
   assert.match(src, /visibilitychange/);
   assert.match(src, /muted=\{muted\}/);
-  assert.match(src, /useState\(true\)/); // muted defaults true
-  assert.match(src, /preload="metadata"/);
+  assert.match(src, /useState\(true\)/);
+  assert.match(src, /defaultMuted = true/);
+  assert.match(src, /autoPlay=\{!reducedMotion\}/);
+  assert.match(src, /loop/);
+  assert.match(src, /playsInline/);
   assert.match(src, /poster="\/media\/pointup-poster\.webp"/);
-  assert.match(src, /\/media\/pointup-explainer\.webm/);
   assert.match(src, /\/media\/pointup-explainer\.mp4/);
+  assert.match(src, /\/media\/pointup-explainer\.webm/);
   assert.match(src, /\/media\/pointup-subtitles\.vtt/);
+  assert.match(src, /onError=\{handleMediaError\}/);
+  assert.match(src, /Play Video/);
   assert.match(src, /Replay/);
   assert.match(src, /Fullscreen/);
   assert.match(src, /not officially endorsed by KTU/i);
@@ -66,6 +71,10 @@ test("Login page renders two-column explainer layout without altering auth flows
   assert.match(login, /otp-login/);
   assert.match(login, /password-login/);
   assert.match(login, /register/);
+  assert.match(
+    login,
+    /You have been signed out due to 10 minutes of inactivity\. Please sign in again to continue\./,
+  );
 
   const css = readFileSync(path.join(root, "app", "style.css"), "utf8");
   assert.match(css, /\.login-shell\{[^}]*grid-template-columns/);

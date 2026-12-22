@@ -39,7 +39,7 @@ export async function GET(req: Request) {
 }
 export async function POST(req: Request) {
   try {
-    const { db, email } = await session(req, "faculty_admin");
+    const { db, email } = await session(req, "faculty_admin", { activity: true });
     const result = decisionSchema.safeParse(await req.json());
     if (!result.success) throw new Problem(result.error.issues[0].message);
     const input = result.data;

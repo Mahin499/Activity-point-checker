@@ -92,7 +92,51 @@ async function postProcess() {
   const sharp = require(path.join(rootDir, "node_modules", "sharp"));
   await sharp(posterPngPath).webp({ quality: 86 }).toFile(posterWebpPath);
 
-  // Transcode optimized WebM (VP9 + Opus) for fast web streaming
+  // Normalize MP4 to broadcast BT.709 yuv420p (Main@L4.0, faststart) for universal Safari/iOS/Android/Edge/Chrome playback
+  const rawMp4Path = path.join(outDir, "raw-render.mp4");
+  fs.copyFileSync(mp4Path, rawMp4Path);
+  execFileSync(
+    ffmpegBin,
+    [
+      "-y",
+      "-i",
+      rawMp4Path,
+      "-vf",
+      "scale=1920:1080:in_range=pc:out_range=tv,format=yuv420p",
+      "-c:v",
+      "libx264",
+      "-profile:v",
+      "main",
+      "-level:v",
+      "4.0",
+      "-pix_fmt",
+      "yuv420p",
+      "-colorspace",
+      "bt709",
+      "-color_trc",
+      "bt709",
+      "-color_primaries",
+      "bt709",
+      "-color_range",
+      "tv",
+      "-crf",
+      "26",
+      "-preset",
+      "medium",
+      "-g",
+      "60",
+      "-movflags",
+      "+faststart",
+      "-c:a",
+      "aac",
+      "-b:a",
+      "96k",
+      mp4Path,
+    ],
+    { stdio: "inherit" }
+  );
+
+  // Transcode clean VP9 WebM (yuv420p, no alt-ref frames for universal decoder compatibility)
   console.log("Transcoding optimized WebM (VP9 + Opus)...");
   execFileSync(
     ffmpegBin,
@@ -102,20 +146,22 @@ async function postProcess() {
       mp4Path,
       "-c:v",
       "libvpx-vp9",
+      "-pix_fmt",
+      "yuv420p",
+      "-auto-alt-ref",
+      "0",
       "-crf",
-      "34",
+      "38",
       "-b:v",
       "0",
       "-deadline",
       "good",
       "-cpu-used",
-      "4",
-      "-row-mt",
-      "1",
+      "2",
       "-c:a",
       "libopus",
       "-b:a",
-      "96k",
+      "64k",
       webmPath,
     ],
     { stdio: "inherit" }

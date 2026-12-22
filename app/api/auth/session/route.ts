@@ -5,10 +5,14 @@ import { configured, site } from "@/lib/config";
 import {
   admin,
   account,
+  currentUser,
+  revokeIdleSession,
+  touchCurrentIdleSession,
   sessionCookie,
   cookieOptions,
   signIn,
 } from "@/lib/appwrite-server";
+import { ACTIVITY_COOKIE } from "@/lib/inactivity";
 import {
   authBodySchema,
   hmacHex,
@@ -73,15 +77,55 @@ export async function POST(request: NextRequest) {
   const jar = await cookies();
 
   try {
-    if (input.action === "sign-out") {
-      const signed = await account();
+    if (input.action === "sign-out" || input.action === "timeout-sign-out") {
+      const secret = jar.get(sessionCookie)?.value;
       jar.delete(sessionCookie);
+      jar.delete(ACTIVITY_COOKIE);
       jar.delete(challengeCookie);
       jar.delete("pointup_flow");
-      if (signed) {
-        await signed.deleteSession({ sessionId: "current" }).catch(() => {});
+      if (secret) {
+        await revokeIdleSession(secret);
+      } else {
+        const signed = await account();
+        if (signed) {
+          await signed.deleteSession({ sessionId: "current" }).catch(() => {});
+        }
       }
       return response;
+    }
+
+    if (input.action === "activity" || input.action === "stay-signed-in") {
+      const secret = jar.get(sessionCookie)?.value;
+      const user = await currentUser();
+      if (!user || !user.emailVerification || !secret) {
+        jar.delete(sessionCookie);
+        jar.delete(ACTIVITY_COOKIE);
+        return NextResponse.json(
+          {
+            error:
+              "You have been signed out due to 10 minutes of inactivity. Please sign in again to continue.",
+            timeout: true,
+          },
+          { status: 401, headers: { "Cache-Control": "private, no-store" } },
+        );
+      }
+      const touched = await touchCurrentIdleSession(secret, user.$id);
+      if (!touched.active) {
+        jar.delete(sessionCookie);
+        jar.delete(ACTIVITY_COOKIE);
+        return NextResponse.json(
+          {
+            error:
+              "You have been signed out due to 10 minutes of inactivity. Please sign in again to continue.",
+            timeout: true,
+          },
+          { status: 401, headers: { "Cache-Control": "private, no-store" } },
+        );
+      }
+      return NextResponse.json(
+        { ok: true, lastActiveAt: touched.lastActiveAt },
+        { headers: { "Cache-Control": "private, no-store" } },
+      );
     }
 
     const key = process.env.APPWRITE_API_KEY;

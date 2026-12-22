@@ -1,7 +1,8 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import {
+  AlertCircle,
   Captions,
   Maximize2,
   Minimize2,
@@ -43,8 +44,14 @@ const SUBTITLE_CUES: Cue[] = [
   },
 ];
 
+const SOURCES = [
+  { src: "/media/pointup-explainer.mp4", type: "video/mp4" },
+  { src: "/media/pointup-explainer.webm", type: "video/webm" },
+] as const;
+
 function formatTime(sec: number) {
-  const s = Math.max(0, Math.floor(sec));
+  if (!Number.isFinite(sec) || sec < 0) return "0:00";
+  const s = Math.floor(sec);
   const m = Math.floor(s / 60);
   const rem = s % 60;
   return `${m}:${rem.toString().padStart(2, "0")}`;
@@ -55,17 +62,64 @@ export function ExplainerVideo() {
   const videoRef = useRef<HTMLVideoElement>(null);
   const wasPlayingBeforeHide = useRef(false);
 
+  const [sourceIndex, setSourceIndex] = useState(0);
   const [playing, setPlaying] = useState(false);
   const [muted, setMuted] = useState(true);
   const [captionsOn, setCaptionsOn] = useState(true);
   const [fullscreen, setFullscreen] = useState(false);
   const [ended, setEnded] = useState(false);
   const [currentTime, setCurrentTime] = useState(0);
-  const [duration, setDuration] = useState(40);
+  const [duration, setDuration] = useState(0);
   const [reducedMotion, setReducedMotion] = useState(false);
+  const [autoplayBlocked, setAutoplayBlocked] = useState(false);
+  const [playbackError, setPlaybackError] = useState("");
   const [videoReady, setVideoReady] = useState(false);
 
-  // Detect prefers-reduced-motion and attempt muted autoplay only when motion is allowed
+  const activeSource = SOURCES[sourceIndex] ?? SOURCES[0];
+
+  const syncVideoState = useCallback((v: HTMLVideoElement) => {
+    if (Number.isFinite(v.duration) && v.duration > 0) {
+      setDuration(v.duration);
+    }
+    if (Number.isFinite(v.currentTime)) {
+      setCurrentTime(v.currentTime);
+    }
+    if (v.readyState >= 1) {
+      setVideoReady(true);
+    }
+    setPlaying(!v.paused && !v.ended);
+  }, []);
+
+  const attachVideoRef = useCallback(
+    (el: HTMLVideoElement | null) => {
+      videoRef.current = el;
+      if (el) {
+        // React omits HTML `muted` attribute in SSR; enforce synchronously before autoplay
+        el.defaultMuted = true;
+        el.muted = muted;
+        el.playsInline = true;
+        syncVideoState(el);
+      }
+    },
+    [muted, syncVideoState],
+  );
+
+  const attemptMutedPlay = useCallback(async () => {
+    const v = videoRef.current;
+    if (!v || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    v.defaultMuted = true;
+    v.muted = true;
+    try {
+      await v.play();
+      setAutoplayBlocked(false);
+      setPlaybackError("");
+    } catch {
+      setPlaying(false);
+      setAutoplayBlocked(true);
+    }
+  }, []);
+
+  // Detect prefers-reduced-motion and start muted autoplay when allowed
   useEffect(() => {
     const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
     const syncMotion = () => {
@@ -76,17 +130,13 @@ export function ExplainerVideo() {
       if (reduced) {
         if (!v.paused) v.pause();
       } else if (v.paused && !document.hidden) {
-        v.muted = true;
-        const attempt = v.play();
-        if (attempt && typeof attempt.catch === "function") {
-          attempt.catch(() => setPlaying(false));
-        }
+        void attemptMutedPlay();
       }
     };
     syncMotion();
     mq.addEventListener("change", syncMotion);
     return () => mq.removeEventListener("change", syncMotion);
-  }, []);
+  }, [attemptMutedPlay]);
 
   // Pause when video leaves viewport or browser tab is hidden
   useEffect(() => {
@@ -105,7 +155,11 @@ export function ExplainerVideo() {
       ([entry]) => {
         if (!entry.isIntersecting) {
           pauseForVisibility();
-        } else if (wasPlayingBeforeHide.current && !document.hidden && !reducedMotion) {
+        } else if (
+          wasPlayingBeforeHide.current &&
+          !document.hidden &&
+          !window.matchMedia("(prefers-reduced-motion: reduce)").matches
+        ) {
           wasPlayingBeforeHide.current = false;
           v.play().catch(() => {});
         }
@@ -117,7 +171,10 @@ export function ExplainerVideo() {
     const onVisibility = () => {
       if (document.hidden) {
         pauseForVisibility();
-      } else if (wasPlayingBeforeHide.current && !reducedMotion) {
+      } else if (
+        wasPlayingBeforeHide.current &&
+        !window.matchMedia("(prefers-reduced-motion: reduce)").matches
+      ) {
         wasPlayingBeforeHide.current = false;
         v.play().catch(() => {});
       }
@@ -134,25 +191,46 @@ export function ExplainerVideo() {
       document.removeEventListener("visibilitychange", onVisibility);
       document.removeEventListener("fullscreenchange", onFullscreen);
     };
-  }, [reducedMotion]);
+  }, []);
 
   // Sync native <track> element mode with captions toggle
   useEffect(() => {
     const v = videoRef.current;
     if (!v || !v.textTracks || v.textTracks.length === 0) return;
     for (let i = 0; i < v.textTracks.length; i++) {
-      // Keep native cues hidden when rendering our accessible glass caption bar
       v.textTracks[i].mode = fullscreen && captionsOn ? "showing" : "hidden";
     }
   }, [captionsOn, fullscreen]);
 
-  const togglePlay = () => {
+  const handleMediaError = () => {
+    if (sourceIndex + 1 < SOURCES.length) {
+      setSourceIndex((idx) => idx + 1);
+      setPlaybackError("");
+      setVideoReady(false);
+    } else {
+      setPlaying(false);
+      setPlaybackError("Unable to play the walkthrough video in this browser.");
+    }
+  };
+
+  const retryPlayback = () => {
+    setPlaybackError("");
+    setSourceIndex(0);
+    setVideoReady(false);
     const v = videoRef.current;
     if (!v) return;
+    v.load();
+    v.play().catch(() => setAutoplayBlocked(true));
+  };
+
+  const togglePlay = () => {
+    const v = videoRef.current;
+    if (!v || playbackError) return;
     if (v.paused || v.ended) {
       if (v.ended) v.currentTime = 0;
       setEnded(false);
-      v.play().catch(() => {});
+      setAutoplayBlocked(false);
+      v.play().catch(() => setAutoplayBlocked(true));
     } else {
       wasPlayingBeforeHide.current = false;
       v.pause();
@@ -162,9 +240,12 @@ export function ExplainerVideo() {
   const handleReplay = () => {
     const v = videoRef.current;
     if (!v) return;
+    setPlaybackError("");
     setEnded(false);
+    setAutoplayBlocked(false);
     v.currentTime = 0;
-    v.play().catch(() => {});
+    setCurrentTime(0);
+    v.play().catch(() => setAutoplayBlocked(true));
   };
 
   const toggleSound = () => {
@@ -174,15 +255,15 @@ export function ExplainerVideo() {
     v.muted = nextMuted;
     setMuted(nextMuted);
     if (!nextMuted && v.paused) {
-      v.play().catch(() => {});
+      v.play().catch(() => setAutoplayBlocked(true));
     }
   };
 
   const toggleFullscreen = async () => {
     const el = containerRef.current;
-    const v = videoRef.current as (HTMLVideoElement & {
-      webkitEnterFullscreen?: () => void;
-    }) | null;
+    const v = videoRef.current as
+      | (HTMLVideoElement & { webkitEnterFullscreen?: () => void })
+      | null;
     if (!el) return;
     try {
       if (document.fullscreenElement) {
@@ -193,22 +274,24 @@ export function ExplainerVideo() {
         v.webkitEnterFullscreen();
       }
     } catch {
-      // Ignore fullscreen denial on restricted browsers
+      // Ignore fullscreen denial
     }
   };
 
   const seekTo = (nextTime: number) => {
     const v = videoRef.current;
-    if (!v) return;
-    v.currentTime = nextTime;
-    setCurrentTime(nextTime);
-    if (ended && nextTime < duration) setEnded(false);
+    if (!v || !Number.isFinite(duration) || duration <= 0) return;
+    const clamped = Math.max(0, Math.min(duration, nextTime));
+    v.currentTime = clamped;
+    setCurrentTime(clamped);
+    if (ended && clamped < duration) setEnded(false);
   };
 
   const activeCue = SUBTITLE_CUES.find(
     (c) => currentTime >= c.start && currentTime < c.end
   );
-  const progressPct = duration > 0 ? Math.min(100, (currentTime / duration) * 100) : 0;
+  const effectiveDuration = duration > 0 ? duration : 40;
+  const progressPct = Math.min(100, (currentTime / effectiveDuration) * 100);
 
   return (
     <section
@@ -226,33 +309,50 @@ export function ExplainerVideo() {
 
       <div className="explainer-stage">
         <video
-          ref={videoRef}
+          key={activeSource.src}
+          ref={attachVideoRef}
           className="explainer-video"
+          src={activeSource.src}
           poster="/media/pointup-poster.webp"
-          preload="metadata"
+          preload="auto"
+          autoPlay={!reducedMotion}
+          loop
           playsInline
           muted={muted}
           aria-label="PointUp KTU animated explainer video"
           onClick={togglePlay}
           onLoadedMetadata={(e) => {
+            const v = e.currentTarget;
+            syncVideoState(v);
+            setPlaybackError("");
+            if (!reducedMotion && v.paused && !document.hidden) {
+              void attemptMutedPlay();
+            }
+          }}
+          onLoadedData={(e) => {
+            syncVideoState(e.currentTarget);
+          }}
+          onDurationChange={(e) => {
             const d = e.currentTarget.duration;
             if (Number.isFinite(d) && d > 0) setDuration(d);
-            setVideoReady(true);
           }}
-          onCanPlay={() => setVideoReady(true)}
-          onPlay={() => {
-            setPlaying(true);
+          onCanPlay={(e) => {
+            syncVideoState(e.currentTarget);
+            setPlaybackError("");
+          }}
+          onPlay={(e) => {
+            syncVideoState(e.currentTarget);
             setEnded(false);
+            setAutoplayBlocked(false);
           }}
-          onPause={() => setPlaying(false)}
+          onPause={(e) => syncVideoState(e.currentTarget)}
           onEnded={() => {
             setPlaying(false);
             setEnded(true);
           }}
-          onTimeUpdate={(e) => setCurrentTime(e.currentTarget.currentTime)}
+          onTimeUpdate={(e) => syncVideoState(e.currentTarget)}
+          onError={handleMediaError}
         >
-          <source src="/media/pointup-explainer.webm" type="video/webm" />
-          <source src="/media/pointup-explainer.mp4" type="video/mp4" />
           <track
             kind="captions"
             src="/media/pointup-subtitles.vtt"
@@ -262,19 +362,28 @@ export function ExplainerVideo() {
           />
         </video>
 
-        {(!playing || ended) && (
+        {playbackError ? (
+          <div className="explainer-error" role="alert">
+            <AlertCircle size={20} />
+            <span>{playbackError}</span>
+            <button type="button" className="explainer-center-btn static" onClick={retryPlayback}>
+              <RotateCcw size={16} />
+              <span>Retry</span>
+            </button>
+          </div>
+        ) : (!playing || ended || autoplayBlocked) && (
           <button
             type="button"
             className="explainer-center-btn"
-            aria-label={ended ? "Replay explainer video" : "Play explainer video"}
+            aria-label={ended ? "Replay explainer video" : "Play Video"}
             onClick={ended ? handleReplay : togglePlay}
           >
             {ended ? <RotateCcw size={22} /> : <Play size={22} fill="currentColor" />}
-            <span>{ended ? "Replay" : reducedMotion ? "Play video" : "Watch"}</span>
+            <span>{ended ? "Replay Video" : "Play Video"}</span>
           </button>
         )}
 
-        {captionsOn && activeCue && (playing || currentTime > 0.1) && (
+        {captionsOn && activeCue && !playbackError && (playing || currentTime > 0.05) && (
           <div className="explainer-captions" aria-live="polite">
             {activeCue.text}
           </div>
@@ -286,6 +395,7 @@ export function ExplainerVideo() {
           type="button"
           className="explainer-ctrl"
           onClick={togglePlay}
+          disabled={!!playbackError}
           aria-label={playing ? "Pause video" : "Play video"}
           title={playing ? "Pause" : "Play"}
         >
@@ -306,10 +416,11 @@ export function ExplainerVideo() {
           <input
             type="range"
             min={0}
-            max={duration}
+            max={effectiveDuration}
             step={0.1}
-            value={currentTime}
+            value={Math.min(currentTime, effectiveDuration)}
             onChange={(e) => seekTo(Number(e.target.value))}
+            disabled={!videoReady || !!playbackError}
             aria-label="Seek video timeline"
             style={{
               background: `linear-gradient(90deg, var(--accent) ${progressPct}%, color-mix(in srgb, var(--ink) 16%, transparent) ${progressPct}%)`,
@@ -356,7 +467,7 @@ export function ExplainerVideo() {
       <p className="explainer-note">
         {reducedMotion && !playing
           ? "Autoplay paused for reduced-motion preference · "
-          : !videoReady
+          : !videoReady && !playbackError
             ? "Loading preview · "
             : ""}
         Sample data shown · Independent student tool, not officially endorsed by KTU.

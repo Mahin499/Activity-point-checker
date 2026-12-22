@@ -37,6 +37,7 @@ import { groups } from "@/lib/catalog";
 
 import Loading from "@/app/loading";
 import { Logo, Modal } from "./UI";
+import { IdleTimeoutGuard } from "./IdleTimeoutGuard";
 import Home, { type Go, type Page } from "./Home";
 import { ProfileForm, Account, SignOut } from "./Profile";
 const Scanner = dynamic(() => import("./Scanner"), { loading: Loading });
@@ -232,6 +233,7 @@ export default function Tracker({
           <ProfileForm profile={{ ...initial, name, email }} save={save} />
           <SignOut />
         </section>
+        <IdleTimeoutGuard uid={data.uid} />
       </main>
     );
   const l = calculateLedger(p, state.entries);
@@ -670,6 +672,7 @@ export default function Tracker({
             ) : null}
           </Modal>
         )}
+        <IdleTimeoutGuard uid={data.uid} />
       </div>
     </MotionConfig>
   );
