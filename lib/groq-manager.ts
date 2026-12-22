@@ -446,7 +446,7 @@ export function createGroqManager(opts: GroqManagerOptions = {}) {
         throw new GroqServiceError(
           "missing_key",
           503,
-          "No valid Groq API key is configured.",
+          "AI service is not configured.",
         );
       }
 
@@ -510,7 +510,7 @@ export function createGroqManager(opts: GroqManagerOptions = {}) {
             throw new GroqServiceError(
               "auth",
               503,
-              "Groq API key was rejected. Check primary and backup key configuration.",
+              "AI analysis failed. Please try again.",
             );
           }
 
@@ -576,7 +576,7 @@ export function createGroqManager(opts: GroqManagerOptions = {}) {
             info.kind,
             503,
             info.kind === "model_unavailable"
-              ? "Configured Groq model was not found or is not enabled."
+              ? "AI analysis failed. Please try again."
               : BUSY_MESSAGE,
           );
         }

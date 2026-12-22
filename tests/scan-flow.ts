@@ -149,7 +149,7 @@ export async function scanFlow(
         mimeType: "image/jpeg",
         buffer: bytes,
       });
-    await page.getByRole("button", { name: "Check with Groq" }).click();
+    await page.getByRole("button", { name: "Analyze with AI" }).click();
     await page.getByText("Points 35").waitFor();
     const dialog = page.getByRole("dialog");
     await dialog.getByText(eligible).waitFor();

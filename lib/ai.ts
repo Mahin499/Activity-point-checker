@@ -74,7 +74,7 @@ export async function aiRoute(req: Request, mode: Mode) {
     const {db,uid}=await session(req,"student",{activity:mode==="scan"||mode==="classify"});
     if (!hasGroqKey())
       throw new Problem(
-        "Groq is not configured. Use local tools instead.",
+        "AI service is not configured. Use on-device OCR or manual entry.",
         503,
       );
     const body = await req.json();
@@ -271,7 +271,7 @@ export async function aiRoute(req: Request, mode: Mode) {
       throw new Problem(
         mode === "scan" || mode === "classify"
           ? BUSY_MESSAGE
-          : "AI service is temporarily busy. Check model access or try again shortly.",
+          : "AI analysis failed. Please try again.",
         503,
       );
     }

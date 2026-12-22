@@ -611,8 +611,8 @@ export async function researchEvent(
       [],
       await posts,
       e instanceof GroqServiceError && e.kind === "rate_limit"
-        ? "Groq search rate limit reached. Retry later."
-        : "Groq search unavailable. Retry later or attach an official event publication.",
+        ? "AI service is temporarily busy. Public verification will retry later."
+        : "AI event search is temporarily unavailable. Retry later or attach an official event publication.",
     );
   }
 }

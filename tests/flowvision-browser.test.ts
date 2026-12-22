@@ -361,7 +361,7 @@ export const request = (route, body) => window.apiCall(route, body);`,
       mimeType: "image/jpeg",
       buffer: imgA,
     });
-    await page.getByRole("button", { name: "Check with Groq" }).click();
+    await page.getByRole("button", { name: "Analyze with AI" }).click();
     if (externalOnlineTest) {
       await page.getByText(/Group II · Rule 2\.3/).waitFor();
       assert.equal(
@@ -524,7 +524,7 @@ export const request = (route, body) => window.apiCall(route, body);`,
       mimeType: "image/jpeg",
       buffer: imgB,
     });
-    await page.getByRole("button", { name: "Check with Groq" }).click();
+    await page.getByRole("button", { name: "Analyze with AI" }).click();
     await page.getByRole("dialog").getByText(eligible).waitFor();
     await page.getByRole("button", { name: "Close" }).click();
 

@@ -66,7 +66,7 @@ export default function Publish({ state, save }: { state: State; save: Save }) {
         <div className="between flex-wrap">
           <div className="between">
             <ShieldCheck size={20} className="blue" />
-            <h2>Groq AI service monitor</h2>
+            <h2>PointUp AI Service Monitor</h2>
           </div>
           <button
             type="button"

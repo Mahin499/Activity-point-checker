@@ -132,7 +132,7 @@ export default function Explore({
   async function rank() {
     if (
       !confirm(
-        "Share semester, location entered here, graduation date, remaining points per group and candidate options with Groq for ranking? No certificate files will be sent.",
+        "Share semester, location entered here, graduation date, remaining points per group and candidate options with PointUp AI for ranking? No certificate files will be sent.",
       )
     )
       return;
@@ -144,7 +144,7 @@ export default function Explore({
         { place: location, consent: true },
       );
       O(result.order);
-      M("Groq ranked the available options. All point values are estimates.");
+      M("PointUp AI ranked the available options. All point values are estimates.");
     } catch (e) {
       M((e as Error).message);
     } finally {
@@ -277,12 +277,12 @@ export default function Explore({
                 {busy
                   ? "Ranking…"
                   : tab === "My plan"
-                    ? "Plan with Groq"
-                    : "Personalize with Groq"}
+                    ? "Plan with PointUp AI"
+                    : "Personalize with AI"}
               </button>
             ) : (
               <p className="hint">
-                Local ranking active. Groq is not connected.
+                Local ranking active. PointUp AI is currently unavailable.
               </p>
             )}
           </>

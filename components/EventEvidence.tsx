@@ -176,7 +176,7 @@ export function EventEvidence({
       ))}
       {info?.predictions.length ? (
         <details>
-          <summary>Model suggestions</summary>
+          <summary>AI Suggestions</summary>
           <p className="hint">
             These scores rank possible categories. Eligibility depends on the
             rule and evidence.

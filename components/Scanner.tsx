@@ -265,7 +265,7 @@ export default function Scanner({
     if (!file) return;
     E("");
     A(false);
-    B(remote ? "Reading with Groq…" : "Reading on this device…");
+    B(remote ? "Analyzing certificate with AI…" : "Reading on this device…");
     try {
       if (remote) {
         const docs: ScanResult[] = [];
@@ -275,7 +275,7 @@ export default function Scanner({
               (i + 1) +
               " of " +
               e.files.length +
-              " with Groq…",
+              " with PointUp AI…",
           );
           docs.push(
             await request<ScanResult>("scan", { id: f.id, consent: true }),
@@ -625,18 +625,18 @@ export default function Scanner({
               <Modal title="Check this activity?" close={() => A(false)}>
                 <p>
                   Send the text or images of all {e.files.length} attached
-                  documents, including personal information, to Groq for one
+                  documents, including personal information, to PointUp AI for one
                   assessment?
                 </p>
                 <p>
-                  Groq searches official announcements and publicly indexed
+                  PointUp AI searches official announcements and publicly indexed
                   LinkedIn posts using public event details only. PointUp reuses
                   sources and college locations for this edition without storing
                   participant names. Eligible activities save automatically. AI
                   checks cannot establish authenticity or official KTU approval.
                 </p>
                 <button className="primary" onClick={() => analyze(true)}>
-                  Check with Groq
+                  Analyze with AI
                 </button>
                 <button
                   className="secondary"
@@ -673,7 +673,7 @@ export default function Scanner({
         )}
         {!ai && (
           <p className="hint">
-            Groq is not connected. Upload a document for on-device OCR or enter
+            PointUp AI is currently unavailable. Upload a document for on-device OCR or enter
             the details yourself.
           </p>
         )}
