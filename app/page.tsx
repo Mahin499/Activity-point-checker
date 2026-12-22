@@ -2,6 +2,7 @@ import { redirect } from "next/navigation";
 import {PointUpDB} from "@/lib/pointup-db";
 import { admin,currentUser } from "@/lib/appwrite-server";
 import { configured, site } from "@/lib/config";
+import { hasGroqKey } from "@/lib/groq-manager";
 import Tracker from "@/components/Tracker";
 import { Setup } from "@/components/UI";
 
@@ -13,7 +14,7 @@ export default async function Page() {
       !site && "NEXT_PUBLIC_SITE_URL",
       !process.env.APPWRITE_API_KEY &&
         "APPWRITE_API_KEY",
-      !process.env.GROQ_API_KEY && "GROQ_API_KEY (optional, enables Groq AI)",
+      !hasGroqKey() && "GROQ_API_KEY (optional, enables Groq AI)",
     ].filter(Boolean) as string[];
     return <Setup missing={missing} />;
   }

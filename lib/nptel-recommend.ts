@@ -1,7 +1,6 @@
-import Groq from "groq-sdk";
 import { z } from "zod";
 import { calculateLedger, categoryRemaining, clean } from "./engine";
-import { model } from "./groq";
+import { groqManager, hasGroqKey } from "./groq-manager";
 import { getCurriculumContext, type CurriculumProfile } from "./ktu-curriculum";
 import type { Entry, Opportunity, Profile } from "./model";
 import {
@@ -288,7 +287,7 @@ export async function generateNptelRecommendations(
     )
     .sort((a, b) => b.score - a.score);
 
-  if (!useGroq || !process.env.GROQ_API_KEY || scored.length === 0) {
+  if (!useGroq || !hasGroqKey() || scored.length === 0) {
     return scored;
   }
 
@@ -302,11 +301,6 @@ export async function generateNptelRecommendations(
   if (!topCandidates.length) return scored;
 
   try {
-    const groq = new Groq({
-      apiKey: process.env.GROQ_API_KEY,
-      maxRetries: 0,
-      timeout: 15000,
-    });
     const promptPayload = {
       student: {
         branch: curriculum.branchLabel,
@@ -337,7 +331,7 @@ export async function generateNptelRecommendations(
           institute: c.institute,
           duration: c.durationLabel,
           level: c.level,
-          prerequisites: c.prerequisites.slice(0, 200),
+          prerequisites: c.prerequisites.slice(0, 180),
           enrollmentStatus: nptelCoursePhase(c).status,
           eligibilityLabel: el.eligibilityLabel,
           baseScore: r.score,
@@ -345,21 +339,27 @@ export async function generateNptelRecommendations(
         };
       }),
     };
-    const res = await groq.chat.completions.create({
-      model,
-      messages: [
-        {
-          role: "user",
-          content:
-            "Rank ONLY the supplied NPTEL candidate courses for this KTU 2024 student and write a short 1-sentence personalized reason referencing their semester, branch, curriculum subjects or prerequisites, and Rule 3.17 Group III points status. Return JSON ONLY: {\"ranked\":[{\"id\":\"...\",\"reason\":\"...\"}]}. Never invent new courses, dates, fees, or numeric KTU point values beyond what is in eligibilityLabel.\n" +
-            JSON.stringify(promptPayload),
-        },
-      ],
-      response_format: { type: "json_object" },
-      max_completion_tokens: 1800,
-      temperature: 0.1,
-    });
-    const text = res.choices[0]?.message?.content?.trim() || "";
+    const res = await groqManager.chat(
+      {
+        messages: [
+          {
+            role: "user",
+            content:
+              "Rank ONLY the supplied NPTEL candidate courses for this KTU 2024 student and write a short 1-sentence personalized reason referencing their semester, branch, curriculum subjects or prerequisites, and Rule 3.17 Group III points status. Return JSON ONLY: {\"ranked\":[{\"id\":\"...\",\"reason\":\"...\"}]}. Never invent new courses, dates, fees, or numeric KTU point values beyond what is in eligibilityLabel.\n" +
+              JSON.stringify(promptPayload),
+          },
+        ],
+        response_format: { type: "json_object" },
+        max_completion_tokens: 1800,
+        temperature: 0.1,
+      },
+      {
+        task: "text",
+        timeoutMs: 15000,
+        cacheKey: `nptel:${curriculum.branchCode}:S${curriculum.semester}:${remainingGroupCap}:${remainingRuleCap}:${topCandidates.map((c) => c.courseId).join(",")}`,
+      },
+    );
+    const text = res.choices?.[0]?.message?.content?.trim() || "";
     const parsed = groqRankSchema.safeParse(JSON.parse(text));
     if (!parsed.success) return scored;
 

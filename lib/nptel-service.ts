@@ -1,5 +1,6 @@
 import { randomUUID } from "node:crypto";
 import { calculateLedger, categoryRemaining } from "./engine";
+import { hasGroqKey } from "./groq-manager";
 import { getCurriculumContext } from "./ktu-curriculum";
 import {
   buildStudentNptelReminders,
@@ -182,7 +183,7 @@ export async function getStudentNptelView(
       state.entries,
       state.events,
       tracking,
-      options?.forceAi || !!process.env.GROQ_API_KEY,
+      options?.forceAi || hasGroqKey(),
     );
     await writeStudentRecommendations(db, signature, recommendations).catch(
       () => {},
@@ -243,7 +244,7 @@ export async function getStudentNptelView(
     reminders,
     sync,
     curriculum,
-    aiAvailable: !!process.env.GROQ_API_KEY,
+    aiAvailable: hasGroqKey(),
   };
 }
 

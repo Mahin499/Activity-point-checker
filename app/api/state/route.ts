@@ -1,5 +1,6 @@
 import { z } from "zod";
 import { session, Problem, failure, loadState } from "@/lib/server";
+import { hasGroqKey } from "@/lib/groq-manager";
 import { command, update, today, semesterLimit } from "@/lib/model";
 import { byCode, maximum } from "@/lib/catalog";
 import { assess, isOcrCorrection } from "@/lib/assessment";
@@ -25,7 +26,7 @@ export async function GET(req: Request) {
         state,
         uid,
         role,
-        ai: !!process.env.GROQ_API_KEY,
+        ai: hasGroqKey(),
         ready: !!process.env.APPWRITE_API_KEY,
       },
       { headers: { "Cache-Control": "private, no-store" } },

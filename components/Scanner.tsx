@@ -331,7 +331,32 @@ export default function Scanner({
       }
       O(true);
     } catch (err) {
-      E((err as Error).message + " Try on-device OCR or manual entry.");
+      const msg = (err as Error).message;
+      if (msg.includes("AI service is temporarily busy") && e.files.length > 0) {
+        const draftTitle =
+          e.title.trim() ||
+          e.files[0].name.replace(/\.[^.]+$/, "").slice(0, 120) ||
+          "Uploaded certificate";
+        const pendingClaim: Claim = {
+          ...e,
+          title: draftTitle,
+          proof: false,
+          approved: false,
+          uncertain: true,
+          notes:
+            e.notes ||
+            "Saved pending AI analysis. Will resume when capacity is available.",
+        };
+        try {
+          await save({ action: "save", claim: pendingClaim });
+          S(pendingClaim);
+        } catch {
+          // Keep uploaded files in form state if draft save cannot run now.
+        }
+        R(msg);
+      } else {
+        E(msg + " Try on-device OCR or manual entry.");
+      }
       O(true);
     } finally {
       A(false);

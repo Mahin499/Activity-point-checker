@@ -1,18 +1,14 @@
-import Groq from "groq-sdk";
-if (!process.env.GROQ_API_KEY) {
-  console.error("Set GROQ_API_KEY locally before checking model access.");
+import { groqManager, hasGroqKey } from "../lib/groq-manager";
+
+if (!hasGroqKey()) {
+  console.error("Set GROQ_API_KEY (or GROQ_API_KEY_2..5) locally before checking model access.");
   process.exitCode = 1;
 } else {
-  const target = process.env.GROQ_MODEL || "qwen/qwen3.8-27b";
+  const { visionModel, searchModel } = groqManager.models;
   try {
-    const result = await new Groq({
-      maxRetries: 0,
-      timeout: 10000,
-    }).models.list();
-    const search =
-      process.env.GROQ_SEARCH_MODEL?.trim() || "openai/gpt-oss-120b";
-    const available = [target, search].every((id) =>
-      result.data.some((model) => model.id === id),
+    const models = await groqManager.listModels();
+    const available = [visionModel, searchModel].every((id) =>
+      models.includes(id),
     );
     console.log(
       available

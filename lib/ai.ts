@@ -2,7 +2,6 @@ import { classify } from "./classifier";
 import { isOcrCorrection } from "./assessment";
 import { lookupEvent } from "./event-store";
 import "server-only";
-import Groq from "groq-sdk";
 import { z } from "zod";
 import { createHash, randomUUID } from "node:crypto";
 import { session, Problem, failure, loadState } from "./server";
@@ -14,6 +13,11 @@ import { byCode, version } from "./catalog";
 import { suggestActivities, calculateLedger } from "./engine";
 import { codeSchema, today } from "./model";
 import { generate, model, certificatePrompt } from "./groq";
+import {
+  BUSY_MESSAGE,
+  GroqServiceError,
+  hasGroqKey,
+} from "./groq-manager";
 const correctionSchema = z.strictObject({
   title: z.string().trim().max(200).optional(),
   parentEvent: z.string().trim().max(200).optional(),
@@ -68,7 +72,7 @@ function applyCorrections(
 export async function aiRoute(req: Request, mode: Mode) {
   try {
     const {db,uid}=await session(req);
-    if (!process.env.GROQ_API_KEY)
+    if (!hasGroqKey())
       throw new Problem(
         "Groq is not configured. Use local tools instead.",
         503,
@@ -236,20 +240,38 @@ export async function aiRoute(req: Request, mode: Mode) {
     }
     await db.start(cid,h);
     try{
-      const result=await validate(await generate(prompt,images));
+      const result = await validate(
+        await generate(prompt, images, {
+          task: images.length > 0 ? "vision" : mode === "plan" || mode === "recommend" ? "text" : "vision",
+          cacheKey: `${mode}:${h}`,
+        }),
+      );
       await db.finish(cid,h,result);
       return Response.json(result);
     } catch (e) {
       await db.finish(cid,h);
 
+      if (e instanceof GroqServiceError) {
+        if (
+          e.kind === "rate_limit" ||
+          e.kind === "timeout" ||
+          e.kind === "network" ||
+          e.kind === "server" ||
+          e.kind === "empty_response"
+        ) {
+          throw new Problem(
+            mode === "scan" || mode === "classify"
+              ? BUSY_MESSAGE
+              : "AI service is temporarily busy. Please try again shortly.",
+            503,
+          );
+        }
+        throw new Problem(e.message, 503);
+      }
       throw new Problem(
-        e instanceof Groq.APIError && e.status === 429
-          ? "Groq quota reached. Try later."
-          : e instanceof Groq.APIError && e.status === 401
-            ? "Groq API key was rejected. Check GROQ_API_KEY."
-            : e instanceof Groq.APIError && e.status === 404
-              ? "Configured GROQ_MODEL was not found or is not enabled."
-              : "Groq returned no usable result. Check model access or use local tools.",
+        mode === "scan" || mode === "classify"
+          ? BUSY_MESSAGE
+          : "AI service is temporarily busy. Check model access or try again shortly.",
         503,
       );
     }

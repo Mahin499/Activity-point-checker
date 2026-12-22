@@ -20,6 +20,7 @@ if(process.env.NEXT_PUBLIC_APPWRITE_GOOGLE==="true"){
  assert.ok(new URL(oauth.headers.get("location")).origin!==origin);
 }
 assert.equal((await get("/api/state")).status, 401);
+assert.equal((await get("/api/admin/groq")).status, 401);
 assert.equal((await get("/api/nptel")).status, 401);
 assert.equal((await get("/api/nptel/sync")).status, 401);
 assert.equal((await get("/api/nptel/course?id=noc27_cs50")).status, 401);
