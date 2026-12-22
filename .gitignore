@@ -53,3 +53,8 @@ appwrite.config.json
 !public/hero.webp
 !public/icon-192.png
 !public/icon-512.png
+!public/media/pointup-poster.webp
+remotion-studio/node_modules/
+remotion-studio/.remotion/
+remotion-studio/out/
+remotion-studio/public/

@@ -4,6 +4,7 @@ import { AnimatePresence, motion, MotionConfig } from "framer-motion";
 import { CheckCircle2, Loader2, Mail, ArrowLeft } from "lucide-react";
 import { configured } from "@/lib/config";
 import { Field, Logo, Setup } from "@/components/UI";
+import { ExplainerVideo } from "@/components/ExplainerVideo";
 
 type Mode =
   | "otp-login"
@@ -427,8 +428,10 @@ export default function Login({ faculty = false }: { faculty?: boolean }) {
 
   return (
     <MotionConfig reducedMotion="user">
-      <main className="center" data-dark={dark}>
-        <form className="glass pane stack login" onSubmit={handleSubmit}>
+      <main className="center login-layout" data-dark={dark}>
+        <div className="login-shell">
+          <ExplainerVideo />
+          <form className="glass pane stack login" onSubmit={handleSubmit}>
           <Logo />
           <AnimatePresence mode="wait" initial={false}>
             {mode === "success" ? (
@@ -773,6 +776,7 @@ export default function Login({ faculty = false }: { faculty?: boolean }) {
             )}
           </AnimatePresence>
         </form>
+        </div>
       </main>
     </MotionConfig>
   );

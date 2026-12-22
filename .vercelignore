@@ -27,3 +27,4 @@ appwrite.config.json
 *.toml
 data
 *.local
+remotion-studio

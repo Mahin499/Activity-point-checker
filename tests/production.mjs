@@ -50,6 +50,10 @@ for (const path of [
   "/ocr/pdf.worker.min.mjs",
   "/ocr/worker.min.js",
   "/ocr/eng.traineddata.gz",
+  "/media/pointup-explainer.mp4",
+  "/media/pointup-explainer.webm",
+  "/media/pointup-poster.webp",
+  "/media/pointup-subtitles.vtt",
   "/sw.js",
   "/manifest.webmanifest",
 ]) {
