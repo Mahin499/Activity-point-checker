@@ -21,7 +21,20 @@ export default async function Page() {
 
   const user=await currentUser();
   if(!user?.emailVerification)redirect("/login");
-  const role=await new PointUpDB(admin().tables,user.$id).role();
+  const db=new PointUpDB(admin().tables,user.$id);
+  const [role,state]=await Promise.all([db.role(),db.load()]);
   if(role==="faculty"||role==="applicant"||role==="faculty_admin")redirect("/faculty");
-  return <Tracker name={user.name || ""} email={user.email ?? ""} />;
+  return (
+    <Tracker
+      name={user.name || ""}
+      email={user.email ?? ""}
+      initialData={{
+        state,
+        uid: user.$id,
+        role,
+        ai: hasGroqKey(),
+        ready: !!process.env.APPWRITE_API_KEY,
+      }}
+    />
+  );
 }

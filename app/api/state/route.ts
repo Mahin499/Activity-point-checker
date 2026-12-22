@@ -16,11 +16,10 @@ export const maxDuration = 60;
 
 export async function GET(req: Request) {
   try {
-    const { db, uid } = await session(req);
+    const { db, uid, role } = await session(req);
     if (new URL(req.url).searchParams.has("student"))
       throw new Problem("Private student records.", 403);
     const state = await loadState(db, uid);
-    const role=await db.role();
     return Response.json(
       {
         state,

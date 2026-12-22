@@ -20,7 +20,7 @@ export async function session(req:Request,access:"student"|"faculty"|"applicant"
  const role=await db.role();
  if((role==="admin"?"student":role)!==access)throw new Problem("This account cannot access this workspace.",403);
  if(access!=="student" && (await db.read<{email:string}>(access==="faculty"?"faculty":"roles",db.uid))?.email!==user.email)throw new Problem("Faculty identity needs administrator review.",403);
- return {db,uid:user.$id,email:user.email};
+ return {db,uid:user.$id,email:user.email,role};
 }
 export async function loadState(db:DB,uid:string){
  if(uid!==db.uid)throw new Problem("Private student records.",403);

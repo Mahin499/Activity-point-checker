@@ -69,12 +69,15 @@ type Data = {
 export default function Tracker({
   name,
   email,
+  initialData,
 }: {
   name: string;
   email: string;
+  initialData?: Data;
 }) {
   const content = useRef<HTMLElement>(null);
-  const [data, D] = useState<Data>(),
+  const initialSnapshot = useRef(initialData);
+  const [data, D] = useState<Data | undefined>(initialData),
     [page, P] = useState<Page>("Home"),
     [filter, F] = useState(""),
     [dark, T] = useState(false),
@@ -97,10 +100,10 @@ export default function Tracker({
           matchMedia("(prefers-color-scheme:dark)").matches),
     );
     async function load() {
-      const loaded = await request<Data>("state");
+      let loaded = initialSnapshot.current ?? (await request<Data>("state"));
       if (loaded.ready && loaded.state.entries.some(needsReassessment)) {
         try {
-          loaded.state = await request<State>("reassess", {});
+          loaded = { ...loaded, state: await request<State>("reassess", {}) };
         } catch {
           W(
             "Saved assessments could not be refreshed. Your existing records are still available.",
@@ -109,7 +112,12 @@ export default function Tracker({
       }
       D(loaded);
     }
-    load().catch((e) => err(e.message));
+    if (
+      !initialSnapshot.current ||
+      initialSnapshot.current.state.entries.some(needsReassessment)
+    ) {
+      load().catch((e) => err(e.message));
+    }
     const sync = () => O(!navigator.onLine);
     sync();
     window.addEventListener("online", sync);
