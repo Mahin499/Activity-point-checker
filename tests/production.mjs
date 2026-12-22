@@ -14,6 +14,11 @@ assert.ok(
   "Expected authenticated route guard",
 );
 assert.match(await (await get("/login")).text(), /Welcome back/);
+const checkerRes = await get("/event-checker");
+assert.equal(checkerRes.status, 200);
+assert.match(await checkerRes.text(), /Event Point Checker/);
+const checkerEmpty = await post("event-checker", { whatsappText: "" });
+assert.equal(checkerEmpty.status, 400);
 if(process.env.NEXT_PUBLIC_APPWRITE_GOOGLE==="true"){
  const oauth=await get("/api/auth/oauth/google");
  assert.ok(oauth.headers.getSetCookie().some(s=>s.startsWith("pointup_flow=")&&/HttpOnly/i.test(s)));

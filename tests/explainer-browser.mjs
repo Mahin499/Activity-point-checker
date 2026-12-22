@@ -160,6 +160,14 @@ for (const channel of channels) {
     await desktopPage.getByRole("button", { name: "Sign In", exact: true }).waitFor();
     await desktopPage.getByRole("button", { name: "Sign in with OTP", exact: true }).waitFor();
 
+    // Verify Check Event Points CTA links cleanly to public /event-checker and back
+    await desktopPage.getByRole("link", { name: /Check Event Points/i }).click();
+    await desktopPage.waitForURL(/\/event-checker/);
+    await desktopPage.getByRole("heading", { name: "Event Point Checker" }).waitFor();
+    await desktopPage.getByRole("button", { name: "Analyze with AI" }).waitFor();
+    await desktopPage.getByRole("link", { name: /Back to Sign In/i }).click();
+    await desktopPage.waitForURL(/\/login/);
+
     // Mobile login-first stacked layout & reduced-motion test
     const mobileCtx = await browser.newContext({
       viewport: { width: 390, height: 844 },

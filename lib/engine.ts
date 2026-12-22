@@ -897,6 +897,23 @@ export function suggestActivities(
         : 0);
     return { r, score, gap, title, hours, potential, event };
   }
+  function branchMatchesEvent(eventBranches: string[] | undefined, branch: string) {
+    if (!eventBranches?.length || eventBranches.includes("ALL")) return true;
+    const b = branch.toLowerCase();
+    return eventBranches.some((eb) => {
+      const target = eb.toLowerCase();
+      return (
+        target === "all" ||
+        b.includes(target) ||
+        target.includes(b) ||
+        (target === "cse" && /computer/.test(b)) ||
+        (target === "ece" && /electronics/.test(b)) ||
+        (target === "eee" && /electrical/.test(b)) ||
+        (target === "me" && /mechanical/.test(b)) ||
+        (target === "ce" && /\bcivil\b/.test(b))
+      );
+    });
+  }
   return [
     ...events
       .filter(
@@ -905,7 +922,10 @@ export function suggestActivities(
           e.start <= p.graduation &&
           e.checked <= now &&
           Date.parse(now) - Date.parse(e.checked) <= 30 * 86400000 &&
-          byCode[e.code],
+          byCode[e.code] &&
+          branchMatchesEvent(e.branches, p.branch) &&
+          (!e.minSemester || p.semester >= e.minSemester) &&
+          (!e.maxSemester || p.semester <= e.maxSemester),
       )
       .map((e) => candidate(e.code, e.points, e.hours, e)),
     ...ideas.map(([c, n, h]) => candidate(c, n, h)),

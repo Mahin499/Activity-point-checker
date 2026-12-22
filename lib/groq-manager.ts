@@ -128,6 +128,8 @@ export type TransportInvoker = (args: {
 
 export type GroqManagerOptions = {
   keys?: Partial<Record<KeySlotId, string>>;
+  slots?: Array<{ slot: KeySlotId; envName: string; label: string }>;
+  unavailableMessage?: string;
   maxConcurrent?: number;
   baseDelayMs?: number;
   maxBackoffMs?: number;
@@ -268,6 +270,8 @@ export function createGroqManager(opts: GroqManagerOptions = {}) {
   const maxQueueWaitMs = opts.maxQueueWaitMs ?? 8000;
   const maxRateLimitRetries = opts.maxRateLimitRetries ?? 2;
 
+  const slotDefs = opts.slots ?? SLOT_DEFS;
+  const unavailableMsg = opts.unavailableMessage ?? BUSY_MESSAGE;
   const visionModel =
     opts.visionModel || process.env.GROQ_MODEL?.trim() || "qwen/qwen3.8-27b";
   const textModel =
@@ -300,7 +304,7 @@ export function createGroqManager(opts: GroqManagerOptions = {}) {
   let initializedActive = false;
 
   function syncEnvKeys() {
-    const resolved = SLOT_DEFS.map((def) => {
+    const resolved = slotDefs.map((def) => {
       const rawKey = (
         opts.keys
           ? opts.keys[def.slot] || ""
@@ -446,7 +450,7 @@ export function createGroqManager(opts: GroqManagerOptions = {}) {
         throw new GroqServiceError(
           "missing_key",
           503,
-          "AI service is not configured.",
+          opts.unavailableMessage || "AI service is not configured.",
         );
       }
 
@@ -466,7 +470,7 @@ export function createGroqManager(opts: GroqManagerOptions = {}) {
             metrics.failedRequests++;
             metrics.lastErrorKind = "rate_limit";
             metrics.lastErrorAt = new Date().toISOString();
-            throw new GroqServiceError("rate_limit", 503, BUSY_MESSAGE, {
+            throw new GroqServiceError("rate_limit", 503, unavailableMsg, {
               retryAfterSeconds: Math.ceil(waitMs / 1000),
               retryAt: new Date(metrics.cooldownUntil).toISOString(),
               applicableLimit: quota.applicableLimit || "Rate limit",
@@ -510,7 +514,7 @@ export function createGroqManager(opts: GroqManagerOptions = {}) {
             throw new GroqServiceError(
               "auth",
               503,
-              "AI analysis failed. Please try again.",
+              opts.unavailableMessage || "AI analysis failed. Please try again.",
             );
           }
 
@@ -552,7 +556,7 @@ export function createGroqManager(opts: GroqManagerOptions = {}) {
             }
 
             metrics.failedRequests++;
-            throw new GroqServiceError("rate_limit", 503, BUSY_MESSAGE, {
+            throw new GroqServiceError("rate_limit", 503, unavailableMsg, {
               retryAfterSeconds:
                 retryAfter ?? Math.max(1, Math.ceil(delayMs / 1000)),
               retryAt: new Date(metrics.cooldownUntil).toISOString(),
@@ -575,9 +579,11 @@ export function createGroqManager(opts: GroqManagerOptions = {}) {
           throw new GroqServiceError(
             info.kind,
             503,
-            info.kind === "model_unavailable"
-              ? "AI analysis failed. Please try again."
-              : BUSY_MESSAGE,
+            opts.unavailableMessage
+              ? unavailableMsg
+              : info.kind === "model_unavailable"
+                ? "AI analysis failed. Please try again."
+                : BUSY_MESSAGE,
           );
         }
       }

@@ -315,7 +315,6 @@ export function ExplainerVideo() {
           src={activeSource.src}
           poster="/media/pointup-poster.webp"
           preload="metadata"
-          autoPlay={!reducedMotion}
           loop
           playsInline
           muted={muted}

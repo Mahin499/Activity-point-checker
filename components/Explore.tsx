@@ -390,16 +390,36 @@ export default function Explore({
               saved = state.plan[e.id];
             return (
               <article key={e.id} className="glass pane stack">
-                <div className="between">
+                {e.banner && (
+                  <img
+                    src={e.banner}
+                    alt={`${e.title} banner`}
+                    className="explore-banner"
+                    loading="lazy"
+                    referrerPolicy="no-referrer"
+                    onError={(ev) => {
+                      ev.currentTarget.style.display = "none";
+                    }}
+                  />
+                )}
+                <div className="between flex-wrap" style={{ gap: 8 }}>
                   <b>
-                    Group {groups[r.group - 1]} · Up to {e.points} pts
+                    Group {groups[r.group - 1]} · Potential {e.points} pts
                   </b>
-                  <button
-                    aria-label={saved ? "Unsave" : "Bookmark"}
-                    onClick={() => plan(e.id, saved ? "" : "Planned")}
-                  >
-                    <Bookmark fill={saved ? "currentColor" : "none"} />
-                  </button>
+                  <div className="actions" style={{ gap: 6 }}>
+                    {e.aiAssessed && (
+                      <span className="badge open">AI-assessed event</span>
+                    )}
+                    {e.categoryTag && (
+                      <span className="badge">{e.categoryTag}</span>
+                    )}
+                    <button
+                      aria-label={saved ? "Unsave" : "Bookmark"}
+                      onClick={() => plan(e.id, saved ? "" : "Planned")}
+                    >
+                      <Bookmark fill={saved ? "currentColor" : "none"} />
+                    </button>
+                  </div>
                 </div>
                 <h3>{e.title}</h3>
                 <p>
@@ -415,20 +435,41 @@ export default function Explore({
                 <p>
                   {e.list
                     ? "Approval reference " + e.list
-                    : "KTU approval pending"}
+                    : "KTU approval not confirmed (pending SFA verification)"}
                 </p>
                 <p>
                   Starts {dateText(e.start)} · Deadline {dateText(e.deadline)}
                 </p>
                 <RuleInfo r={r} />
-                <a
-                  href={e.source}
-                  rel="noreferrer"
-                  target="_blank"
-                  className="link"
-                >
-                  Source checked {dateText(e.checked)}
-                </a>
+                {e.sources?.length ? (
+                  <details>
+                    <summary>Source verification details ({e.sources.length})</summary>
+                    <div className="stack" style={{ gap: 4, marginTop: 6 }}>
+                      {e.sources.map((src) => (
+                        <a
+                          key={src.url}
+                          href={src.url}
+                          rel="noopener noreferrer"
+                          referrerPolicy="no-referrer"
+                          target="_blank"
+                          className="link"
+                        >
+                          {src.title} ↗
+                        </a>
+                      ))}
+                    </div>
+                  </details>
+                ) : (
+                  <a
+                    href={e.source}
+                    rel="noopener noreferrer"
+                    referrerPolicy="no-referrer"
+                    target="_blank"
+                    className="link"
+                  >
+                    Source checked {dateText(e.checked)}
+                  </a>
+                )}
                 {e.mode !== "Online" && (
                   <a
                     className="link"
@@ -447,7 +488,8 @@ export default function Explore({
                   <a
                     className="primary"
                     href={e.link}
-                    rel="noreferrer"
+                    rel="noopener noreferrer"
+                    referrerPolicy="no-referrer"
                     target="_blank"
                   >
                     Register

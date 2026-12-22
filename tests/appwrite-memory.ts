@@ -30,6 +30,7 @@ const tableNames = [
   "roles",
   "ledger","faculty","sfa_codes","assignments","rosters","verifications","verification_history","sfa_inbox","sfa_audit","faculty_applications","faculty_ids",
   "nptel_courses","nptel_recommendations","nptel_bookmarks","nptel_tracking","nptel_sync_logs","nptel_reminders",
+  "event_submissions","event_assessments","event_sources","event_uncertain",
 ] as const;
 
 type TableName = (typeof tableNames)[number];

@@ -7,7 +7,7 @@ import type { Save } from "./Tracker";
 
 export default function Publish({ state, save }: { state: State; save: Save }) {
   const [msg, M] = useState(""),
-    [groqStatus, setGroqStatus] = useState<GroqStatusSnapshot | null>(null),
+    [groqStatus, setGroqStatus] = useState<(GroqStatusSnapshot & { eventChecker?: GroqStatusSnapshot }) | null>(null),
     [statusErr, setStatusErr] = useState(""),
     [loadingStatus, setLoadingStatus] = useState(false),
     [text, T] = useState(
@@ -39,7 +39,7 @@ export default function Publish({ state, save }: { state: State; save: Save }) {
     setLoadingStatus(true);
     setStatusErr("");
     try {
-      setGroqStatus(await request<GroqStatusSnapshot>("admin/groq"));
+      setGroqStatus(await request<GroqStatusSnapshot & { eventChecker?: GroqStatusSnapshot }>("admin/groq"));
     } catch (e) {
       setStatusErr((e as Error).message);
     } finally {
@@ -150,6 +150,16 @@ export default function Publish({ state, save }: { state: State; save: Save }) {
               {groqStatus.models.textModel} · Search:{" "}
               {groqStatus.models.searchModel}
             </p>
+            {groqStatus.eventChecker && (
+              <p className="hint">
+                Event Point Checker AI · Key:{" "}
+                {groqStatus.eventChecker.primary.configured
+                  ? `${groqStatus.eventChecker.primary.status} (${groqStatus.eventChecker.primary.lastFour})`
+                  : "missing"}{" "}
+                · Success: <b>{groqStatus.eventChecker.metrics.successfulRequests}</b>{" "}
+                · Failed: <b>{groqStatus.eventChecker.metrics.failedRequests}</b>
+              </p>
+            )}
           </div>
         )}
       </section>

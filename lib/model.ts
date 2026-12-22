@@ -198,6 +198,16 @@ export type Review = {
 };
 export type Entry = Claim & { assessment?: Assessment; sfa?: Review };
 const https = z.url({ protocol: /^https$/ }).max(800);
+export const eventCategoryTags = [
+  "Workshop",
+  "Hackathon",
+  "Webinar",
+  "Internship",
+  "Technical competition",
+  "Professional society activity",
+  "Other eligible categories",
+] as const;
+export type EventCategoryTag = (typeof eventCategoryTags)[number];
 export const eventSchema = z.object({
   id: z.uuid(),
   title: required,
@@ -216,6 +226,15 @@ export const eventSchema = z.object({
   list: short,
   hours: z.number().positive().max(10000),
   district: short,
+  aiAssessed: z.boolean().optional(),
+  categoryTag: z.enum(eventCategoryTags).optional(),
+  branches: z.array(short).max(25).optional(),
+  minSemester: sem.optional(),
+  maxSemester: sem.optional(),
+  banner: https.optional(),
+  sources: z.array(z.object({ title: short, url: https })).max(6).optional(),
+  assessmentStatus: z.enum(["GREEN", "AMBER", "RED"]).optional(),
+  verificationNote: short.optional(),
 });
 export type Opportunity = z.infer<typeof eventSchema>;
 export type Plan = Record<string, "Planned" | "Applied" | "Completed">;

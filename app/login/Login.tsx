@@ -1,7 +1,8 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion, MotionConfig } from "framer-motion";
-import { CheckCircle2, Eye, EyeOff, Loader2, Mail, ArrowLeft } from "lucide-react";
+import Link from "next/link";
+import { CheckCircle2, Eye, EyeOff, Loader2, Mail, ArrowLeft, Sparkles } from "lucide-react";
 import { configured } from "@/lib/config";
 import { Field, Logo, Setup } from "@/components/UI";
 import { ExplainerVideo } from "@/components/ExplainerVideo";
@@ -486,6 +487,12 @@ export default function Login({
   return (
     <MotionConfig reducedMotion="user">
       <main className="center login-layout" data-dark={dark}>
+        <div className="login-topbar">
+          <Link href="/event-checker" className="event-checker-cta">
+            <Sparkles size={16} />
+            Check Event Points
+          </Link>
+        </div>
         <div className="login-shell">
           <form
             ref={formRef}

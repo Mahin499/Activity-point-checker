@@ -50,7 +50,7 @@ test("ExplainerVideo component uses H.264 MP4 primary, WebM fallback, looping, i
   assert.match(src, /useState\(true\)/);
   assert.match(src, /defaultMuted = true/);
   assert.match(src, /preload="metadata"/);
-  assert.match(src, /autoPlay=\{!reducedMotion\}/);
+  assert.match(src, /attemptMutedPlay/);
   assert.match(src, /loop/);
   assert.match(src, /playsInline/);
   assert.match(src, /poster="\/media\/pointup-poster\.webp"/);

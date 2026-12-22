@@ -11,7 +11,7 @@ import {stageSubmission} from "./sfa-store";
 export class Problem extends Error{
  constructor(message:string,public status=400){super(message)}
 }
-type Table="faculty_applications"|"faculty_ids"|"faculty"|"sfa_codes"|"assignments"|"rosters"|"verifications"|"verification_history"|"sfa_inbox"|"sfa_audit"|"students"|"roles"|"events"|"ledger"|"scans"|"issuers"|"limits"|"research"|"nptel_courses"|"nptel_recommendations"|"nptel_bookmarks"|"nptel_tracking"|"nptel_sync_logs"|"nptel_reminders";
+type Table="faculty_applications"|"faculty_ids"|"faculty"|"sfa_codes"|"assignments"|"rosters"|"verifications"|"verification_history"|"sfa_inbox"|"sfa_audit"|"students"|"roles"|"events"|"ledger"|"scans"|"issuers"|"limits"|"research"|"nptel_courses"|"nptel_recommendations"|"nptel_bookmarks"|"nptel_tracking"|"nptel_sync_logs"|"nptel_reminders"|"event_submissions"|"event_assessments"|"event_sources"|"event_uncertain";
 export const rowKey=(...parts:string[])=>createHash("sha256").update(JSON.stringify(parts)).digest("hex").slice(0,36);
 export type Job={cid:string;digest:string;time:number;status:"running"|"complete"|"failed";output?:unknown};
 export class PointUpDB{

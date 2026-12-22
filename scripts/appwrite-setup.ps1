@@ -7,7 +7,7 @@ if ('pointup' -notin $databases.databases.'$id') {
  appwrite tablesdb create --database-id pointup --name "PointUp KTU" --raw | Out-Null
 }
 $existing=appwrite tablesdb list-tables --database-id pointup --raw | ConvertFrom-Json
-foreach ($name in 'students','scans','events','research','issuers','limits','rules','roles','ledger','nptel_courses','nptel_recommendations','nptel_bookmarks','nptel_tracking','nptel_sync_logs','nptel_reminders') {
+foreach ($name in 'students','scans','events','research','issuers','limits','rules','roles','ledger','nptel_courses','nptel_recommendations','nptel_bookmarks','nptel_tracking','nptel_sync_logs','nptel_reminders','event_submissions','event_assessments','event_sources','event_uncertain') {
  $found=$existing.tables | Where-Object {$_.'$id' -eq $name}
  if (!$found) {
   appwrite tablesdb create-table --database-id pointup --table-id $name --name $name --columns '{"key":"payload","type":"longtext","required":true}' --raw | Out-Null
