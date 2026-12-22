@@ -4,6 +4,10 @@
   "regions": ["sin1"],
   "crons": [
     {
+      "path": "/api/events/expire",
+      "schedule": "30 18 * * *"
+    },
+    {
       "path": "/api/nptel/sync",
       "schedule": "0 2 * * *"
     }

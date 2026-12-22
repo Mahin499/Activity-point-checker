@@ -14,7 +14,7 @@ import {
 import { GroqServiceError } from "@/lib/groq-manager";
 import { PointUpDB, Problem } from "@/lib/pointup-db";
 
-export const maxDuration = 60;
+export const maxDuration = 120;
 
 function clientIp(req: NextRequest): string {
   const forwarded = req.headers.get("x-forwarded-for");
@@ -55,6 +55,7 @@ export async function POST(req: NextRequest) {
   try {
     let whatsappText = "";
     let posterBytes: Buffer | undefined;
+    let allowPoster = false;
     let honeypot = "";
 
     const contentType = req.headers.get("content-type") || "";
@@ -65,6 +66,7 @@ export async function POST(req: NextRequest) {
         0,
         MAX_EVENT_TEXT_LENGTH,
       );
+      allowPoster = form.get("allowPoster")==="yes";
       const file = form.get("poster");
       if (file instanceof File && file.size > 0) {
         if (file.size > MAX_EVENT_FILE_BYTES) {
@@ -116,6 +118,7 @@ export async function POST(req: NextRequest) {
     const result = await analyzeAndPersistEvent(db, {
       whatsappText,
       posterBytes,
+      allowPoster,
     });
 
     return NextResponse.json(result, {

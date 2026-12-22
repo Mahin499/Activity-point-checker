@@ -1,3 +1,4 @@
+import {activeEvent, listingExpiry} from "./event-dates";
 import { needsLevel } from "./research";
 import {
   externalOnlineStatus,
@@ -893,7 +894,7 @@ export function suggestActivities(
             !!place && event.place.toLowerCase().includes(place.toLowerCase()),
           ) *
             8 +
-          6 / (1 + (Date.parse(event.deadline) - Date.parse(now)) / 86400000)
+          6 / (1 + (listingExpiry(event.start,event.deadline) - Date.now()) / 86400000)
         : 0);
     return { r, score, gap, title, hours, potential, event };
   }
@@ -918,10 +919,11 @@ export function suggestActivities(
     ...events
       .filter(
         (e) =>
-          e.deadline >= now &&
+          activeEvent(e) &&
           e.start <= p.graduation &&
           e.checked <= now &&
-          Date.parse(now) - Date.parse(e.checked) <= 30 * 86400000 &&
+          (e.aiAssessed || Date.parse(now) - Date.parse(e.checked) <= 30 * 86400000) &&
+          (!e.semesters?.length || e.semesters.includes(p.semester)) &&
           byCode[e.code] &&
           branchMatchesEvent(e.branches, p.branch) &&
           (!e.minSemester || p.semester >= e.minSemester) &&

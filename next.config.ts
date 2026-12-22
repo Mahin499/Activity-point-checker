@@ -3,12 +3,22 @@ const config: NextConfig = {
   devIndicators: false,
   experimental: { cpus: 1 },
   outputFileTracingIncludes: {
+    "/api/event-checker": [
+      "./public/ocr/eng.traineddata.gz",
+      "./node_modules/tesseract.js/src/**",
+      "./node_modules/tesseract.js-core/**",
+    ],
     "/api/*": [
       "./node_modules/pdfjs-dist/legacy/build/pdf.worker.mjs",
       "./node_modules/pdfjs-dist/legacy/build/pdf.renderer.mjs",
     ],
   },
-  serverExternalPackages: ["pdfjs-dist", "@napi-rs/canvas", "sharp"],
+  serverExternalPackages: [
+    "tesseract.js",
+    "pdfjs-dist",
+    "@napi-rs/canvas",
+    "sharp",
+  ],
   poweredByHeader: false,
   async headers() {
     return [

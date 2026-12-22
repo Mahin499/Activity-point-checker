@@ -1,7 +1,8 @@
+import {activeEvent,listingExpiry,istTime} from "./event-dates";
 import {createHash,randomUUID} from "node:crypto";
 import {Query, type TablesDB} from "node-appwrite";
 import {databaseId} from "./config";
-import {empty, eventSchema,profileSchema,today,type State,type Command,type Opportunity} from "./model";
+import {empty, eventSchema,profileSchema,type State,type Command,type Opportunity} from "./model";
 import {type Ledger} from "./engine";
 import {version} from "./catalog";
 import {eventResearch,type Research} from "./research";
@@ -53,27 +54,52 @@ export class PointUpDB{
   })
  }
  async role(){const role=(await this.read<{role:string}>("roles",this.uid))?.role;return role==="faculty"||role==="admin"||role==="applicant"||role==="faculty_admin"?role:"student"}
- async events(){
-   const result:Opportunity[]=[];
+ async eventRows<T>(tableId:"events"|"event_assessments"){
+   const result:{id:string,value:T}[]=[];
    let cursor="";
    for(;;){
-     const page=await this.tables.listRows({databaseId,tableId:"events",queries:[Query.limit(100),...(cursor?[Query.cursorAfter(cursor)]:[])],total:false});
-     for(const row of page.rows)result.push(eventSchema.parse(JSON.parse(row.payload)));
+     const page=await this.tables.listRows({databaseId,tableId,queries:[Query.limit(100),...(cursor?[Query.cursorAfter(cursor)]:[])],total:false});
+     for(const row of page.rows)result.push({id:row.$id,value:JSON.parse(row.payload)});
      if(page.rows.length<100)break;
      cursor=page.rows[page.rows.length-1].$id;
    }
    return result;
  }
+ async allEvents(){
+   return (await this.eventRows<Opportunity>("events")).map(r=>eventSchema.parse(r.value));
+ }
+ async events(now=Date.now()){
+   return (await this.allEvents()).filter(e=>activeEvent(e,now));
+ }
+ async expireEvents(now=Date.now()){
+   let expired=0;
+   for(const e of await this.allEvents()){
+     if(e.expired || listingExpiry(e.start,e.deadline)>now)continue;
+     await this.atomic(async tx=>{
+       const current=await tx.read<Opportunity>("events",e.id);
+       if(!current || current.expired || listingExpiry(current.start,current.deadline)>now)return;
+       await tx.put("events",e.id,{...current,expired:true});
+       expired++;
+     });
+   }
+   return expired;
+ }
  async load():Promise<State>{
-   const [student,events]=await Promise.all([this.read<Omit<State,"events">>("students",this.uid),this.events()]);
+   const [student,records]=await Promise.all([this.read<Omit<State,"events">>("students",this.uid),this.allEvents()]);
+   // Keep historical references for saved plans and approved course matching only.
+   const events=records.filter(e=>activeEvent(e)||student?.plan?.[e.id]||(e.code==="3.17"&&e.list));
+   if(records.some(e=>!e.expired&&listingExpiry(e.start,e.deadline)<=Date.now())){
+     await this.expireEvents().catch(()=>{}); // Clock filtering still applies if cleanup must retry.
+   }
    const state:State={...structuredClone(empty),...student,events};
    if(state.profile)state.profile=profileSchema.parse(state.profile);
-   const now=today();
+   const now=Date.now();
    state.notices=state.notices.filter(n=>!n.opportunity_id);
    for(const e of events){
-     const diff=Date.parse(e.deadline)-Date.parse(now);
+     if(!activeEvent(e,now))continue;
+     const cutoff=listingExpiry(e.start,e.deadline),diff=cutoff-now,closing=istTime(cutoff);
      if(state.plan[e.id]==="Planned"&&diff>=0&&diff<=7*86400000)
-       state.notices.push({id:e.id,activity_id:null,opportunity_id:e.id,message:e.title+" closes "+e.deadline,seen:!!student?.notices.some(n=>n.opportunity_id===e.id&&n.seen&&n.message.endsWith(e.deadline))});
+       state.notices.push({id:e.id,activity_id:null,opportunity_id:e.id,message:e.title+" listing closes "+closing,seen:!!student?.notices.some(n=>n.opportunity_id===e.id&&n.seen&&n.message.endsWith(closing))});
    }
    return state;
  }

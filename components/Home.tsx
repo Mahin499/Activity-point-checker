@@ -1,3 +1,4 @@
+import {useEventClock} from "./EventTiming";
 import { motion } from "framer-motion";
 import {
   ArrowUpRight,
@@ -153,6 +154,7 @@ export default function Home({
   nptelData?: NptelViewData | null;
   nptelLoading?: boolean;
 }) {
+  useEventClock();
   const ideas = suggestActivities(state.profile!, l, state.events);
   const featured = ideas
     .filter((x, i) => ideas.findIndex((y) => x.r.group === y.r.group) === i)

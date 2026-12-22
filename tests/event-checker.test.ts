@@ -6,20 +6,26 @@ import { createGroqManager, GroqServiceError } from "../lib/groq-manager";
 import { EVENT_CHECKER_UNAVAILABLE_MESSAGE } from "../lib/event-checker-groq";
 import {
   analyzeAndPersistEvent,
+  syncAssessment,
+  processUploadedPoster,
   detectPosterFormat,
   evaluateEventAgainstKtu,
   sanitizeAnnouncementText,
   shouldAutoPublishToExplore,
   toPublishedOpportunity,
   validateSafeHttpsUrl,
-  type EventAssessmentResult,
   type EventExtraction,
   type EventWebVerification,
 } from "../lib/event-checker";
 import { calculateLedger, suggestActivities } from "../lib/engine";
 import { initial } from "../lib/model";
 import { MemoryAppwrite } from "./appwrite-memory";
-import { PointUpDB } from "../lib/pointup-db";
+import { activeEvent, listingExpiry } from "../lib/event-dates";
+import { matchesEvent, findRegistration } from "../lib/event-links";
+import QRCode from "qrcode";
+import sharp from "sharp";
+import { jsPDF } from "jspdf";
+import { PointUpDB, rowKey } from "../lib/pointup-db";
 
 const root = process.cwd();
 const futureDate = "2027-02-20";
@@ -95,10 +101,15 @@ test("dedicated Event Checker Groq manager uses GROQ_EVENT_CHECKER_API_KEY exclu
     });
     assert.equal(isolatedMgr.hasUsableKey(), false);
     await assert.rejects(
-      () => isolatedMgr.chat({ messages: [{ role: "user", content: "hi" }] }, { task: "text" }),
+      () =>
+        isolatedMgr.chat(
+          { messages: [{ role: "user", content: "hi" }] },
+          { task: "text" },
+        ),
       (err) =>
         err instanceof GroqServiceError &&
-        err.message === "Event analysis is temporarily unavailable. Please try again later.",
+        err.message ===
+          "Event analysis is temporarily unavailable. Please try again later.",
     );
   } finally {
     process.env.GROQ_API_KEY = savedPrimary;
@@ -115,15 +126,24 @@ test("sanitization strips WhatsApp private metadata and URL validation rejects u
   assert.doesNotMatch(clean, /john@example\.com/);
   assert.doesNotMatch(clean, /Forwarded/);
 
-  assert.equal(validateSafeHttpsUrl("https://ieee.org/event"), "https://ieee.org/event");
+  assert.equal(
+    validateSafeHttpsUrl("https://ieee.org/event"),
+    "https://ieee.org/event",
+  );
   assert.equal(validateSafeHttpsUrl("http://insecure.example.com"), "");
   assert.equal(validateSafeHttpsUrl("https://localhost:3000/test"), "");
   assert.equal(validateSafeHttpsUrl("https://192.168.1.5/admin"), "");
   assert.equal(validateSafeHttpsUrl("https://bit.ly/short"), "");
   assert.equal(validateSafeHttpsUrl("javascript:alert(1)"), "");
 
-  assert.equal(detectPosterFormat(Buffer.from([0xff, 0xd8, 0xff, 0xe0, 0, 0, 0, 0])), "image/jpeg");
-  assert.equal(detectPosterFormat(Buffer.from([0x89, 0x50, 0x4e, 0x47, 0, 0, 0, 0])), "image/png");
+  assert.equal(
+    detectPosterFormat(Buffer.from([0xff, 0xd8, 0xff, 0xe0, 0, 0, 0, 0])),
+    "image/jpeg",
+  );
+  assert.equal(
+    detectPosterFormat(Buffer.from([0x89, 0x50, 0x4e, 0x47, 0, 0, 0, 0])),
+    "image/png",
+  );
   assert.equal(detectPosterFormat(Buffer.from("RIFF1234WEBP")), "image/webp");
   assert.equal(detectPosterFormat(Buffer.from("%PDF-1.7")), "application/pdf");
   assert.equal(detectPosterFormat(Buffer.from("<html><script>")), null);
@@ -144,9 +164,14 @@ test("evaluates IEEE webinar, hackathons, workshops, internships, expired, non-e
   );
   assert.equal(webinar.ruleCode, "2.3");
   assert.equal(webinar.activityGroup, "Group II");
-  assert.ok(webinar.potentialParticipationPoints >= 2 && webinar.potentialParticipationPoints <= 5);
+  assert.ok(
+    webinar.potentialParticipationPoints >= 2 &&
+      webinar.potentialParticipationPoints <= 5,
+  );
   assert.equal(webinar.status, "GREEN"); // Deterministic KTU rules override false 10-pt claim -> 5 pts
-  assert.ok(webinar.contradictions.some((c) => c.includes("advertises 10 pts")));
+  assert.ok(
+    webinar.contradictions.some((c) => c.includes("advertises 10 pts")),
+  );
 
   const cleanWebinar = evaluateEventAgainstKtu(
     makeExtraction({
@@ -167,7 +192,8 @@ test("evaluates IEEE webinar, hackathons, workshops, internships, expired, non-e
       eventName: "TechSpark Hackathon 2027",
       eventType: "Hackathon",
       organizer: "Adi Shankara Institute of Engineering and Technology",
-      hostingInstitution: "Adi Shankara Institute of Engineering and Technology",
+      hostingInstitution:
+        "Adi Shankara Institute of Engineering and Technology",
       professionalSociety: "",
       eventMode: "offline",
       eventLevel: "State",
@@ -271,7 +297,7 @@ test("evaluates IEEE webinar, hackathons, workshops, internships, expired, non-e
   assert.equal(expired.potentialParticipationPoints, 0);
   assert.equal(shouldAutoPublishToExplore(expired, "2026-12-22"), false);
 
-  // 7. Uncertain certificate availability -> AMBER, excluded from Explore
+  // 7. Uncertain certificate availability -> clearly labelled estimate in Explore
   const uncertain = evaluateEventAgainstKtu(
     makeExtraction({
       eventName: "IEEE Quantum Talk",
@@ -281,7 +307,7 @@ test("evaluates IEEE webinar, hackathons, workshops, internships, expired, non-e
     "2026-12-22",
   );
   assert.equal(uncertain.status, "AMBER");
-  assert.equal(shouldAutoPublishToExplore(uncertain, "2026-12-22"), false);
+  assert.equal(shouldAutoPublishToExplore(uncertain, "2026-12-22"), true);
 });
 
 test("Explore branch/semester suggestion filtering and cached duplicate short-circuiting work", async () => {
@@ -310,25 +336,55 @@ test("Explore branch/semester suggestion filtering and cached duplicate short-ci
   };
   const cseProfile = { ...eceProfile, branch: "CSE" };
 
-  const eceIdeas = suggestActivities(eceProfile, calculateLedger(eceProfile, []), [opp]);
-  const cseIdeas = suggestActivities(cseProfile, calculateLedger(cseProfile, []), [opp]);
+  const eceIdeas = suggestActivities(
+    eceProfile,
+    calculateLedger(eceProfile, []),
+    [opp],
+  );
+  const cseIdeas = suggestActivities(
+    cseProfile,
+    calculateLedger(cseProfile, []),
+    [opp],
+  );
   assert.ok(eceIdeas.some((x) => x.event?.id === opp.id));
-  assert.equal(cseIdeas.some((x) => x.event?.id === opp.id), false);
+  assert.equal(
+    cseIdeas.some((x) => x.event?.id === opp.id),
+    false,
+  );
 
-  // Duplicate submission detection returns cached assessment before hitting Groq even if API key check runs after cache?
-  // Note: analyzeAndPersistEvent checks key presence first, verify DB cache read path cleanly.
+  assert.equal(
+    suggestActivities(
+      { ...eceProfile, semester: 2 },
+      calculateLedger(eceProfile, []),
+      [opp],
+    ).some((x) => x.event),
+    false,
+  );
   const appwrite = new MemoryAppwrite();
   const db = new PointUpDB(appwrite.tables(), "public-event-checker");
-  await db.put("event_assessments", "fake-hash", cleanHackathon);
-  assert.equal(
-    (await db.read<EventAssessmentResult>("event_assessments", "fake-hash"))?.eventName,
-    "ECE VLSI Design Challenge",
-  );
-  assert.equal(typeof analyzeAndPersistEvent, "function");
+  const key = rowKey("evcheck-v1", "ece vlsi design challenge", "");
+  await db.put("event_assessments", key, {
+    ...cleanHackathon,
+    linkChecked: true,
+    publishedToExplore: true,
+  });
+  const check = () =>
+    analyzeAndPersistEvent(db, { whatsappText: "ECE VLSI Design Challenge" });
+  const result = await check();
+  assert.equal(result.cached, true);
+  assert.ok(result.publishedToExplore);
+  assert.equal((await check()).publishedEventId, result.publishedEventId);
+  assert.equal((await db.events()).length, 1);
+  await db.remove("events", result.publishedEventId!);
+  assert.equal((await check()).publishedEventId, result.publishedEventId);
+  assert.equal((await db.events()).length, 1);
 });
 
 test("UI exposes public /event-checker, Check Event Points CTA on Login, and no Groq branding", () => {
-  const loginSrc = readFileSync(path.join(root, "app", "login", "Login.tsx"), "utf8");
+  const loginSrc = readFileSync(
+    path.join(root, "app", "login", "Login.tsx"),
+    "utf8",
+  );
   assert.match(loginSrc, /href="\/event-checker"/);
   assert.match(loginSrc, /Check Event Points/);
 
@@ -341,11 +397,187 @@ test("UI exposes public /event-checker, Check Event Points CTA on Login, and no 
   assert.match(checkerSrc, /result\.statusLabel/);
   assert.doesNotMatch(checkerSrc, /\bgroq\b/i);
 
-  const checkerLib = readFileSync(path.join(root, "lib", "event-checker.ts"), "utf8");
+  const checkerLib = readFileSync(
+    path.join(root, "lib", "event-checker.ts"),
+    "utf8",
+  );
   assert.match(checkerLib, /Potentially eligible/);
   assert.match(checkerLib, /Eligibility not confirmed/);
   assert.match(checkerLib, /Not eligible/);
 
-  const exploreSrc = readFileSync(path.join(root, "components", "Explore.tsx"), "utf8");
+  const exploreSrc = readFileSync(
+    path.join(root, "components", "Explore.tsx"),
+    "utf8",
+  );
   assert.match(exploreSrc, /AI-assessed event/);
+});
+
+test("IST cutoff uses the earlier deadline or event midnight, preserves bookmarks and never invents deadlines", async () => {
+  const eventDate = "2026-12-29";
+  const cutoff = Date.parse("2026-12-28T18:30:00Z");
+  assert.equal(listingExpiry(eventDate), cutoff);
+  assert.equal(listingExpiry(eventDate, "2026-12-31"), cutoff);
+  assert.equal(listingExpiry(eventDate, "2026-12-27"), cutoff - 86400000);
+  assert.equal(
+    listingExpiry(eventDate, "2026-12-27T17:00"),
+    Date.parse("2026-12-27T11:30:00Z"),
+  );
+  assert.ok(Number.isNaN(listingExpiry("2027-02-29")));
+  const event = evaluateEventAgainstKtu(
+    makeExtraction({
+      eventName: "Front-End Development in the Age of AI",
+      eventType: "Workshop",
+      eventDate,
+      hostingInstitution: "MITS Kochi",
+      organizer: "IEEE SB MITS",
+      professionalSociety: "IEEE Computer Society",
+      eventMode: "offline",
+      registrationDeadline: "",
+      registrationLink: "",
+      eventLevel: "",
+      participationScope: "institution",
+      location: "Steve Jobs Hall, MITS Kochi",
+      eventTime: "10:00 AM to 12:30 PM",
+      certificateAvailable: null,
+    }),
+    { ...verifiedWeb, sources: [], inferredScope: "institution" },
+    "2026-12-22",
+  );
+  assert.equal(event.status, "AMBER");
+  assert.equal(event.ruleCode, "2.3");
+  assert.equal(event.potentialParticipationPoints, 2);
+  assert.equal(shouldAutoPublishToExplore(event, "2026-12-28"), true);
+  assert.equal(shouldAutoPublishToExplore(event, eventDate), false);
+  assert.equal(
+    shouldAutoPublishToExplore(
+      { ...event, contradictions: ["Conflicting event dates"] },
+      "2026-12-22",
+    ),
+    false,
+  );
+  assert.equal(
+    shouldAutoPublishToExplore(
+      { ...event, registrationLink: "https://bit.ly/fake" },
+      "2026-12-22",
+    ),
+    false,
+  );
+  const listing = toPublishedOpportunity(event, "", "2026-12-22");
+  assert.equal(listing.deadline, "");
+  assert.equal(listing.link, "");
+  assert.ok(activeEvent(listing, cutoff - 1));
+  assert.ok(!activeEvent(listing, cutoff));
+  const db = new PointUpDB(new MemoryAppwrite().tables(), "student");
+  await db.put("events", listing.id, listing);
+  await db.put("students", db.uid, {
+    plan: { [listing.id]: "Planned" },
+    notices: [],
+  });
+  assert.equal((await db.events(cutoff - 1)).length, 1);
+  assert.equal((await db.events(cutoff)).length, 0);
+  assert.equal(await db.expireEvents(cutoff), 1);
+  assert.equal(await db.expireEvents(cutoff), 0);
+  const saved = await db.load();
+  assert.equal(saved.plan[listing.id], "Planned");
+  assert.equal(saved.events[0].expired, true);
+  assert.equal(saved.notices.length, 0);
+  assert.equal(
+    suggestActivities(initial, calculateLedger(initial, []), saved.events).some(
+      (x) => x.event,
+    ),
+    false,
+  );
+});
+
+test("legacy AMBER cache repair removes invented deadline and ungrounded links", async () => {
+  const db = new PointUpDB(new MemoryAppwrite().tables(), "public");
+  const assessment = evaluateEventAgainstKtu(
+    makeExtraction({
+      eventName: "IEEE Quantum Talk",
+      certificateAvailable: null,
+      eventDate: "2099-10-10",
+      registrationDeadline: "2099-10-10",
+    }),
+    verifiedWeb,
+    "2026-12-22",
+  );
+  await syncAssessment(db, "legacy", assessment);
+  await syncAssessment(db, "duplicate", assessment);
+  const listings = await db.events();
+  assert.equal(listings.length, 1);
+  assert.equal(listings[0].deadline, "");
+  assert.equal(listings[0].link, "");
+  assert.equal(listings[0].assessmentStatus, "AMBER");
+  assert.equal(
+    shouldAutoPublishToExplore({
+      ...assessment,
+      missingFields: ["Exact internship duration"],
+    }),
+    false,
+  );
+});
+
+test("reject unrelated event pages, redirects, credentials and model-invented links", async () => {
+  const event = makeExtraction({
+    eventName: "Embedded AI Summit",
+    organizer: "IEEE CET",
+    hostingInstitution: "CET",
+  });
+  assert.ok(matchesEvent(event, "Embedded AI Summit CET 2027"));
+  assert.ok(!matchesEvent(event, "Embedded AI Summit CET 2025"));
+  assert.ok(!matchesEvent(event, "AI coding Summit CET 2027"));
+  assert.ok(!matchesEvent(event, "Embedded AI Summit IEEE ABC 2027"));
+  assert.equal(
+    (await findRegistration(event, [], "https://forms.gle/invented", [], []))
+      .link,
+    "",
+  );
+  for (const raw of [
+    "https://unstop.com.bad.example.org/form",
+    "https://a:b@forms.gle/abc",
+    "https://example.org/?next=https://evil.com",
+    "https://127.0.0.1/",
+    "https://[::1]/",
+  ])
+    assert.equal(validateSafeHttpsUrl(raw), "");
+});
+
+test("multiple QR codes, small rotated QR and rendered PDF pages retain exact URLs", async () => {
+  const urls = [
+    "https://forms.gle/FMjKei4NKxx2JvV29",
+    "https://share.google/pml657hJt476FT6n4",
+  ];
+  const images = await Promise.all(
+    urls.map(async (url, i) =>
+      sharp(await QRCode.toBuffer(url, { width: 160 }))
+        .rotate(i ? 90 : 0)
+        .png()
+        .toBuffer(),
+    ),
+  );
+  const buffer = await sharp({
+    create: { width: 1000, height: 800, channels: 3, background: "white" },
+  })
+    .composite(
+      images.map((input, i) => ({
+        input,
+        left: 40 + i * 730,
+        top: 40 + i * 520,
+      })),
+    )
+    .jpeg()
+    .toBuffer();
+  assert.deepEqual((await processUploadedPoster(buffer)).qrLinks.sort(), urls);
+  const pdf = new jsPDF();
+  for (const [i, input] of images.entries()) {
+    if (i) pdf.addPage();
+    pdf.text("Event brochure ".repeat(12), 10, 10);
+    pdf.addImage(input, "PNG", 35, 120, 45, 45);
+  }
+  assert.deepEqual(
+    (
+      await processUploadedPoster(Buffer.from(pdf.output("arraybuffer")))
+    ).qrLinks.sort(),
+    urls,
+  );
 });

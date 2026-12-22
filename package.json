@@ -27,6 +27,8 @@
     "appwrite": "^30.1.0",
     "framer-motion": "^15.0.3",
     "groq-sdk": "^1.6.0",
+    "htmlparser2": "^12.0.0",
+    "ipaddr.js": "^2.5.0",
     "jspdf": "^4.2.1",
     "jspdf-autotable": "^5.0.9",
     "jsqr": "^1.4.0",

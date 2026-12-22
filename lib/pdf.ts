@@ -1,5 +1,9 @@
 import { readQR } from "./references";
-export async function readPdf(buffer: Buffer, extract: boolean) {
+export async function readPdf(
+  buffer: Buffer,
+  extract: boolean,
+  onPosterPage?: (image: Buffer) => Promise<void>,
+) {
   const { getDocument } = await import("pdfjs-dist/legacy/build/pdf.mjs");
   const task = getDocument({
     data: new Uint8Array(buffer),
@@ -21,12 +25,12 @@ export async function readPdf(buffer: Buffer, extract: boolean) {
           .map((x) => ("str" in x ? x.str : ""))
           .join(" ")
           .trim();
-        if (embedded.length > 100) text += embedded + "\n";
+        if (onPosterPage || embedded.length > 100) text += embedded + "\n";
         const annotations = await page.getAnnotations();
         for (const a of annotations)
           if (typeof a.url === "string") references.push(a.url);
         {
-          if (embedded.length <= 100 && images.length === 3)
+          if (!onPosterPage && embedded.length <= 100 && images.length === 3)
             throw new RangeError(
               "Use on-device OCR for more than three image pages.",
             );
@@ -47,9 +51,14 @@ export async function readPdf(buffer: Buffer, extract: boolean) {
             viewport,
           }).promise;
           const image = canvas.toBuffer("image/jpeg", 85);
-          const qr = await readQR(image);
-          if (qr) references.push(qr);
-          if (embedded.length <= 100) images.push(image.toString("base64"));
+          if (onPosterPage) {
+            await onPosterPage(image);
+            if (images.length < 3) images.push(image.toString("base64"));
+          } else {
+            const qr = await readQR(image);
+            if (qr) references.push(qr);
+            if (embedded.length <= 100) images.push(image.toString("base64"));
+          }
         }
         page.cleanup();
       }

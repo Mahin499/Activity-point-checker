@@ -9,7 +9,14 @@ import {
   type Rule,
 } from "@/lib/catalog";
 import { suggestActivities, type Ledger } from "@/lib/engine";
-import { today, type State, type Plan } from "@/lib/model";
+import {
+  activeEvent,
+  deadlineLabel,
+  listingExpiry,
+  istTime,
+} from "@/lib/event-dates";
+import { EventExpiry, Registration, useEventClock } from "./EventTiming";
+import { type Opportunity, type State, type Plan } from "@/lib/model";
 import type {
   NptelCourse,
   NptelTrackingStatus,
@@ -90,8 +97,8 @@ export default function Explore({
   const isNptelFilter =
     !book && (filter === "nptel" || filter.startsWith("nptel:"));
   const [tab, T] = useState(
-    book ? "Rules" : isNptelFilter ? "NPTEL Courses" : "For you",
-  ),
+      book ? "Rules" : isNptelFilter ? "NPTEL Courses" : "For you",
+    ),
     [query, Q] = useState(""),
     [group, G] = useState(""),
     [location, L] = useState(""),
@@ -105,8 +112,9 @@ export default function Explore({
       T("NPTEL Courses");
     }
   }, [book, filter]);
+  const [detail, setDetail] = useState("");
+  const clock = useEventClock();
   const p = state.profile!,
-    now = today(),
     all = suggestActivities(p, l, state.events, location);
   const ranked = Array.from(new Set([...order, ...all.map((_, i) => i)]))
     .map((i) => all[i])
@@ -144,7 +152,9 @@ export default function Explore({
         { place: location, consent: true },
       );
       O(result.order);
-      M("PointUp AI ranked the available options. All point values are estimates.");
+      M(
+        "PointUp AI ranked the available options. All point values are estimates.",
+      );
     } catch (e) {
       M((e as Error).message);
     } finally {
@@ -158,18 +168,15 @@ export default function Explore({
       M((e as Error).message);
     }
   }
-  const live = state.events.filter(
-    (e) =>
-      e.deadline >= now &&
-      e.checked <= now &&
-      Date.parse(now) - Date.parse(e.checked) <= 2592000000,
-  );
+  const live = state.events
+    .filter((e) => activeEvent(e, clock))
+    .sort((a, b) => a.start.localeCompare(b.start));
   const events = (
     tab === "My plan" ? state.events.filter((e) => state.plan[e.id]) : live
   ).filter(
     (e) =>
-      match(byCode[e.code], e.title, e.points) &&
-      (!date || e.deadline >= date) &&
+      match(byCode[e.code], e.title + " " + e.organizer, e.points) &&
+      (!date || e.start >= date) &&
       (!location ||
         [e.place, e.district, e.mode]
           .join(" ")
@@ -192,68 +199,226 @@ export default function Explore({
     used[s] = (used[s] || 0) + pts;
     return [{ ...x, pts }];
   });
+  function eventCard(e: Opportunity) {
+    const cutoff = listingExpiry(e.start, e.deadline);
+    const r = byCode[e.code],
+      saved = state.plan[e.id];
+    return (
+      <article key={e.id} className="glass pane stack">
+        {(e.poster || e.banner) && (
+          <img
+            src={e.poster || e.banner}
+            alt={`${e.title} banner`}
+            className="explore-banner"
+            style={
+              e.poster
+                ? { objectFit: "contain", height: detail ? "auto" : 180 }
+                : undefined
+            }
+            loading="lazy"
+            referrerPolicy="no-referrer"
+            onError={(ev) => {
+              ev.currentTarget.style.display = "none";
+            }}
+          />
+        )}
+        <div className="between flex-wrap" style={{ gap: 8 }}>
+          <b>
+            Group {groups[r.group - 1]} · Rule {e.code} · {e.points} pts
+          </b>
+          <div className="actions" style={{ gap: 6 }}>
+            {e.aiAssessed && (
+              <span className="badge open">AI-assessed event</span>
+            )}
+            {e.categoryTag && <span className="badge">{e.categoryTag}</span>}
+            <button
+              aria-label={saved ? "Unsave" : "Bookmark"}
+              onClick={() => plan(e.id, saved ? "" : "Planned")}
+            >
+              <Bookmark fill={saved ? "currentColor" : "none"} />
+            </button>
+          </div>
+        </div>
+        <h3>{e.title}</h3>
+        <p>
+          {e.organizer} · {e.mode} · {e.place}
+        </p>
+        <p>
+          {e.level ? e.level + " level · " : ""}
+          {e.fee || "Fee not listed"}
+        </p>
+        <p>
+          {dateText(e.start)}
+          {e.eventTime && " · " + e.eventTime}
+        </p>
+        {e.deadline && (
+          <p>Registration deadline · {deadlineLabel(e.deadline)}</p>
+        )}
+        <strong className="accent">
+          {e.assessmentStatus === "AMBER"
+            ? "Estimated points · Eligibility not confirmed"
+            : e.list
+              ? "Approval reference " + e.list
+              : "Potential points · Certificate required"}
+        </strong>
+        <EventExpiry cutoff={cutoff} now={clock} />
+        {detail === e.id ? (
+          <>
+            <p>
+              {e.conditions} ·{" "}
+              {e.code === "3.17"
+                ? "Approved hours"
+                : "Estimated hours for planning"}{" "}
+              {e.hours}
+            </p>
+            {e.verificationNote && <p className="hint">{e.verificationNote}</p>}
+            <RuleInfo r={r} />
+            {e.sources?.length ? (
+              <details>
+                <summary>
+                  Source verification details ({e.sources.length})
+                </summary>
+                <div className="stack" style={{ gap: 4, marginTop: 6 }}>
+                  {e.sources.map((src) => (
+                    <a
+                      key={src.url}
+                      href={src.url}
+                      rel="noopener noreferrer"
+                      referrerPolicy="no-referrer"
+                      target="_blank"
+                      className="link"
+                    >
+                      {src.title} ↗
+                    </a>
+                  ))}
+                </div>
+              </details>
+            ) : e.source ? (
+              <a
+                href={e.source}
+                rel="noopener noreferrer"
+                referrerPolicy="no-referrer"
+                target="_blank"
+                className="link"
+              >
+                Source checked {dateText(e.checked)}
+              </a>
+            ) : null}
+            {e.mode !== "Online" && e.place !== "Venue not listed" && (
+              <a
+                className="link"
+                href={
+                  "https://www.google.com/maps/dir/?api=1&destination=" +
+                  encodeURIComponent(e.place)
+                }
+                target="_blank"
+                rel="noreferrer"
+              >
+                <MapPin size={16} />
+                Directions
+              </a>
+            )}
+          </>
+        ) : (
+          <button className="link" onClick={() => setDetail(e.id)}>
+            Event details <ArrowUpRight size={16} />
+          </button>
+        )}
+        <Registration
+          link={e.link}
+          cutoff={e.expired ? 0 : cutoff}
+          now={clock}
+        />
+        {saved && (
+          <Select
+            label="Plan status"
+            value={saved}
+            options={["Planned", "Applied", "Completed"]}
+            onChange={(v) => plan(e.id, v as Plan[string])}
+          />
+        )}
+        {saved === "Completed" && (
+          <button className="link" onClick={() => go("Scan", e.id)}>
+            Add certificate
+          </button>
+        )}
+      </article>
+    );
+  }
+  const selected = state.events.find((e) => e.id === detail);
+  if (selected)
+    return (
+      <div className="stack">
+        <button className="link" onClick={() => setDetail("")}>
+          ← Back to {tab}
+        </button>
+        {eventCard(selected)}
+      </div>
+    );
   return (
     <div className="stack">
       <section className="glass pane stack">
         {!book && (
           <div className="tabs">
-            {["For you", "NPTEL Courses", "Opportunities", "My plan", "Rules"].map((x) => (
-              <button
-                key={x}
-                aria-pressed={tab === x}
-                onClick={() => {
-                  T(x);
-                  M("");
-                }}
-              >
-                {x}
-              </button>
-            ))}
+            {["For you", "All Events", "NPTEL Courses", "My plan", "Rules"].map(
+              (x) => (
+                <button
+                  key={x}
+                  aria-pressed={tab === x}
+                  onClick={() => {
+                    T(x);
+                    M("");
+                  }}
+                >
+                  {x}
+                </button>
+              ),
+            )}
           </div>
         )}
         {tab !== "NPTEL Courses" && (
           <div className="filters">
-          <Field
-            label="Activity or rule"
-            placeholder="Search"
-            value={query}
-            onChange={Q}
-          />
-          <Select
-            label="Group"
-            value={group}
-            options={groups.map(
-              (g, i) => [String(i + 1), "Group " + g] as [string, string],
+            <Field
+              label="Activity or rule"
+              placeholder="Search"
+              value={query}
+              onChange={Q}
+            />
+            <Select
+              label="Group"
+              value={group}
+              options={groups.map(
+                (g, i) => [String(i + 1), "Group " + g] as [string, string],
+              )}
+              onChange={G}
+              empty="All groups"
+            />
+            <Field
+              label="Minimum points"
+              type="number"
+              min={0}
+              value={min}
+              onChange={N}
+            />
+            {tab !== "Rules" && (
+              <Field
+                label="City / district"
+                value={location}
+                onChange={(v) => {
+                  L(v);
+                  O([]);
+                }}
+              />
             )}
-            onChange={G}
-            empty="All groups"
-          />
-          <Field
-            label="Minimum points"
-            type="number"
-            min={0}
-            value={min}
-            onChange={N}
-          />
-          {tab !== "Rules" && (
-            <Field
-              label="City / district"
-              value={location}
-              onChange={(v) => {
-                L(v);
-                O([]);
-              }}
-            />
-          )}
-          {["Opportunities", "My plan"].includes(tab) && (
-            <Field
-              label="Deadline from"
-              type="date"
-              value={date}
-              onChange={D}
-            />
-          )}
-        </div>
+            {["All Events", "My plan"].includes(tab) && (
+              <Field
+                label="Event date from"
+                type="date"
+                value={date}
+                onChange={D}
+              />
+            )}
+          </div>
         )}
         {["For you", "My plan"].includes(tab) && (
           <>
@@ -264,8 +429,8 @@ export default function Explore({
                 .join(" · ")}
               <br />
               Suggestions prioritize the largest group gaps. Activity ideas
-              describe handbook categories. Only sourced listings are open
-              opportunities.
+              describe handbook categories. All Events also includes listings
+              outside your branch, semester and remaining point needs.
             </p>
             {ai ? (
               <button
@@ -303,7 +468,8 @@ export default function Explore({
                 <p className="hint">
                   Group {groups[x.r.group - 1]} ·{" "}
                   {x.event
-                    ? "Apply by " + dateText(x.event.deadline)
+                    ? "Listing closes " +
+                      istTime(listingExpiry(x.event.start, x.event.deadline))
                     : "Estimated " + x.hours + " hours"}
                 </p>
               </div>
@@ -323,17 +489,13 @@ export default function Explore({
           data={nptelData}
           loading={nptelLoading}
           error={nptelError}
-          initialCourseId={
-            filter.startsWith("nptel:") ? filter.slice(6) : ""
-          }
+          initialCourseId={filter.startsWith("nptel:") ? filter.slice(6) : ""}
           onRefresh={onNptelRefresh || (async () => {})}
           onRankAi={onNptelRankAi || (async () => {})}
           onBookmark={onNptelBookmark || (async () => {})}
           onTrack={onNptelTrack || (async () => {})}
           onDismissReminder={onNptelDismiss || (async () => {})}
-          onUploadCertificate={
-            onNptelUpload || (() => go("Scan", "3.17"))
-          }
+          onUploadCertificate={onNptelUpload || (() => go("Scan", "3.17"))}
         />
       ) : tab === "Rules" || tab === "For you" ? (
         <div className="cards">
@@ -347,177 +509,44 @@ export default function Explore({
                   event: undefined,
                 }))
             : items
-          ).map(({ r, title, potential, event }) => (
-            <article
-              key={event?.id || r.code}
-              className={"glass pane stack g" + r.group}
-            >
-              <b className="accent">
-                Group {groups[r.group - 1]} · {r.code}
-              </b>
-              <h3>{title}</h3>
-              <p>
-                {r.cap === null
-                  ? "Category limit unspecified"
-                  : "Up to " + potential + " pts"}{" "}
-                ·{" "}
-                {event
-                  ? "Verified listing"
-                  : r.kind === "hours"
+          ).map(({ r, title, potential, event }) =>
+            event ? (
+              eventCard(event)
+            ) : (
+              <article key={r.code} className={"glass pane stack g" + r.group}>
+                <b className="accent">
+                  Group {groups[r.group - 1]} · {r.code}
+                </b>
+                <h3>{title}</h3>
+                <p>
+                  {r.cap === null
+                    ? "Category limit unspecified"
+                    : "Up to " + potential + " pts"}{" "}
+                  ·{" "}
+                  {r.kind === "hours"
                     ? "1 pt per approved hour"
                     : "Handbook category"}
-              </p>
-              <RuleInfo r={r} />
-              <button
-                className="link"
-                onClick={() =>
-                  event ? T("Opportunities") : go("Scan", r.code)
-                }
-              >
-                {event ? "View opportunities" : "Record activity"}
-                <ArrowUpRight size={16} />
-              </button>
-            </article>
-          ))}
+                </p>
+                <RuleInfo r={r} />
+                <button className="link" onClick={() => go("Scan", r.code)}>
+                  Record activity
+                  <ArrowUpRight size={16} />
+                </button>
+              </article>
+            ),
+          )}
           {tab === "For you" && !items.length && (
             <p>No recommendations match your remaining gaps and filters.</p>
           )}
         </div>
       ) : (
         <div className="cards">
-          {events.map((e) => {
-            const r = byCode[e.code],
-              saved = state.plan[e.id];
-            return (
-              <article key={e.id} className="glass pane stack">
-                {e.banner && (
-                  <img
-                    src={e.banner}
-                    alt={`${e.title} banner`}
-                    className="explore-banner"
-                    loading="lazy"
-                    referrerPolicy="no-referrer"
-                    onError={(ev) => {
-                      ev.currentTarget.style.display = "none";
-                    }}
-                  />
-                )}
-                <div className="between flex-wrap" style={{ gap: 8 }}>
-                  <b>
-                    Group {groups[r.group - 1]} · Potential {e.points} pts
-                  </b>
-                  <div className="actions" style={{ gap: 6 }}>
-                    {e.aiAssessed && (
-                      <span className="badge open">AI-assessed event</span>
-                    )}
-                    {e.categoryTag && (
-                      <span className="badge">{e.categoryTag}</span>
-                    )}
-                    <button
-                      aria-label={saved ? "Unsave" : "Bookmark"}
-                      onClick={() => plan(e.id, saved ? "" : "Planned")}
-                    >
-                      <Bookmark fill={saved ? "currentColor" : "none"} />
-                    </button>
-                  </div>
-                </div>
-                <h3>{e.title}</h3>
-                <p>
-                  {e.organizer} · {e.mode} · {e.place}
-                </p>
-                <p>
-                  {e.conditions} ·{" "}
-                  {e.code === "3.17"
-                    ? "Approved hours"
-                    : "Estimated hours for planning"}{" "}
-                  {e.hours} · {e.fee || "Fee not listed"}
-                </p>
-                <p>
-                  {e.list
-                    ? "Approval reference " + e.list
-                    : "KTU approval not confirmed (pending SFA verification)"}
-                </p>
-                <p>
-                  Starts {dateText(e.start)} · Deadline {dateText(e.deadline)}
-                </p>
-                <RuleInfo r={r} />
-                {e.sources?.length ? (
-                  <details>
-                    <summary>Source verification details ({e.sources.length})</summary>
-                    <div className="stack" style={{ gap: 4, marginTop: 6 }}>
-                      {e.sources.map((src) => (
-                        <a
-                          key={src.url}
-                          href={src.url}
-                          rel="noopener noreferrer"
-                          referrerPolicy="no-referrer"
-                          target="_blank"
-                          className="link"
-                        >
-                          {src.title} ↗
-                        </a>
-                      ))}
-                    </div>
-                  </details>
-                ) : (
-                  <a
-                    href={e.source}
-                    rel="noopener noreferrer"
-                    referrerPolicy="no-referrer"
-                    target="_blank"
-                    className="link"
-                  >
-                    Source checked {dateText(e.checked)}
-                  </a>
-                )}
-                {e.mode !== "Online" && (
-                  <a
-                    className="link"
-                    href={
-                      "https://www.google.com/maps/dir/?api=1&destination=" +
-                      encodeURIComponent(e.place)
-                    }
-                    target="_blank"
-                    rel="noreferrer"
-                  >
-                    <MapPin size={16} />
-                    Directions
-                  </a>
-                )}
-                {live.includes(e) ? (
-                  <a
-                    className="primary"
-                    href={e.link}
-                    rel="noopener noreferrer"
-                    referrerPolicy="no-referrer"
-                    target="_blank"
-                  >
-                    Register
-                  </a>
-                ) : (
-                  <p>Closed or awaiting recheck</p>
-                )}
-                {saved && (
-                  <Select
-                    label="Plan status"
-                    value={saved}
-                    options={["Planned", "Applied", "Completed"]}
-                    onChange={(v) => plan(e.id, v as Plan[string])}
-                  />
-                )}
-                {saved === "Completed" && (
-                  <button className="link" onClick={() => go("Scan", e.id)}>
-                    Add certificate
-                  </button>
-                )}
-              </article>
-            );
-          })}
+          {events.map(eventCard)}
           {!events.length && (
             <p className="glass pane">
               {tab === "My plan"
                 ? "No matching bookmarks."
-                : "No current verified listings match. Check the official KTU notices or use the handbook ideas to plan."}
+                : "No upcoming events match. Check the official KTU notices or use the handbook ideas to plan."}
             </p>
           )}
         </div>

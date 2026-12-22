@@ -215,11 +215,17 @@ export const eventSchema = z.object({
   code: codeSchema.refine(Boolean),
   points: z.int().positive().max(40),
   place: required,
-  mode: z.enum(["Online", "Offline", "Hybrid"]),
+  mode: z.enum(["Online", "Offline", "Hybrid", "Unspecified"]),
   fee: short,
-  source: https,
-  link: https,
-  deadline: date,
+  source: https.or(z.literal("")),
+  link: https.or(z.literal("")),
+  deadline: optionalDate.or(z.iso.datetime({offset:true,local:true})),
+  eventTime: short.optional(),
+  level: short.optional(),
+  semesters: z.array(sem).max(12).optional(),
+  expiresAt: z.iso.datetime().optional(),
+  expired: z.boolean().optional(),
+  poster: z.string().max(65000).regex(/^data:image\/webp;base64,[\w+/]+=*$/).optional(),
   start: date,
   checked: date,
   conditions: required,
@@ -235,7 +241,7 @@ export const eventSchema = z.object({
   sources: z.array(z.object({ title: short, url: https })).max(6).optional(),
   assessmentStatus: z.enum(["GREEN", "AMBER", "RED"]).optional(),
   verificationNote: short.optional(),
-});
+}).refine(e => e.aiAssessed || !!(e.link && e.source && e.deadline), "Include the registration URL, source and deadline.");
 export type Opportunity = z.infer<typeof eventSchema>;
 export type Plan = Record<string, "Planned" | "Applied" | "Completed">;
 export type Notice = {

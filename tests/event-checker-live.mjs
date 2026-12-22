@@ -1,102 +1,200 @@
+// Opt-in integration test. Uses the original poster and a temporary verified
+// Appwrite account. Does not submit the organiser's form or delete listings.
 import assert from "node:assert/strict";
-import { Client, TablesDB } from "node-appwrite";
+import { randomBytes, randomUUID, createHmac } from "node:crypto";
+import { Account, Client, TablesDB, Users } from "node-appwrite";
 import { chromium } from "playwright-core";
-import sharp from "sharp";
 import { databaseId, endpoint, projectId } from "../lib/config";
+import { sessionDigest } from "../lib/inactivity";
+import { initial } from "../lib/model";
 
-const site = process.env.TEST_SITE || "http://localhost:3001";
+const site = process.env.NEXT_PUBLIC_SITE_URL;
 const key = process.env.APPWRITE_API_KEY;
-const createdEventIds = [];
-
-// Generate a synthetic PNG workshop poster image with clear typography via SVG + sharp
-const svgPoster = `<svg xmlns="http://www.w3.org/2000/svg" width="900" height="600">
-  <rect width="900" height="600" fill="#eef6ff"/>
-  <rect x="40" y="40" width="820" height="520" rx="28" fill="#ffffff" stroke="#0879f9" stroke-width="4"/>
-  <text x="90" y="130" font-family="Arial, sans-serif" font-size="36" font-weight="bold" fill="#0056fa">IEEE Embedded AI Workshop 2027</text>
-  <text x="90" y="195" font-family="Arial, sans-serif" font-size="24" fill="#111827">Organized by IEEE Computer Society Student Branch, CET</text>
-  <text x="90" y="250" font-family="Arial, sans-serif" font-size="22" fill="#374151">Date: 2027-02-20 | Mode: Online | Registration Fee: Free</text>
-  <text x="90" y="305" font-family="Arial, sans-serif" font-size="22" fill="#374151">Registration Deadline: 2027-02-15 | E-Certificate Provided</text>
-  <text x="90" y="360" font-family="Arial, sans-serif" font-size="20" fill="#047857">Register: https://cet.ac.in/ieee/embedded-ai-2027</text>
-  <text x="90" y="420" font-family="Arial, sans-serif" font-size="20" fill="#b45309">Open to B.Tech CSE and ECE students across Kerala</text>
-</svg>`;
-const posterBuffer = await sharp(Buffer.from(svgPoster)).png().toBuffer();
-
-const browser = await chromium.launch({ channel: "chrome", headless: true });
-try {
-  const page = await browser.newPage({ viewport: { width: 390, height: 844 } });
-  await page.goto(`${site}/login`, { waitUntil: "load" });
-  await page.getByRole("link", { name: /Check Event Points/i }).click();
-  await page.waitForURL(/\/event-checker/);
-
-  // 1. Test combined WhatsApp text + uploaded PNG poster analysis using dedicated GROQ_EVENT_CHECKER_API_KEY
-  const whatsappMsg = `[12/22/2026, 9:30 PM] Priya: Forwarded
-Join the IEEE Embedded AI Workshop 2027!
-Conducted by IEEE Computer Society SB, College of Engineering Trivandrum.
-Date: 2027-02-20 | Deadline: 2027-02-15 | Online
-Certificate issued to all participants. Advertised: 10 KTU points.
-Call +91 9876543210 or register: https://cet.ac.in/ieee/embedded-ai-2027`;
-
-  await page.locator("textarea.checker-textarea").fill(whatsappMsg);
-  await page.locator('input[aria-label="Upload event poster or PDF"]').setInputFiles({
-    name: "ieee-workshop.png",
-    mimeType: "image/png",
-    buffer: posterBuffer,
-  });
-  await page.locator("img.checker-thumb").waitFor();
-
-  const [res] = await Promise.all([
-    page.waitForResponse((r) => r.url().includes("/api/event-checker") && r.request().method() === "POST"),
-    page.getByRole("button", { name: "Analyze with AI" }).click(),
-  ]);
-  assert.equal(res.status(), 200, `Unexpected status ${res.status()}: ${await res.text()}`);
-  const body = await res.json();
-  if (body.publishedEventId) createdEventIds.push(body.publishedEventId);
-
-  assert.match(body.eventName, /IEEE|Embedded AI/i);
-  assert.equal(body.ruleCode, "2.3");
-  assert.ok(body.potentialParticipationPoints > 0 && body.potentialParticipationPoints <= 10);
-  // Ensure advertised 10 pts disclaimer was flagged if != KTU rule score
-  assert.ok(["GREEN", "AMBER"].includes(body.status));
-
-  await page.getByLabel("Event assessment result").waitFor();
-  await page.getByText(/Rule 2\.3/).first().waitFor();
-
-  // Verify duplicate submission hits cache immediately
-  const [dupRes] = await Promise.all([
-    page.waitForResponse((r) => r.url().includes("/api/event-checker") && r.request().method() === "POST"),
-    page.getByRole("button", { name: "Analyze with AI" }).click(),
-  ]);
-  assert.equal(dupRes.status(), 200);
-  const dupBody = await dupRes.json();
-  assert.equal(dupBody.cached, true, "Duplicate submission should return cached result");
-
-  // 2. Test expired / non-eligible event via Clear -> Analyze with AI
-  await page.getByRole("button", { name: "Clear" }).click();
-  await page
-    .locator("textarea.checker-textarea")
-    .fill("Campus Meme Contest & DJ Night on 2024-01-10. No certificates provided.");
-  const [badRes] = await Promise.all([
-    page.waitForResponse((r) => r.url().includes("/api/event-checker") && r.request().method() === "POST"),
-    page.getByRole("button", { name: "Analyze with AI" }).click(),
-  ]);
-  assert.equal(badRes.status(), 200);
-  const badBody = await badRes.json();
-  assert.equal(badBody.status, "RED");
-  assert.equal(badBody.publishedToExplore, false);
-
-  // Verify mobile layout has zero horizontal overflow
-  assert.equal(
-    await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth),
-    true,
+const poster = process.env.EVENT_TEST_POSTER;
+if (!poster || !key || !site)
+  throw Error(
+    "Set EVENT_TEST_POSTER and configure Appwrite and the target site.",
   );
-  console.log("Live Event Point Checker UI, Groq vision/text analysis, duplicate cache, and ineligible rejection passed!");
+const client = new Client()
+  .setEndpoint(endpoint)
+  .setProject(projectId)
+  .setKey(key);
+const users = new Users(client),
+  account = new Account(client),
+  tables = new TablesDB(client);
+const browser = await chromium.launch({ channel: "chrome", headless: true });
+let uid = "",
+  idleId = "";
+try {
+  const page = await browser.newPage({
+    viewport: { width: 390, height: 844 },
+    isMobile: true,
+    hasTouch: true,
+  });
+  page.setDefaultTimeout(45000);
+  await page.goto(site + "/login");
+  await page.getByRole("link", { name: /Check Event Points/i }).click();
+  await page
+    .locator('input[aria-label="Upload event poster or PDF"]')
+    .setInputFiles(poster);
+  async function submit() {
+    const [res] = await Promise.all([
+      page.waitForResponse(
+        (r) =>
+          r.url().endsWith("/api/event-checker") &&
+          r.request().method() === "POST",
+      ),
+      page.getByRole("button", { name: "Analyze with AI" }).click(),
+    ]);
+    assert.equal(res.status(), 200);
+    return res.json();
+  }
+  const body = await submit();
+  assert.match(body.eventName, /front.end development in the age of AI/i);
+  assert.equal(body.ruleCode, "2.3");
+  assert.equal(body.potentialParticipationPoints, 2);
+  assert.equal(body.status, "AMBER");
+  assert.equal(body.publishedToExplore, true);
+  assert.equal(body.registrationDeadline, "");
+  assert.equal(body.expiresAt, "2026-12-28T18:30:00.000Z");
+  assert.equal(body.qrUrl, "https://share.google/pml657hJt476FT6n4");
+  assert.equal(body.registrationLink, "https://forms.gle/FMjKei4NKxx2JvV29");
+  const register = page.getByRole("link", { name: /Register Now/ });
+  await register.waitFor();
+  assert.equal(await register.getAttribute("href"), body.registrationLink);
+  await page
+    .getByText(/Estimated points · Eligibility not confirmed/)
+    .waitFor();
+  assert.ok(
+    await page.evaluate(
+      () => document.documentElement.scrollWidth <= window.innerWidth,
+    ),
+  );
+  const again = await submit();
+  assert.equal(again.cached, true);
+  assert.equal(again.publishedEventId, body.publishedEventId);
+  console.log(
+    "PASS poster, decoded URL, registration, estimate, mobile layout and cache",
+  );
+
+  const email = "pointup-events-" + randomUUID() + "@example.com";
+  const password = randomBytes(24).toString("hex") + "B#";
+  const user = await users.create({
+    userId: randomUUID(),
+    name: "Event regression",
+    email,
+  });
+  uid = user.$id;
+  const token = await account.createEmailToken({ userId: uid, email });
+  const verified = await account.createSession({
+    tokenId: token.$id,
+    secret: token.secret,
+  });
+  const newStudent = new Account(
+    new Client()
+      .setEndpoint(endpoint)
+      .setProject(projectId)
+      .setSession(verified.secret),
+  );
+  await newStudent.updatePassword({ password });
+  await newStudent.updateName({ name: user.name });
+  assert.ok((await users.get({ userId: uid })).emailVerification);
+  const login = await page.request.post(site + "/api/auth/session", {
+    headers: { origin: site },
+    data: { action: "sign-in", email, password },
+  });
+  assert.equal(login.status(), 200, "Appwrite student sign-in");
+  const session = (await page.context().cookies(site)).find(
+    (c) => c.name === "pointup_appwrite",
+  );
+  assert.ok(session);
+  idleId = createHmac("sha256", "pointup-idle-row")
+    .update(sessionDigest(key, session.value))
+    .digest("hex")
+    .slice(0, 36);
+  const profile = {
+    ...initial,
+    name: user.name,
+    register: "QA123",
+    college: "Event regression",
+    branch: "ECE",
+    semester: 4,
+    admission: "2024-07-01",
+    graduation: "2028-06-30",
+  };
+  const saved = await page.request.post(site + "/api/state", {
+    headers: { origin: site },
+    data: { revision: 0, cmd: { action: "profile", profile } },
+  });
+  assert.equal(saved.status(), 200, "Save student profile");
+  await page.goto(site);
+  const explore = () =>
+    page
+      .locator("nav")
+      .getByRole("button", { name: "Explore", exact: true })
+      .click();
+  await explore();
+  const card = page
+    .locator("article")
+    .filter({ hasText: /Front.End Development in the Age of AI/i });
+  await card.waitFor();
+  await page.getByRole("button", { name: "All Events", exact: true }).click();
+  await card.waitFor();
+  assert.equal(await card.count(), 1);
+  assert.match(await card.innerText(), /Steve Jobs Hall, MITS Kochi/);
+  assert.equal(
+    await card.getByRole("link", { name: /Register Now/ }).getAttribute("href"),
+    body.registrationLink,
+  );
+  assert.ok(
+    await page.evaluate(
+      () => document.documentElement.scrollWidth <= window.innerWidth,
+    ),
+  );
+  await card.getByRole("button", { name: "Event details" }).click();
+  assert.equal(await register.getAttribute("target"), "_blank");
+  const [popup] = await Promise.all([
+    page.waitForEvent("popup"),
+    register.click(),
+  ]);
+  await popup.waitForURL(/^https:\/\/(?:docs|accounts)\.google\.com\//, {
+    waitUntil: "commit",
+  });
+  await popup.close();
+  const [bookmark] = await Promise.all([
+    page.waitForResponse(
+      (r) => r.url().endsWith("/api/state") && r.request().method() === "POST",
+    ),
+    card.getByRole("button", { name: "Bookmark" }).click(),
+  ]);
+  assert.equal(bookmark.status(), 200);
+  await page.setViewportSize({ width: 1280, height: 900 });
+  await page.reload();
+  await explore();
+  await page.getByRole("button", { name: "My plan", exact: true }).click();
+  await card.getByRole("button", { name: "Unsave" }).waitFor();
+  console.log(
+    "PASS signed-in recommendations, All Events, details, registration tab and persisted bookmark",
+  );
 } finally {
   await browser.close();
-  if (key && createdEventIds.length) {
-    const c = new Client().setEndpoint(endpoint).setProject(projectId).setKey(key);
-    const t = new TablesDB(c);
-    for (const id of createdEventIds) {
-      await t.deleteRow({ databaseId, tableId: "events", rowId: id }).catch(() => {});
+  if (uid) {
+    try {
+      for (const [tableId, rowId] of [
+        ["students", uid],
+        ["ledger", uid],
+        ["limits", idleId],
+      ]) {
+        if (rowId)
+          await tables
+            .deleteRow({ databaseId, tableId, rowId })
+            .catch((err) => {
+              if (err.code !== 404) throw err;
+            });
+      }
+    } finally {
+      await users.delete({ userId: uid });
     }
+    console.log("Removed temporary Appwrite student");
   }
 }

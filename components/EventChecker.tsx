@@ -19,6 +19,8 @@ import {
   XCircle,
 } from "lucide-react";
 import type { EventAssessmentResult } from "@/lib/event-checker";
+import { EventExpiry,Registration,useEventClock } from "./EventTiming";
+import {deadlineLabel,listingExpiry} from "@/lib/event-dates";
 import { Logo } from "./UI";
 
 const ACCEPTED_TYPES = [
@@ -39,6 +41,9 @@ export default function EventChecker() {
   const [stageText, setStageText] = useState("");
   const [error, setError] = useState("");
   const [result, setResult] = useState<EventAssessmentResult | null>(null);
+  const [allowPoster,setAllowPoster] = useState(false);
+  const now = useEventClock();
+  const cutoff = result ? listingExpiry(result.eventDate,result.registrationDeadline) : NaN;
   const [honeypot, setHoneypot] = useState("");
 
   const fileInputRef = useRef<HTMLInputElement>(null);
@@ -80,6 +85,7 @@ export default function EventChecker() {
       return;
     }
     if (posterPreviewUrl) URL.revokeObjectURL(posterPreviewUrl);
+    setAllowPoster(false);
     setPosterFile(file);
     if (file.type !== "application/pdf" && !lower.endsWith(".pdf")) {
       setPosterPreviewUrl(URL.createObjectURL(file));
@@ -122,6 +128,7 @@ export default function EventChecker() {
       const formData = new FormData();
       formData.append("whatsappText", whatsappText);
       formData.append("website", honeypot);
+      if (posterFile && allowPoster) formData.append("allowPoster","yes");
       if (posterFile) formData.append("poster", posterFile);
 
       const data = await new Promise<EventAssessmentResult>((resolve, reject) => {
@@ -352,6 +359,8 @@ export default function EventChecker() {
               </div>
             </div>
 
+            <p className="hint">Qualifying upcoming events are shared in Explore. Only upload public announcements.</p>
+            {posterFile && <label className="hint"><input type="checkbox" checked={allowPoster} onChange={event=>setAllowPoster(event.target.checked)} /> I have permission to display a preview of this poster in Explore.</label>}
             {analyzing && (
               <div className="notice stack" role="status" aria-live="polite">
                 <div className="between">
@@ -417,7 +426,7 @@ export default function EventChecker() {
                 {result.cached && (
                   <span className="badge">Cached assessment</span>
                 )}
-                {result.publishedToExplore && (
+                {result.publishedToExplore && now < cutoff && (
                   <span className="badge verified">
                     Published to Explore
                   </span>
@@ -498,7 +507,7 @@ export default function EventChecker() {
               <div>
                 <small>Registration Deadline &amp; Fee</small>
                 <p>
-                  {result.registrationDeadline || "Deadline unspecified"} ·{" "}
+                  {result.registrationDeadline ? deadlineLabel(result.registrationDeadline) : "Deadline unspecified"} ·{" "}
                   {result.registrationFee || "Fee not listed"}
                 </p>
               </div>
@@ -569,19 +578,12 @@ export default function EventChecker() {
               </div>
             )}
 
+            {result.status==="AMBER" && <strong>Estimated points · Eligibility not confirmed</strong>}
+            <EventExpiry cutoff={cutoff} now={now}/>
+            {result.qrUrl && <p className="hint" style={{overflowWrap:"anywhere"}}>Decoded QR · {result.qrUrl}</p>}
+            {result.registrationLink && <p className="hint" style={{overflowWrap:"anywhere"}}>Registration · {result.registrationLink}</p>}
             <div className="actions flex-wrap">
-              {result.registrationLink && (
-                <a
-                  href={result.registrationLink}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  referrerPolicy="no-referrer"
-                  className="primary"
-                >
-                  Open Official Registration Link
-                  <ExternalLink size={15} />
-                </a>
-              )}
+              <Registration link={result.registrationLink} cutoff={cutoff} now={now}/>
               <Link href="/login" className="secondary">
                 Sign In to Track Certificates
               </Link>
